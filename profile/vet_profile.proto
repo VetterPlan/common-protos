@@ -38,6 +38,7 @@ service VetProfileService {
   rpc CheckVetAvailability (CheckVetAvailabilityRequest) returns (CheckVetAvailabilityResponse);
   rpc CheckBulkVetAvailability (CheckBulkVetAvailabilityRequest) returns (BulkVetAvailabilityResponse);
   rpc GetVetAvailableSlots (GetVetAvailableSlotsRequest) returns (VetAvailableSlotsResponse);
+  rpc GetTimeOffInWindow (GetTimeOffInWindowRequest) returns (GetTimeOffInWindowResponse);
 
   // ─── Cancellation Strikes (inter-service, called by Appointment Service) ───
   // Deprecado por E1-A8 F-2: un incremento no se puede reintentar sin saber si
@@ -569,4 +570,20 @@ message LiftStrikeSuspensionRequest {
 message LiftStrikeSuspensionResponse {
   VetProfileStatus status = 1;
   int32 cancellation_strikes = 2;
+}
+
+message GetTimeOffInWindowRequest {
+  repeated string vet_profile_ids = 1;
+  string window_start = 2;
+  string window_end = 3;
+}
+
+message TimeOffInterval {
+  string vet_profile_id = 1;
+  string start_datetime = 2;
+  string end_datetime = 3;
+}
+
+message GetTimeOffInWindowResponse {
+  repeated TimeOffInterval intervals = 1;
 }

@@ -143,6 +143,11 @@ class VetProfileServiceStub:
                 request_serializer=profile_dot_vet__profile__pb2.GetVetAvailableSlotsRequest.SerializeToString,
                 response_deserializer=profile_dot_vet__profile__pb2.VetAvailableSlotsResponse.FromString,
                 _registered_method=True)
+        self.GetTimeOffInWindow = channel.unary_unary(
+                '/profile.VetProfileService/GetTimeOffInWindow',
+                request_serializer=profile_dot_vet__profile__pb2.GetTimeOffInWindowRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.GetTimeOffInWindowResponse.FromString,
+                _registered_method=True)
         self.IncrementCancellationStrike = channel.unary_unary(
                 '/profile.VetProfileService/IncrementCancellationStrike',
                 request_serializer=profile_dot_vet__profile__pb2.IncrementCancellationStrikeRequest.SerializeToString,
@@ -322,6 +327,12 @@ class VetProfileServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetTimeOffInWindow(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def IncrementCancellationStrike(self, request, context):
         """─── Cancellation Strikes (inter-service, called by Appointment Service) ───
         Deprecado por E1-A8 F-2: un incremento no se puede reintentar sin saber si
@@ -487,6 +498,11 @@ def add_VetProfileServiceServicer_to_server(servicer, server):
                     servicer.GetVetAvailableSlots,
                     request_deserializer=profile_dot_vet__profile__pb2.GetVetAvailableSlotsRequest.FromString,
                     response_serializer=profile_dot_vet__profile__pb2.VetAvailableSlotsResponse.SerializeToString,
+            ),
+            'GetTimeOffInWindow': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetTimeOffInWindow,
+                    request_deserializer=profile_dot_vet__profile__pb2.GetTimeOffInWindowRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.GetTimeOffInWindowResponse.SerializeToString,
             ),
             'IncrementCancellationStrike': grpc.unary_unary_rpc_method_handler(
                     servicer.IncrementCancellationStrike,
@@ -1100,6 +1116,33 @@ class VetProfileService:
             '/profile.VetProfileService/GetVetAvailableSlots',
             profile_dot_vet__profile__pb2.GetVetAvailableSlotsRequest.SerializeToString,
             profile_dot_vet__profile__pb2.VetAvailableSlotsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetTimeOffInWindow(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/GetTimeOffInWindow',
+            profile_dot_vet__profile__pb2.GetTimeOffInWindowRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.GetTimeOffInWindowResponse.FromString,
             options,
             channel_credentials,
             insecure,
