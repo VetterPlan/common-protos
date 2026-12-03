@@ -42,6 +42,7 @@ service PaymentService {
   rpc GetFailedRefundCredit (GetFailedRefundCreditRequest) returns (FailedRefundCreditResponse);
   rpc AbandonFailedRefundCredit (AbandonFailedRefundCreditRequest) returns (FailedRefundCreditResponse);
   rpc GetClientCollectionStatus (GetClientCollectionStatusRequest) returns (GetClientCollectionStatusResponse);
+  rpc SettleClientDebtWithBalance (SettleClientDebtWithBalanceRequest) returns (SettleClientDebtWithBalanceResponse);
   rpc ListFailedCollections (ListFailedCollectionsRequest) returns (ListFailedCollectionsResponse);
   rpc ListPayments (ListPaymentsRequest) returns (ListPaymentsResponse);
   rpc WriteOffCollection (WriteOffCollectionRequest) returns (PaymentResponse);
@@ -679,6 +680,14 @@ message GetClientCollectionStatusResponse {
   int32 count = 4;
   repeated OutstandingCollection collections = 5;
   repeated OutstandingCollection awaiting_gateway = 6;
+}
+
+message SettleClientDebtWithBalanceRequest {
+  string client_profile_id = 1;
+}
+
+message SettleClientDebtWithBalanceResponse {
+  string settled_amount = 1;
 }
 
 message ListFailedCollectionsRequest {

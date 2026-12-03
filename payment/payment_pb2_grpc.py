@@ -158,6 +158,11 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.GetClientCollectionStatusRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.GetClientCollectionStatusResponse.FromString,
                 _registered_method=True)
+        self.SettleClientDebtWithBalance = channel.unary_unary(
+                '/payment.PaymentService/SettleClientDebtWithBalance',
+                request_serializer=payment_dot_payment__pb2.SettleClientDebtWithBalanceRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.SettleClientDebtWithBalanceResponse.FromString,
+                _registered_method=True)
         self.ListFailedCollections = channel.unary_unary(
                 '/payment.PaymentService/ListFailedCollections',
                 request_serializer=payment_dot_payment__pb2.ListFailedCollectionsRequest.SerializeToString,
@@ -614,6 +619,12 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def GetClientCollectionStatus(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SettleClientDebtWithBalance(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1123,6 +1134,11 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.GetClientCollectionStatus,
                     request_deserializer=payment_dot_payment__pb2.GetClientCollectionStatusRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.GetClientCollectionStatusResponse.SerializeToString,
+            ),
+            'SettleClientDebtWithBalance': grpc.unary_unary_rpc_method_handler(
+                    servicer.SettleClientDebtWithBalance,
+                    request_deserializer=payment_dot_payment__pb2.SettleClientDebtWithBalanceRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.SettleClientDebtWithBalanceResponse.SerializeToString,
             ),
             'ListFailedCollections': grpc.unary_unary_rpc_method_handler(
                     servicer.ListFailedCollections,
@@ -2043,6 +2059,33 @@ class PaymentService:
             '/payment.PaymentService/GetClientCollectionStatus',
             payment_dot_payment__pb2.GetClientCollectionStatusRequest.SerializeToString,
             payment_dot_payment__pb2.GetClientCollectionStatusResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SettleClientDebtWithBalance(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/SettleClientDebtWithBalance',
+            payment_dot_payment__pb2.SettleClientDebtWithBalanceRequest.SerializeToString,
+            payment_dot_payment__pb2.SettleClientDebtWithBalanceResponse.FromString,
             options,
             channel_credentials,
             insecure,
