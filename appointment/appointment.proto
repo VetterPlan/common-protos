@@ -24,6 +24,7 @@ service AppointmentService {
   rpc CancelAppointment (CancelAppointmentRequest) returns (AppointmentResponse);
   rpc AbortAppointment (AbortAppointmentRequest) returns (AppointmentResponse);
   rpc StopVisitsForRevokedConsent (StopVisitsForRevokedConsentRequest) returns (StopVisitsForRevokedConsentResponse);
+  rpc ReportRunningLate (ReportRunningLateRequest) returns (AppointmentResponse);
   rpc GetCancellationQuote (GetCancellationQuoteRequest) returns (GetCancellationQuoteResponse);
   rpc GetCancellationFeeAcknowledgement (GetCancellationFeeAcknowledgementRequest) returns (CancellationFeeAcknowledgement);
   rpc SetAppointmentProductCharge (SetAppointmentProductChargeRequest) returns (SetAppointmentProductChargeResponse);
@@ -334,6 +335,7 @@ message Appointment {
   string address_geo_source = 59;
   int32 address_geo_accuracy_m = 60;
   double quoted_visit_price = 61;
+  google.protobuf.Timestamp late_estimated_arrival_at = 62;
 }
 
 enum BookingPurpose {
@@ -419,6 +421,7 @@ enum NoShowFeeOutcome {
   // cuando la pague. NO_PAYMENT significa «no se cobra»; esto significa «se
   // cobra después», y confundirlos hace que el vet se coma el viaje siempre.
   NO_SHOW_FEE_OUTCOME_DEUDA = 7;
+  NO_SHOW_FEE_OUTCOME_WAIVED_VET_LATE = 8;
 }
 
 enum NoShowFeeDecision {
@@ -609,6 +612,11 @@ message ConfirmArrivalRequest {
 
 message StartConsentedVisitRequest {
   string appointment_id = 1;
+}
+
+message ReportRunningLateRequest {
+  string appointment_id = 1;
+  string estimated_arrival_at = 2;
 }
 
 message StopVisitsForRevokedConsentRequest {
