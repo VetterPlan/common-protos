@@ -462,6 +462,7 @@ message ShippingSettings {
   string fee_per_km = 3;
   string free_from_value = 4;
   int32 delivery_hours = 5;
+  string max_distance_km = 6;
 }
 
 message SetShippingSettingsRequest {
@@ -482,6 +483,7 @@ message HomeProductSuggestion {
   string outcome = 1;
   string reason = 2;
   Product product = 3;
+  bool plan_not_stocked = 4;
 }
 
 message HoldAppointmentProductsResponse {
