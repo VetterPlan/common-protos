@@ -402,6 +402,27 @@ message Case {
   bool                       requester_has_access  = 43;
   string                     attention_reason       = 44;
   string                     attention_reason_label = 45;
+  TeamRecommendation         team_recommendation    = 46;
+  string                     filed_from_thread_id   = 47;
+}
+
+message SuggestedTeamAction {
+  string              intent   = 1;
+  string              label    = 2;
+  map<string, string> params   = 3;
+  string              why      = 4;
+  repeated string     fact_ids = 5;
+}
+
+message TeamRecommendation {
+  string                       asks              = 1;
+  string                       recommendation    = 2;
+  string                       reasoning         = 3;
+  repeated string              fact_ids          = 4;
+  repeated SuggestedTeamAction suggested_actions = 5;
+  string                       source            = 6;
+  string                       escalation_reason = 7;
+  google.protobuf.Timestamp    created_at        = 8;
 }
 
 enum CaseParty {
