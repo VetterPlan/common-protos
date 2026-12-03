@@ -400,6 +400,8 @@ message Case {
   google.protobuf.Timestamp  last_message_at    = 41;
   bool                       assigned_to_requester = 42;
   bool                       requester_has_access  = 43;
+  string                     attention_reason       = 44;
+  string                     attention_reason_label = 45;
 }
 
 enum CaseParty {
@@ -457,6 +459,7 @@ message AdminListCasesRequest {
   AccessContext access      = 5;
   bool          assigned_to_requester = 6;
   bool          unassigned  = 7;
+  bool          only_assistant_handled = 8;
 }
 
 message TrustMetricsRequest {
@@ -713,6 +716,8 @@ message SupportThread {
   string                    vet_profile_id        = 28;
   string                    assistant_reply       = 29;
   bool                      requester_has_access  = 30;
+  string                    attention_reason       = 31;
+  string                    attention_reason_label = 32;
 }
 
 message SupportThreadResponse { SupportThread thread = 1; }
@@ -780,6 +785,7 @@ message AdminListSupportThreadsRequest {
   int32         limit                 = 4;
   int32         offset                = 5;
   AccessContext access                = 6;
+  bool          only_assistant_handled = 7;
 }
 
 message SupportThreadList {
