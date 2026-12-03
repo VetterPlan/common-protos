@@ -332,6 +332,7 @@ message Appointment {
   google.protobuf.Timestamp time_limit_at = 58;
   string address_geo_source = 59;
   int32 address_geo_accuracy_m = 60;
+  double quoted_visit_price = 61;
 }
 
 enum BookingPurpose {
