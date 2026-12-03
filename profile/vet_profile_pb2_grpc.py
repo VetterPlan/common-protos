@@ -143,10 +143,10 @@ class VetProfileServiceStub:
                 request_serializer=profile_dot_vet__profile__pb2.GetVetAvailableSlotsRequest.SerializeToString,
                 response_deserializer=profile_dot_vet__profile__pb2.VetAvailableSlotsResponse.FromString,
                 _registered_method=True)
-        self.GetTimeOffInWindow = channel.unary_unary(
-                '/profile.VetProfileService/GetTimeOffInWindow',
-                request_serializer=profile_dot_vet__profile__pb2.GetTimeOffInWindowRequest.SerializeToString,
-                response_deserializer=profile_dot_vet__profile__pb2.GetTimeOffInWindowResponse.FromString,
+        self.GetVetSchedulingInputs = channel.unary_unary(
+                '/profile.VetProfileService/GetVetSchedulingInputs',
+                request_serializer=profile_dot_vet__profile__pb2.GetVetSchedulingInputsRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.GetVetSchedulingInputsResponse.FromString,
                 _registered_method=True)
         self.IncrementCancellationStrike = channel.unary_unary(
                 '/profile.VetProfileService/IncrementCancellationStrike',
@@ -327,7 +327,7 @@ class VetProfileServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def GetTimeOffInWindow(self, request, context):
+    def GetVetSchedulingInputs(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -499,10 +499,10 @@ def add_VetProfileServiceServicer_to_server(servicer, server):
                     request_deserializer=profile_dot_vet__profile__pb2.GetVetAvailableSlotsRequest.FromString,
                     response_serializer=profile_dot_vet__profile__pb2.VetAvailableSlotsResponse.SerializeToString,
             ),
-            'GetTimeOffInWindow': grpc.unary_unary_rpc_method_handler(
-                    servicer.GetTimeOffInWindow,
-                    request_deserializer=profile_dot_vet__profile__pb2.GetTimeOffInWindowRequest.FromString,
-                    response_serializer=profile_dot_vet__profile__pb2.GetTimeOffInWindowResponse.SerializeToString,
+            'GetVetSchedulingInputs': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetVetSchedulingInputs,
+                    request_deserializer=profile_dot_vet__profile__pb2.GetVetSchedulingInputsRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.GetVetSchedulingInputsResponse.SerializeToString,
             ),
             'IncrementCancellationStrike': grpc.unary_unary_rpc_method_handler(
                     servicer.IncrementCancellationStrike,
@@ -1127,7 +1127,7 @@ class VetProfileService:
             _registered_method=True)
 
     @staticmethod
-    def GetTimeOffInWindow(request,
+    def GetVetSchedulingInputs(request,
             target,
             options=(),
             channel_credentials=None,
@@ -1140,9 +1140,9 @@ class VetProfileService:
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/profile.VetProfileService/GetTimeOffInWindow',
-            profile_dot_vet__profile__pb2.GetTimeOffInWindowRequest.SerializeToString,
-            profile_dot_vet__profile__pb2.GetTimeOffInWindowResponse.FromString,
+            '/profile.VetProfileService/GetVetSchedulingInputs',
+            profile_dot_vet__profile__pb2.GetVetSchedulingInputsRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.GetVetSchedulingInputsResponse.FromString,
             options,
             channel_credentials,
             insecure,

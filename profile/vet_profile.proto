@@ -38,7 +38,7 @@ service VetProfileService {
   rpc CheckVetAvailability (CheckVetAvailabilityRequest) returns (CheckVetAvailabilityResponse);
   rpc CheckBulkVetAvailability (CheckBulkVetAvailabilityRequest) returns (BulkVetAvailabilityResponse);
   rpc GetVetAvailableSlots (GetVetAvailableSlotsRequest) returns (VetAvailableSlotsResponse);
-  rpc GetTimeOffInWindow (GetTimeOffInWindowRequest) returns (GetTimeOffInWindowResponse);
+  rpc GetVetSchedulingInputs (GetVetSchedulingInputsRequest) returns (GetVetSchedulingInputsResponse);
 
   // ─── Cancellation Strikes (inter-service, called by Appointment Service) ───
   // Deprecado por E1-A8 F-2: un incremento no se puede reintentar sin saber si
@@ -572,10 +572,17 @@ message LiftStrikeSuspensionResponse {
   int32 cancellation_strikes = 2;
 }
 
-message GetTimeOffInWindowRequest {
+message GetVetSchedulingInputsRequest {
   repeated string vet_profile_ids = 1;
   string window_start = 2;
   string window_end = 3;
+}
+
+message WorkingDay {
+  string vet_profile_id = 1;
+  int32 day_of_week = 2;
+  string start_time = 3;
+  string end_time = 4;
 }
 
 message TimeOffInterval {
@@ -584,6 +591,7 @@ message TimeOffInterval {
   string end_datetime = 3;
 }
 
-message GetTimeOffInWindowResponse {
-  repeated TimeOffInterval intervals = 1;
+message GetVetSchedulingInputsResponse {
+  repeated WorkingDay working_days = 1;
+  repeated TimeOffInterval time_off = 2;
 }
