@@ -712,6 +712,7 @@ message OpenSupportThreadRequest {
   string        help_option_key = 3;
   AccessContext access          = 4;
   bool          with_assistant  = 5;
+  string        appointment_id  = 6;
 }
 
 message TeamOpenSupportThreadRequest {

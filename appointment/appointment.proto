@@ -78,6 +78,7 @@ service AppointmentService {
   rpc ResolveNoShowFeeReview (ResolveNoShowFeeReviewRequest) returns (ResolveNoShowFeeReviewResponse);
   rpc GetVisitTimeLimitSettings (GetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
   rpc SetVisitTimeLimitSettings (SetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
+  rpc GetChargeBasis (GetChargeBasisRequest) returns (ChargeBasis);
 }
 
 message ListAppointmentsRequest {
@@ -1293,4 +1294,36 @@ message VisitTimeLimitSettings {
 message SetVisitTimeLimitSettingsRequest {
   bool enabled = 1;
   int32 margin_minutes = 2;
+}
+
+enum ClientChargeKind {
+  CLIENT_CHARGE_KIND_UNSPECIFIED = 0;
+  CLIENT_CHARGE_KIND_NONE = 1;
+  CLIENT_CHARGE_KIND_LATE_CANCELLATION = 2;
+  CLIENT_CHARGE_KIND_NO_SHOW = 3;
+  CLIENT_CHARGE_KIND_CONSENT_REFUSED = 4;
+}
+
+message GetChargeBasisRequest {
+  string appointment_id = 1;
+}
+
+message ChargeBasis {
+  string appointment_id = 1;
+  string client_profile_id = 2;
+  ClientChargeKind kind = 3;
+  string payment_id = 4;
+  string charge_status = 5;
+  bool cause_established = 6;
+  repeated string missing_evidence = 7;
+  google.protobuf.Timestamp cancelled_at = 8;
+  string cancelled_by = 9;
+  google.protobuf.Timestamp window_start = 10;
+  google.protobuf.Timestamp accepted_at = 11;
+  google.protobuf.Timestamp arrival_pin_confirmed_at = 12;
+  google.protobuf.Timestamp geofence_arrived_at = 13;
+  google.protobuf.Timestamp late_waiver_granted_at = 14;
+  NoShowFeeOutcome no_show_fee_outcome = 15;
+  google.protobuf.Timestamp no_show_deadline = 16;
+  google.protobuf.Timestamp free_cancellation_deadline = 17;
 }

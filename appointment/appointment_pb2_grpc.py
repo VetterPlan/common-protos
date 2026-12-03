@@ -345,6 +345,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.SetVisitTimeLimitSettingsRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.VisitTimeLimitSettings.FromString,
                 _registered_method=True)
+        self.GetChargeBasis = channel.unary_unary(
+                '/appointment.AppointmentService/GetChargeBasis',
+                request_serializer=appointment_dot_appointment__pb2.GetChargeBasisRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.ChargeBasis.FromString,
+                _registered_method=True)
 
 
 class AppointmentServiceServicer:
@@ -721,6 +726,12 @@ class AppointmentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetChargeBasis(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_AppointmentServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -1023,6 +1034,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     servicer.SetVisitTimeLimitSettings,
                     request_deserializer=appointment_dot_appointment__pb2.SetVisitTimeLimitSettingsRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.VisitTimeLimitSettings.SerializeToString,
+            ),
+            'GetChargeBasis': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetChargeBasis,
+                    request_deserializer=appointment_dot_appointment__pb2.GetChargeBasisRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.ChargeBasis.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -2656,6 +2672,33 @@ class AppointmentService:
             '/appointment.AppointmentService/SetVisitTimeLimitSettings',
             appointment_dot_appointment__pb2.SetVisitTimeLimitSettingsRequest.SerializeToString,
             appointment_dot_appointment__pb2.VisitTimeLimitSettings.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetChargeBasis(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/GetChargeBasis',
+            appointment_dot_appointment__pb2.GetChargeBasisRequest.SerializeToString,
+            appointment_dot_appointment__pb2.ChargeBasis.FromString,
             options,
             channel_credentials,
             insecure,
