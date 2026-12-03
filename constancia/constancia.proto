@@ -437,6 +437,7 @@ message OpenCaseRequest {
   google.protobuf.Struct payload      = 6;
   AccessContext          access       = 7;
   CaseParty              side         = 8;
+  string                 idempotency_key = 9;
 }
 
 message GetCaseRequest       { string case_id = 1; AccessContext access = 2; }
@@ -488,6 +489,7 @@ message SendMessageRequest {
   string        case_id = 1;
   string        text    = 2;
   AccessContext access  = 3;
+  string        idempotency_key = 4;
 }
 
 message CloseCaseRequest {
@@ -721,6 +723,7 @@ message OpenSupportThreadRequest {
   AccessContext access          = 4;
   bool          with_assistant  = 5;
   string        appointment_id  = 6;
+  string        idempotency_key = 7;
 }
 
 message TeamOpenSupportThreadRequest {
@@ -740,6 +743,7 @@ message SendSupportThreadMessageRequest {
   string        thread_id = 1;
   string        text      = 2;
   AccessContext access    = 3;
+  string        idempotency_key = 4;
 }
 
 message ListSupportThreadMessagesRequest {
