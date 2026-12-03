@@ -338,6 +338,7 @@ message Appointment {
   int32 address_geo_accuracy_m = 60;
   double quoted_visit_price = 61;
   google.protobuf.Timestamp late_estimated_arrival_at = 62;
+  google.protobuf.Timestamp cancelled_at = 63;
 }
 
 enum BookingPurpose {
@@ -644,6 +645,7 @@ message CancelAppointmentRequest {
 message GetCancellationQuoteRequest {
   string appointment_id = 1;
   repeated string requester_profile_ids = 2;
+  bool only_this_appointment = 3;
 }
 
 message GetCancellationQuoteResponse {
