@@ -634,6 +634,7 @@ message HelpOptions {
 message TakeCaseRequest {
   string        case_id = 1;
   AccessContext access  = 2;
+  bool          only_if_unassigned = 3;
 }
 
 message ReassignCaseRequest {
@@ -800,6 +801,7 @@ message CloseSupportThreadRequest {
 message TakeSupportThreadRequest {
   string        thread_id = 1;
   AccessContext access    = 2;
+  bool          only_if_unassigned = 3;
 }
 
 message AddSupportThreadNoteRequest {
