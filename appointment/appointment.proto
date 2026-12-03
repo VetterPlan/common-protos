@@ -74,6 +74,7 @@ service AppointmentService {
   rpc ReconcileVetStrikes (ReconcileVetStrikesRequest) returns (ReconcileVetStrikesResponse);
   rpc ExcludeVetStrike (ExcludeVetStrikeRequest) returns (ExcludeVetStrikeResponse);
   rpc RestoreVetStrike (RestoreVetStrikeRequest) returns (RestoreVetStrikeResponse);
+  rpc AddVetStrikes (AddVetStrikesRequest) returns (AddVetStrikesResponse);
   rpc ListNoShowFeeReviews (ListNoShowFeeReviewsRequest) returns (ListNoShowFeeReviewsResponse);
   rpc ResolveNoShowFeeReview (ResolveNoShowFeeReviewRequest) returns (ResolveNoShowFeeReviewResponse);
   rpc GetVisitTimeLimitSettings (GetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
@@ -1265,6 +1266,21 @@ message RestoreVetStrikeRequest {
 
 message RestoreVetStrikeResponse {
   int32 computed_strikes = 1;
+}
+
+message AddVetStrikesRequest {
+  string vet_profile_id  = 1;
+  string appointment_id  = 2;
+  int32  count           = 3;
+  string reason          = 4;
+  string decided_by      = 5;
+  string case_id         = 6;
+  string idempotency_key = 7;
+}
+
+message AddVetStrikesResponse {
+  int32           computed_strikes = 1;
+  repeated string strike_ids       = 2;
 }
 
 message GetPetUpcomingAppointmentRequest {

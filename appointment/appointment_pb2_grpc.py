@@ -325,6 +325,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.RestoreVetStrikeRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.RestoreVetStrikeResponse.FromString,
                 _registered_method=True)
+        self.AddVetStrikes = channel.unary_unary(
+                '/appointment.AppointmentService/AddVetStrikes',
+                request_serializer=appointment_dot_appointment__pb2.AddVetStrikesRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.AddVetStrikesResponse.FromString,
+                _registered_method=True)
         self.ListNoShowFeeReviews = channel.unary_unary(
                 '/appointment.AppointmentService/ListNoShowFeeReviews',
                 request_serializer=appointment_dot_appointment__pb2.ListNoShowFeeReviewsRequest.SerializeToString,
@@ -702,6 +707,12 @@ class AppointmentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def AddVetStrikes(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ListNoShowFeeReviews(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1014,6 +1025,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     servicer.RestoreVetStrike,
                     request_deserializer=appointment_dot_appointment__pb2.RestoreVetStrikeRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.RestoreVetStrikeResponse.SerializeToString,
+            ),
+            'AddVetStrikes': grpc.unary_unary_rpc_method_handler(
+                    servicer.AddVetStrikes,
+                    request_deserializer=appointment_dot_appointment__pb2.AddVetStrikesRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.AddVetStrikesResponse.SerializeToString,
             ),
             'ListNoShowFeeReviews': grpc.unary_unary_rpc_method_handler(
                     servicer.ListNoShowFeeReviews,
@@ -2564,6 +2580,33 @@ class AppointmentService:
             '/appointment.AppointmentService/RestoreVetStrike',
             appointment_dot_appointment__pb2.RestoreVetStrikeRequest.SerializeToString,
             appointment_dot_appointment__pb2.RestoreVetStrikeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AddVetStrikes(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/AddVetStrikes',
+            appointment_dot_appointment__pb2.AddVetStrikesRequest.SerializeToString,
+            appointment_dot_appointment__pb2.AddVetStrikesResponse.FromString,
             options,
             channel_credentials,
             insecure,
