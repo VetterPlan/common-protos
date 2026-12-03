@@ -1224,6 +1224,8 @@ message VetStrikeEntry {
   string exclusion_reason = 8;
   string excluded_by = 9;
   google.protobuf.Timestamp excluded_at = 10;
+  string added_by = 11;
+  string case_id = 12;
 }
 
 message GetVetStrikeLedgerResponse {
