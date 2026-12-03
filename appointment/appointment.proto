@@ -23,6 +23,7 @@ service AppointmentService {
   rpc StartConsentedVisit (StartConsentedVisitRequest) returns (AppointmentResponse);
   rpc CancelAppointment (CancelAppointmentRequest) returns (AppointmentResponse);
   rpc AbortAppointment (AbortAppointmentRequest) returns (AppointmentResponse);
+  rpc StopVisitsForRevokedConsent (StopVisitsForRevokedConsentRequest) returns (StopVisitsForRevokedConsentResponse);
   rpc GetCancellationQuote (GetCancellationQuoteRequest) returns (GetCancellationQuoteResponse);
   rpc GetCancellationFeeAcknowledgement (GetCancellationFeeAcknowledgementRequest) returns (CancellationFeeAcknowledgement);
   rpc SetAppointmentProductCharge (SetAppointmentProductChargeRequest) returns (SetAppointmentProductChargeResponse);
@@ -608,6 +609,17 @@ message ConfirmArrivalRequest {
 
 message StartConsentedVisitRequest {
   string appointment_id = 1;
+}
+
+message StopVisitsForRevokedConsentRequest {
+  string appointment_group_id = 1;
+  string signature_id = 2;
+  string revoked_by_user_id = 3;
+}
+
+message StopVisitsForRevokedConsentResponse {
+  int32 aborted_count = 1;
+  int32 vet_notified_count = 2;
 }
 
 message CancelAppointmentRequest {
