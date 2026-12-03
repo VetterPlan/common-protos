@@ -192,6 +192,11 @@ class ConstanciaServiceStub:
                 request_serializer=constancia_dot_constancia__pb2.ListOnCallTeamRequest.SerializeToString,
                 response_deserializer=constancia_dot_constancia__pb2.OnCallTeam.FromString,
                 _registered_method=True)
+        self.ListTeam = channel.unary_unary(
+                '/constancia.ConstanciaService/ListTeam',
+                request_serializer=constancia_dot_constancia__pb2.ListTeamRequest.SerializeToString,
+                response_deserializer=constancia_dot_constancia__pb2.OnCallTeam.FromString,
+                _registered_method=True)
         self.OpenSupportThread = channel.unary_unary(
                 '/constancia.ConstanciaService/OpenSupportThread',
                 request_serializer=constancia_dot_constancia__pb2.OpenSupportThreadRequest.SerializeToString,
@@ -457,6 +462,12 @@ class ConstanciaServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListTeam(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def OpenSupportThread(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -683,6 +694,11 @@ def add_ConstanciaServiceServicer_to_server(servicer, server):
             'ListOnCallTeam': grpc.unary_unary_rpc_method_handler(
                     servicer.ListOnCallTeam,
                     request_deserializer=constancia_dot_constancia__pb2.ListOnCallTeamRequest.FromString,
+                    response_serializer=constancia_dot_constancia__pb2.OnCallTeam.SerializeToString,
+            ),
+            'ListTeam': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListTeam,
+                    request_deserializer=constancia_dot_constancia__pb2.ListTeamRequest.FromString,
                     response_serializer=constancia_dot_constancia__pb2.OnCallTeam.SerializeToString,
             ),
             'OpenSupportThread': grpc.unary_unary_rpc_method_handler(
@@ -1512,6 +1528,33 @@ class ConstanciaService:
             target,
             '/constancia.ConstanciaService/ListOnCallTeam',
             constancia_dot_constancia__pb2.ListOnCallTeamRequest.SerializeToString,
+            constancia_dot_constancia__pb2.OnCallTeam.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListTeam(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/constancia.ConstanciaService/ListTeam',
+            constancia_dot_constancia__pb2.ListTeamRequest.SerializeToString,
             constancia_dot_constancia__pb2.OnCallTeam.FromString,
             options,
             channel_credentials,
