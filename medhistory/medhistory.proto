@@ -252,6 +252,14 @@ service MedHistoryService {
   // Ley 576 de 2000: la historia clinica es obligatoria y confidencial, y es
   // la evidencia del veterinario sobre su propia conducta profesional.
   rpc AnonymizeClientData (AnonymizeClientDataRequest) returns (AnonymizeClientDataResponse);
+  // Baja de una veterinaria: quita su nombre de los consentimientos y conserva
+  // su tarjeta profesional, que identifica al profesional en el acto clinico.
+  rpc AnonymizeVetData (AnonymizeVetDataRequest) returns (AnonymizeVetDataResponse);
+  // La vet autoriza la orden de examenes que leyo. `fingerprint` es la huella
+  // que el registro le mostro: si la orden cambio desde entonces se rechaza con
+  // ABORTED y prefijo DIAGNOSTIC_ORDER_CHANGED. El cierre exige una
+  // autorizacion de la huella vigente.
+  rpc AuthorizeDiagnosticOrder (AuthorizeDiagnosticOrderRequest) returns (AuthorizeDiagnosticOrderResponse);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -665,6 +673,11 @@ message ConsultationRecord {
   google.protobuf.Timestamp passport_valid_until = 41;
   repeated ValidationIssue unrecorded_at_close = 42;
   ConsultationPurpose booking_purpose = 43;
+  // Huella de la orden de examenes tal como esta ahora; vacia si no hay nada
+  // que emitir. Es lo que se manda a AuthorizeDiagnosticOrder.
+  string diagnostic_order_fingerprint = 44;
+  // La vet autorizo exactamente esa huella.
+  bool diagnostic_order_authorized = 45;
 }
 
 message OwnerSections {
@@ -2069,6 +2082,26 @@ message AnonymizeClientDataResponse {
   int32 records_anonymized = 1;
   int32 summaries_cleared = 2;
   int32 consents_anonymized = 3;
+}
+
+message AuthorizeDiagnosticOrderRequest {
+  string record_id = 1;
+  AccessContext access = 2;
+  string fingerprint = 3;
+}
+
+message AuthorizeDiagnosticOrderResponse {
+  string fingerprint = 1;
+  google.protobuf.Timestamp authorized_at = 2;
+}
+
+message AnonymizeVetDataRequest {
+  string vet_profile_id = 1;
+}
+
+message AnonymizeVetDataResponse {
+  int32 consents_anonymized = 1;
+  int32 records_kept = 2;
 }
 
 message GetPassportValidityRequest {

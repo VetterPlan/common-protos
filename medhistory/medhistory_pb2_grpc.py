@@ -375,6 +375,16 @@ class MedHistoryServiceStub:
                 request_serializer=medhistory_dot_medhistory__pb2.AnonymizeClientDataRequest.SerializeToString,
                 response_deserializer=medhistory_dot_medhistory__pb2.AnonymizeClientDataResponse.FromString,
                 _registered_method=True)
+        self.AnonymizeVetData = channel.unary_unary(
+                '/medhistory.MedHistoryService/AnonymizeVetData',
+                request_serializer=medhistory_dot_medhistory__pb2.AnonymizeVetDataRequest.SerializeToString,
+                response_deserializer=medhistory_dot_medhistory__pb2.AnonymizeVetDataResponse.FromString,
+                _registered_method=True)
+        self.AuthorizeDiagnosticOrder = channel.unary_unary(
+                '/medhistory.MedHistoryService/AuthorizeDiagnosticOrder',
+                request_serializer=medhistory_dot_medhistory__pb2.AuthorizeDiagnosticOrderRequest.SerializeToString,
+                response_deserializer=medhistory_dot_medhistory__pb2.AuthorizeDiagnosticOrderResponse.FromString,
+                _registered_method=True)
 
 
 class MedHistoryServiceServicer:
@@ -905,6 +915,24 @@ class MedHistoryServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def AnonymizeVetData(self, request, context):
+        """Baja de una veterinaria: quita su nombre de los consentimientos y conserva
+        su tarjeta profesional, que identifica al profesional en el acto clinico.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def AuthorizeDiagnosticOrder(self, request, context):
+        """La vet autoriza la orden de examenes que leyo. `fingerprint` es la huella
+        que el registro le mostro: si la orden cambio desde entonces se rechaza con
+        ABORTED y prefijo DIAGNOSTIC_ORDER_CHANGED. El cierre exige una
+        autorizacion de la huella vigente.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_MedHistoryServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -1227,6 +1255,16 @@ def add_MedHistoryServiceServicer_to_server(servicer, server):
                     servicer.AnonymizeClientData,
                     request_deserializer=medhistory_dot_medhistory__pb2.AnonymizeClientDataRequest.FromString,
                     response_serializer=medhistory_dot_medhistory__pb2.AnonymizeClientDataResponse.SerializeToString,
+            ),
+            'AnonymizeVetData': grpc.unary_unary_rpc_method_handler(
+                    servicer.AnonymizeVetData,
+                    request_deserializer=medhistory_dot_medhistory__pb2.AnonymizeVetDataRequest.FromString,
+                    response_serializer=medhistory_dot_medhistory__pb2.AnonymizeVetDataResponse.SerializeToString,
+            ),
+            'AuthorizeDiagnosticOrder': grpc.unary_unary_rpc_method_handler(
+                    servicer.AuthorizeDiagnosticOrder,
+                    request_deserializer=medhistory_dot_medhistory__pb2.AuthorizeDiagnosticOrderRequest.FromString,
+                    response_serializer=medhistory_dot_medhistory__pb2.AuthorizeDiagnosticOrderResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -2978,6 +3016,60 @@ class MedHistoryService:
             '/medhistory.MedHistoryService/AnonymizeClientData',
             medhistory_dot_medhistory__pb2.AnonymizeClientDataRequest.SerializeToString,
             medhistory_dot_medhistory__pb2.AnonymizeClientDataResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AnonymizeVetData(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/medhistory.MedHistoryService/AnonymizeVetData',
+            medhistory_dot_medhistory__pb2.AnonymizeVetDataRequest.SerializeToString,
+            medhistory_dot_medhistory__pb2.AnonymizeVetDataResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AuthorizeDiagnosticOrder(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/medhistory.MedHistoryService/AuthorizeDiagnosticOrder',
+            medhistory_dot_medhistory__pb2.AuthorizeDiagnosticOrderRequest.SerializeToString,
+            medhistory_dot_medhistory__pb2.AuthorizeDiagnosticOrderResponse.FromString,
             options,
             channel_credentials,
             insecure,
