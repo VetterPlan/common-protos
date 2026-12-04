@@ -210,6 +210,11 @@ class MedHistoryServiceStub:
                 request_serializer=medhistory_dot_medhistory__pb2.GetConsultationRecordRequest.SerializeToString,
                 response_deserializer=medhistory_dot_medhistory__pb2.ConsultationRecordResponse.FromString,
                 _registered_method=True)
+        self.ListVetOpenRecords = channel.unary_unary(
+                '/medhistory.MedHistoryService/ListVetOpenRecords',
+                request_serializer=medhistory_dot_medhistory__pb2.ListVetOpenRecordsRequest.SerializeToString,
+                response_deserializer=medhistory_dot_medhistory__pb2.ListVetOpenRecordsResponse.FromString,
+                _registered_method=True)
         self.GetPetMedicalHistory = channel.unary_unary(
                 '/medhistory.MedHistoryService/GetPetMedicalHistory',
                 request_serializer=medhistory_dot_medhistory__pb2.GetPetMedicalHistoryRequest.SerializeToString,
@@ -660,6 +665,12 @@ class MedHistoryServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListVetOpenRecords(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GetPetMedicalHistory(self, request, context):
         """Timeline longitudinal del pet + tendencia de vitales. Un pet a la vez,
         nunca listado buscable (guardrail anti-fuga §8).
@@ -1090,6 +1101,11 @@ def add_MedHistoryServiceServicer_to_server(servicer, server):
                     servicer.GetConsultationRecord,
                     request_deserializer=medhistory_dot_medhistory__pb2.GetConsultationRecordRequest.FromString,
                     response_serializer=medhistory_dot_medhistory__pb2.ConsultationRecordResponse.SerializeToString,
+            ),
+            'ListVetOpenRecords': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListVetOpenRecords,
+                    request_deserializer=medhistory_dot_medhistory__pb2.ListVetOpenRecordsRequest.FromString,
+                    response_serializer=medhistory_dot_medhistory__pb2.ListVetOpenRecordsResponse.SerializeToString,
             ),
             'GetPetMedicalHistory': grpc.unary_unary_rpc_method_handler(
                     servicer.GetPetMedicalHistory,
@@ -2125,6 +2141,33 @@ class MedHistoryService:
             '/medhistory.MedHistoryService/GetConsultationRecord',
             medhistory_dot_medhistory__pb2.GetConsultationRecordRequest.SerializeToString,
             medhistory_dot_medhistory__pb2.ConsultationRecordResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListVetOpenRecords(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/medhistory.MedHistoryService/ListVetOpenRecords',
+            medhistory_dot_medhistory__pb2.ListVetOpenRecordsRequest.SerializeToString,
+            medhistory_dot_medhistory__pb2.ListVetOpenRecordsResponse.FromString,
             options,
             channel_credentials,
             insecure,

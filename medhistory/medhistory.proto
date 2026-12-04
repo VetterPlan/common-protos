@@ -139,6 +139,8 @@ service MedHistoryService {
   // Lectura por id o por appointment_id. Auditada.
   rpc GetConsultationRecord (GetConsultationRecordRequest) returns (ConsultationRecordResponse);
 
+  rpc ListVetOpenRecords (ListVetOpenRecordsRequest) returns (ListVetOpenRecordsResponse);
+
   // Timeline longitudinal del pet + tendencia de vitales. Un pet a la vez,
   // nunca listado buscable (guardrail anti-fuga §8).
   rpc GetPetMedicalHistory (GetPetMedicalHistoryRequest) returns (GetPetMedicalHistoryResponse);
@@ -1108,6 +1110,27 @@ message CountFinalizedRecordsResponse {
   // Abiertos en el periodo y todavía sin cerrar hoy. No es `started - finalized`:
   // un registro abierto en junio pudo cerrarse en julio.
   int32 still_open = 3;
+}
+
+message ListVetOpenRecordsRequest {
+  AccessContext access = 1;
+  repeated ConsultationStatus statuses = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message VetOpenRecord {
+  string record_id = 1;
+  string appointment_id = 2;
+  string pet_id = 3;
+  ConsultationStatus status = 4;
+  google.protobuf.Timestamp finalization_deadline = 5;
+  int32 revision = 6;
+}
+
+message ListVetOpenRecordsResponse {
+  repeated VetOpenRecord records = 1;
+  string next_page_token = 2;
 }
 
 message RecommendedDewormingDemandRequest {
