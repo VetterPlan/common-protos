@@ -1832,6 +1832,7 @@ message ConsentTemplate {
   google.protobuf.Timestamp published_at = 11;
   string published_by_user_id = 12;
   string notes = 13;
+  repeated string vet_act_fields = 14;
 }
 
 message GetConsentTemplateRequest {
@@ -1842,6 +1843,7 @@ message GetConsentTemplateRequest {
   string locale = 4;
   int32 version = 5;               // 0 = la vigente
   AccessContext access = 6;
+  ServiceType service_type = 7;
 }
 
 message ConsentTemplateResponse {
