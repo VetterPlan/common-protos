@@ -158,6 +158,16 @@ class VetCertificationServiceStub:
                 request_serializer=vet__certification_dot_vet__certification__pb2.GetCertificationRequirementsRequest.SerializeToString,
                 response_deserializer=vet__certification_dot_vet__certification__pb2.GetCertificationRequirementsResponse.FromString,
                 _registered_method=True)
+        self.UpdateAcademicCredential = channel.unary_unary(
+                '/vet_certification.VetCertificationService/UpdateAcademicCredential',
+                request_serializer=vet__certification_dot_vet__certification__pb2.UpdateAcademicCredentialRequest.SerializeToString,
+                response_deserializer=vet__certification_dot_vet__certification__pb2.AcademicCredentialResponse.FromString,
+                _registered_method=True)
+        self.RemoveAcademicCredential = channel.unary_unary(
+                '/vet_certification.VetCertificationService/RemoveAcademicCredential',
+                request_serializer=vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialRequest.SerializeToString,
+                response_deserializer=vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialResponse.FromString,
+                _registered_method=True)
 
 
 class VetCertificationServiceServicer:
@@ -335,6 +345,23 @@ class VetCertificationServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def UpdateAcademicCredential(self, request, context):
+        """Reescribe un titulo PENDING o REJECTED de la duena y lo devuelve a PENDING
+        (limpia el veredicto anterior). VERIFIED o REVOKED aborta FAILED_PRECONDITION:
+        lo verificado no se reescribe, se anade otro.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RemoveAcademicCredential(self, request, context):
+        """Quita un titulo PENDING o REJECTED de la duena (fila + archivo). VERIFIED o
+        REVOKED aborta FAILED_PRECONDITION: son evidencia de una revision.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_VetCertificationServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -452,6 +479,16 @@ def add_VetCertificationServiceServicer_to_server(servicer, server):
                     servicer.GetCertificationRequirements,
                     request_deserializer=vet__certification_dot_vet__certification__pb2.GetCertificationRequirementsRequest.FromString,
                     response_serializer=vet__certification_dot_vet__certification__pb2.GetCertificationRequirementsResponse.SerializeToString,
+            ),
+            'UpdateAcademicCredential': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateAcademicCredential,
+                    request_deserializer=vet__certification_dot_vet__certification__pb2.UpdateAcademicCredentialRequest.FromString,
+                    response_serializer=vet__certification_dot_vet__certification__pb2.AcademicCredentialResponse.SerializeToString,
+            ),
+            'RemoveAcademicCredential': grpc.unary_unary_rpc_method_handler(
+                    servicer.RemoveAcademicCredential,
+                    request_deserializer=vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialRequest.FromString,
+                    response_serializer=vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -1084,6 +1121,60 @@ class VetCertificationService:
             '/vet_certification.VetCertificationService/GetCertificationRequirements',
             vet__certification_dot_vet__certification__pb2.GetCertificationRequirementsRequest.SerializeToString,
             vet__certification_dot_vet__certification__pb2.GetCertificationRequirementsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateAcademicCredential(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/vet_certification.VetCertificationService/UpdateAcademicCredential',
+            vet__certification_dot_vet__certification__pb2.UpdateAcademicCredentialRequest.SerializeToString,
+            vet__certification_dot_vet__certification__pb2.AcademicCredentialResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RemoveAcademicCredential(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/vet_certification.VetCertificationService/RemoveAcademicCredential',
+            vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialRequest.SerializeToString,
+            vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialResponse.FromString,
             options,
             channel_credentials,
             insecure,

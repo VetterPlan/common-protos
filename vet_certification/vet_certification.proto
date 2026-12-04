@@ -71,6 +71,14 @@ service VetCertificationService {
   rpc ReviewAcademicCredential (ReviewAcademicCredentialRequest) returns (AcademicCredentialResponse);
   rpc GetVetPublicCredentials (GetVetPublicCredentialsRequest) returns (GetVetPublicCredentialsResponse);
   rpc GetCertificationRequirements (GetCertificationRequirementsRequest) returns (GetCertificationRequirementsResponse);
+
+  // Reescribe un titulo PENDING o REJECTED de la duena y lo devuelve a PENDING
+  // (limpia el veredicto anterior). VERIFIED o REVOKED aborta FAILED_PRECONDITION:
+  // lo verificado no se reescribe, se anade otro.
+  rpc UpdateAcademicCredential (UpdateAcademicCredentialRequest) returns (AcademicCredentialResponse);
+  // Quita un titulo PENDING o REJECTED de la duena (fila + archivo). VERIFIED o
+  // REVOKED aborta FAILED_PRECONDITION: son evidencia de una revision.
+  rpc RemoveAcademicCredential (RemoveAcademicCredentialRequest) returns (RemoveAcademicCredentialResponse);
 }
 
 enum AcademicDegree {
@@ -110,6 +118,33 @@ message AcademicCredential {
   string rejection_reason = 10;
   google.protobuf.Timestamp verified_at = 11;
   google.protobuf.Timestamp created_at = 12;
+  // URL GET prefirmada de vida corta del archivo subido. Solo en
+  // GetAcademicCredentials (lectura autorizada de la duena o del admin);
+  // vacia si no hay archivo o no se pudo firmar. Nunca se persiste.
+  string view_url = 13;
+  google.protobuf.Timestamp updated_at = 14;
+}
+
+message UpdateAcademicCredentialRequest {
+  string credential_id = 1;
+  string vet_profile_id = 2;            // duena; el servicio verifica titularidad
+  AcademicDegree degree = 3;
+  string title = 4;
+  string institution = 5;
+  string country = 6;
+  int32 year = 7;
+  string object_key = 8;                // vacio = conserva el archivo actual
+  string original_filename = 9;
+  string mime_type = 10;
+}
+
+message RemoveAcademicCredentialRequest {
+  string credential_id = 1;
+  string vet_profile_id = 2;            // duena; el servicio verifica titularidad
+}
+
+message RemoveAcademicCredentialResponse {
+  bool success = 1;
 }
 
 message SubmitAcademicCredentialRequest {
@@ -341,6 +376,17 @@ message Certification {
   // posterior a esa confirmacion. La misma afirmacion IDENTITY_MATCHED de la
   // tarjeta publica, expuesta a la duena de la certificacion.
   bool identity_matched = 29;
+  // Solo con status SUSPENDED: quien la suspendio. REGISTRY = el cotejo con el
+  // registro profesional; TEAM = una persona del equipo desde el panel. Los
+  // strikes de cancelacion no suspenden la certificacion: suspenden el perfil
+  // (VetProfile.suspension_reason), y la certificacion sigue APPROVED.
+  CertificationSuspensionSource suspended_by = 30;
+}
+
+enum CertificationSuspensionSource {
+  CERTIFICATION_SUSPENSION_SOURCE_UNSPECIFIED = 0;
+  CERTIFICATION_SUSPENSION_SOURCE_REGISTRY = 1;
+  CERTIFICATION_SUSPENSION_SOURCE_TEAM = 2;
 }
 
 enum RegistryNotFoundCause {
@@ -498,6 +544,11 @@ message ListCertificationsForReviewRequest {
   repeated RegistryStatus registry_statuses = 3;
   int32 limit = 4;                       // default 25, techo 100
   int32 offset = 5;
+  // Ademas de los estados pedidos, entran las certificaciones APPROVED con
+  // algun documento vigente esperando revision (una version nueva subida
+  // despues de aprobar). La version verificada anterior sigue sosteniendo la
+  // aprobacion hasta que un revisor decida.
+  bool include_document_updates = 6;
 }
 
 message CertificationReviewItem {
@@ -509,6 +560,8 @@ message CertificationReviewItem {
   int32 pending_academic_credentials = 6;
   google.protobuf.Timestamp waiting_since = 7;
   bool ready_to_approve = 8;
+  // Documentos vigentes con status PENDING: lo que espera un veredicto.
+  int32 documents_awaiting_review = 9;
 }
 
 message ListCertificationsForReviewResponse {
