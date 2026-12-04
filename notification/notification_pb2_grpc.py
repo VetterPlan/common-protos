@@ -65,6 +65,11 @@ class NotificationServiceStub:
                 request_serializer=notification_dot_notification__pb2.PurgeUserDeviceTokensRequest.SerializeToString,
                 response_deserializer=notification_dot_notification__pb2.PurgeUserDeviceTokensResponse.FromString,
                 _registered_method=True)
+        self.PurgeUserInbox = channel.unary_unary(
+                '/notification.NotificationService/PurgeUserInbox',
+                request_serializer=notification_dot_notification__pb2.PurgeUserInboxRequest.SerializeToString,
+                response_deserializer=notification_dot_notification__pb2.PurgeUserInboxResponse.FromString,
+                _registered_method=True)
         self.SendPushNotification = channel.unary_unary(
                 '/notification.NotificationService/SendPushNotification',
                 request_serializer=notification_dot_notification__pb2.SendPushNotificationRequest.SerializeToString,
@@ -194,6 +199,12 @@ class NotificationServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def PurgeUserDeviceTokens(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def PurgeUserInbox(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -330,6 +341,11 @@ def add_NotificationServiceServicer_to_server(servicer, server):
                     servicer.PurgeUserDeviceTokens,
                     request_deserializer=notification_dot_notification__pb2.PurgeUserDeviceTokensRequest.FromString,
                     response_serializer=notification_dot_notification__pb2.PurgeUserDeviceTokensResponse.SerializeToString,
+            ),
+            'PurgeUserInbox': grpc.unary_unary_rpc_method_handler(
+                    servicer.PurgeUserInbox,
+                    request_deserializer=notification_dot_notification__pb2.PurgeUserInboxRequest.FromString,
+                    response_serializer=notification_dot_notification__pb2.PurgeUserInboxResponse.SerializeToString,
             ),
             'SendPushNotification': grpc.unary_unary_rpc_method_handler(
                     servicer.SendPushNotification,
@@ -524,6 +540,33 @@ class NotificationService:
             '/notification.NotificationService/PurgeUserDeviceTokens',
             notification_dot_notification__pb2.PurgeUserDeviceTokensRequest.SerializeToString,
             notification_dot_notification__pb2.PurgeUserDeviceTokensResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def PurgeUserInbox(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/notification.NotificationService/PurgeUserInbox',
+            notification_dot_notification__pb2.PurgeUserInboxRequest.SerializeToString,
+            notification_dot_notification__pb2.PurgeUserInboxResponse.FromString,
             options,
             channel_credentials,
             insecure,
