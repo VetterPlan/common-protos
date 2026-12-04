@@ -151,6 +151,12 @@ message DimensionScore {
   int32             sample_size = 3;
   SegmentResolution segment    = 4;
   google.protobuf.Timestamp computed_at = 5;
+  int32 punctual_visits    = 6;
+  int32 measured_visits    = 7;
+  int32 distinct_reviewers = 8;
+  int32 improved_checkins  = 9;
+  int32 answered_checkins  = 10;
+  bool  has_counts         = 11;
 }
 
 // La afirmación con procedencia. Si no hay evidencia, no se emite la línea.
@@ -179,6 +185,8 @@ message VetScoreCard {
   int32  completed_appointments = 6;
   repeated ProvenanceLine lines = 7;
   google.protobuf.Timestamp computed_at = 8;
+  bool has_outcome_response_rate = 9;
+  bool has_reconsult_rate        = 10;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -258,6 +266,7 @@ message Review {
   ReviewReply reply = 8;
   RatingEventStatus status = 9;
   google.protobuf.Timestamp occurred_at = 10;
+  string rating_event_id = 11;
 }
 
 message ReviewResponse {
