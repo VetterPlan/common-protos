@@ -31,6 +31,7 @@ service RatingService {
   // ─── RESEÑAS ───
   rpc SubmitReview (SubmitReviewRequest) returns (ReviewResponse);
   rpc ListVetReviews (ListVetReviewsRequest) returns (ListVetReviewsResponse);
+  rpc GetVetReview (GetVetReviewRequest) returns (ReviewResponse);
   rpc ReplyToReview (ReplyToReviewRequest) returns (ReviewResponse);
 
   // ─── LECTURA ───
@@ -287,6 +288,14 @@ message ListVetReviewsResponse {
   // Sin esta nota la diferencia se lee como manipulación.
   StarRating star = 3;
   string aggregate_note = 4;
+}
+
+// La vet viaja en la petición: una reseña de otra vet responde NOT_FOUND, igual
+// que una que no existe. Se busca por id de la reseña o por la cita que reseña.
+message GetVetReviewRequest {
+  string vet_profile_id = 1;
+  string review_id = 2;
+  string appointment_id = 3;
 }
 
 message ReplyToReviewRequest {
