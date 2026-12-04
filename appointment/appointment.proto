@@ -80,6 +80,10 @@ service AppointmentService {
   rpc GetVisitTimeLimitSettings (GetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
   rpc SetVisitTimeLimitSettings (SetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
   rpc GetChargeBasis (GetChargeBasisRequest) returns (ChargeBasis);
+  rpc ProposeVetReschedule (ProposeVetRescheduleRequest) returns (VetRescheduleResponse);
+  rpc AcceptVetReschedule (AnswerVetRescheduleRequest) returns (VetRescheduleResponse);
+  rpc RejectVetReschedule (AnswerVetRescheduleRequest) returns (VetRescheduleResponse);
+  rpc GetVetRescheduleProposal (GetVetRescheduleProposalRequest) returns (VetRescheduleResponse);
 }
 
 message ListAppointmentsRequest {
@@ -704,6 +708,17 @@ message GetVetAppointmentsRequest {
   AppointmentStatus status_filter = 2;
   int32 limit = 3;
   int32 offset = 4;
+  VetAppointmentsOrder order = 5;
+  bool only_assigned = 6;
+  string visit_from = 7;
+  string visit_to = 8;
+  repeated AppointmentStatus statuses = 9;
+}
+
+enum VetAppointmentsOrder {
+  VET_APPOINTMENTS_ORDER_UNSPECIFIED = 0;
+  VET_APPOINTMENTS_ORDER_VISIT_ASC = 1;
+  VET_APPOINTMENTS_ORDER_VISIT_DESC = 2;
 }
 
 message GetAvailableVetsRequest {
@@ -733,6 +748,14 @@ message AppointmentResponse {
   Appointment appointment = 1;
   repeated Appointment group_appointments = 2;
   string cancellation_fee_waived_reason = 3;
+  repeated ExcludedGroupMember excluded_members = 4;
+}
+
+message ExcludedGroupMember {
+  string appointment_id = 1;
+  repeated string pet_ids = 2;
+  string code = 3;
+  string message = 4;
 }
 
 message AppointmentsResponse {
@@ -1346,4 +1369,49 @@ message ChargeBasis {
   NoShowFeeOutcome no_show_fee_outcome = 15;
   google.protobuf.Timestamp no_show_deadline = 16;
   google.protobuf.Timestamp free_cancellation_deadline = 17;
+}
+
+enum VetRescheduleStatus {
+  VET_RESCHEDULE_STATUS_UNSPECIFIED = 0;
+  VET_RESCHEDULE_STATUS_PENDING = 1;
+  VET_RESCHEDULE_STATUS_ACCEPTED = 2;
+  VET_RESCHEDULE_STATUS_REJECTED = 3;
+  VET_RESCHEDULE_STATUS_EXPIRED = 4;
+  VET_RESCHEDULE_STATUS_SUPERSEDED = 5;
+  VET_RESCHEDULE_STATUS_WITHDRAWN = 6;
+}
+
+message ProposeVetRescheduleRequest {
+  string appointment_id = 1;
+  string vet_profile_id = 2;
+  string new_visit_start = 3;
+  string reason = 4;
+}
+
+message AnswerVetRescheduleRequest {
+  string appointment_id = 1;
+  string proposal_id = 2;
+}
+
+message GetVetRescheduleProposalRequest {
+  string appointment_id = 1;
+}
+
+message VetRescheduleProposal {
+  string id = 1;
+  string group_id = 2;
+  string vet_profile_id = 3;
+  VetRescheduleStatus status = 4;
+  google.protobuf.Timestamp current_visit_start = 5;
+  google.protobuf.Timestamp proposed_visit_start = 6;
+  google.protobuf.Timestamp proposed_visit_end = 7;
+  google.protobuf.Timestamp expires_at = 8;
+  string reason = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp resolved_at = 11;
+}
+
+message VetRescheduleResponse {
+  VetRescheduleProposal proposal = 1;
+  repeated Appointment group_appointments = 2;
 }

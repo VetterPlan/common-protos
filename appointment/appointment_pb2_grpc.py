@@ -355,6 +355,26 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.GetChargeBasisRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.ChargeBasis.FromString,
                 _registered_method=True)
+        self.ProposeVetReschedule = channel.unary_unary(
+                '/appointment.AppointmentService/ProposeVetReschedule',
+                request_serializer=appointment_dot_appointment__pb2.ProposeVetRescheduleRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
+                _registered_method=True)
+        self.AcceptVetReschedule = channel.unary_unary(
+                '/appointment.AppointmentService/AcceptVetReschedule',
+                request_serializer=appointment_dot_appointment__pb2.AnswerVetRescheduleRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
+                _registered_method=True)
+        self.RejectVetReschedule = channel.unary_unary(
+                '/appointment.AppointmentService/RejectVetReschedule',
+                request_serializer=appointment_dot_appointment__pb2.AnswerVetRescheduleRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
+                _registered_method=True)
+        self.GetVetRescheduleProposal = channel.unary_unary(
+                '/appointment.AppointmentService/GetVetRescheduleProposal',
+                request_serializer=appointment_dot_appointment__pb2.GetVetRescheduleProposalRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
+                _registered_method=True)
 
 
 class AppointmentServiceServicer:
@@ -743,6 +763,30 @@ class AppointmentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ProposeVetReschedule(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def AcceptVetReschedule(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RejectVetReschedule(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetVetRescheduleProposal(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_AppointmentServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -1055,6 +1099,26 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     servicer.GetChargeBasis,
                     request_deserializer=appointment_dot_appointment__pb2.GetChargeBasisRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.ChargeBasis.SerializeToString,
+            ),
+            'ProposeVetReschedule': grpc.unary_unary_rpc_method_handler(
+                    servicer.ProposeVetReschedule,
+                    request_deserializer=appointment_dot_appointment__pb2.ProposeVetRescheduleRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.VetRescheduleResponse.SerializeToString,
+            ),
+            'AcceptVetReschedule': grpc.unary_unary_rpc_method_handler(
+                    servicer.AcceptVetReschedule,
+                    request_deserializer=appointment_dot_appointment__pb2.AnswerVetRescheduleRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.VetRescheduleResponse.SerializeToString,
+            ),
+            'RejectVetReschedule': grpc.unary_unary_rpc_method_handler(
+                    servicer.RejectVetReschedule,
+                    request_deserializer=appointment_dot_appointment__pb2.AnswerVetRescheduleRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.VetRescheduleResponse.SerializeToString,
+            ),
+            'GetVetRescheduleProposal': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetVetRescheduleProposal,
+                    request_deserializer=appointment_dot_appointment__pb2.GetVetRescheduleProposalRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.VetRescheduleResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -2742,6 +2806,114 @@ class AppointmentService:
             '/appointment.AppointmentService/GetChargeBasis',
             appointment_dot_appointment__pb2.GetChargeBasisRequest.SerializeToString,
             appointment_dot_appointment__pb2.ChargeBasis.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ProposeVetReschedule(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/ProposeVetReschedule',
+            appointment_dot_appointment__pb2.ProposeVetRescheduleRequest.SerializeToString,
+            appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AcceptVetReschedule(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/AcceptVetReschedule',
+            appointment_dot_appointment__pb2.AnswerVetRescheduleRequest.SerializeToString,
+            appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RejectVetReschedule(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/RejectVetReschedule',
+            appointment_dot_appointment__pb2.AnswerVetRescheduleRequest.SerializeToString,
+            appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetVetRescheduleProposal(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/GetVetRescheduleProposal',
+            appointment_dot_appointment__pb2.GetVetRescheduleProposalRequest.SerializeToString,
+            appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
             options,
             channel_credentials,
             insecure,
