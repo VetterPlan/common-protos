@@ -293,6 +293,26 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.GetVetEarningsRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.VetEarningsResponse.FromString,
                 _registered_method=True)
+        self.DeactivateBankAccount = channel.unary_unary(
+                '/payment.PaymentService/DeactivateBankAccount',
+                request_serializer=payment_dot_payment__pb2.DeactivateBankAccountRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.BankAccountResponse.FromString,
+                _registered_method=True)
+        self.SetPrimaryBankAccount = channel.unary_unary(
+                '/payment.PaymentService/SetPrimaryBankAccount',
+                request_serializer=payment_dot_payment__pb2.SetPrimaryBankAccountRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.BankAccountResponse.FromString,
+                _registered_method=True)
+        self.VerifyBankAccount = channel.unary_unary(
+                '/payment.PaymentService/VerifyBankAccount',
+                request_serializer=payment_dot_payment__pb2.VerifyBankAccountRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.BankAccountResponse.FromString,
+                _registered_method=True)
+        self.ListBankAccountsPendingVerification = channel.unary_unary(
+                '/payment.PaymentService/ListBankAccountsPendingVerification',
+                request_serializer=payment_dot_payment__pb2.ListBankAccountsPendingVerificationRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.BankAccountsResponse.FromString,
+                _registered_method=True)
         self.SetVetTaxProfile = channel.unary_unary(
                 '/payment.PaymentService/SetVetTaxProfile',
                 request_serializer=payment_dot_payment__pb2.SetVetTaxProfileRequest.SerializeToString,
@@ -773,7 +793,7 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def AddBankAccount(self, request, context):
-        """─── BANK ACCOUNTS & EARNINGS (3 RPCs) ───
+        """─── BANK ACCOUNTS & EARNINGS (7 RPCs) ───
 
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -787,6 +807,30 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def GetVetEarnings(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DeactivateBankAccount(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetPrimaryBankAccount(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def VerifyBankAccount(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListBankAccountsPendingVerification(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1269,6 +1313,26 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.GetVetEarnings,
                     request_deserializer=payment_dot_payment__pb2.GetVetEarningsRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.VetEarningsResponse.SerializeToString,
+            ),
+            'DeactivateBankAccount': grpc.unary_unary_rpc_method_handler(
+                    servicer.DeactivateBankAccount,
+                    request_deserializer=payment_dot_payment__pb2.DeactivateBankAccountRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.BankAccountResponse.SerializeToString,
+            ),
+            'SetPrimaryBankAccount': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetPrimaryBankAccount,
+                    request_deserializer=payment_dot_payment__pb2.SetPrimaryBankAccountRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.BankAccountResponse.SerializeToString,
+            ),
+            'VerifyBankAccount': grpc.unary_unary_rpc_method_handler(
+                    servicer.VerifyBankAccount,
+                    request_deserializer=payment_dot_payment__pb2.VerifyBankAccountRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.BankAccountResponse.SerializeToString,
+            ),
+            'ListBankAccountsPendingVerification': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListBankAccountsPendingVerification,
+                    request_deserializer=payment_dot_payment__pb2.ListBankAccountsPendingVerificationRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.BankAccountsResponse.SerializeToString,
             ),
             'SetVetTaxProfile': grpc.unary_unary_rpc_method_handler(
                     servicer.SetVetTaxProfile,
@@ -2788,6 +2852,114 @@ class PaymentService:
             '/payment.PaymentService/GetVetEarnings',
             payment_dot_payment__pb2.GetVetEarningsRequest.SerializeToString,
             payment_dot_payment__pb2.VetEarningsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DeactivateBankAccount(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/DeactivateBankAccount',
+            payment_dot_payment__pb2.DeactivateBankAccountRequest.SerializeToString,
+            payment_dot_payment__pb2.BankAccountResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetPrimaryBankAccount(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/SetPrimaryBankAccount',
+            payment_dot_payment__pb2.SetPrimaryBankAccountRequest.SerializeToString,
+            payment_dot_payment__pb2.BankAccountResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def VerifyBankAccount(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/VerifyBankAccount',
+            payment_dot_payment__pb2.VerifyBankAccountRequest.SerializeToString,
+            payment_dot_payment__pb2.BankAccountResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListBankAccountsPendingVerification(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/ListBankAccountsPendingVerification',
+            payment_dot_payment__pb2.ListBankAccountsPendingVerificationRequest.SerializeToString,
+            payment_dot_payment__pb2.BankAccountsResponse.FromString,
             options,
             channel_credentials,
             insecure,
