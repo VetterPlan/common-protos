@@ -31,6 +31,7 @@ service RatingService {
   // ─── RESEÑAS ───
   rpc SubmitReview (SubmitReviewRequest) returns (ReviewResponse);
   rpc ListVetReviews (ListVetReviewsRequest) returns (ListVetReviewsResponse);
+  rpc ListOwnVetReviews (ListVetReviewsRequest) returns (ListVetReviewsResponse);
   rpc GetVetReview (GetVetReviewRequest) returns (ReviewResponse);
   rpc ReplyToReview (ReplyToReviewRequest) returns (ReviewResponse);
 
@@ -119,6 +120,13 @@ enum ContestResolution {
   CONTEST_RESOLUTION_UNSPECIFIED = 0;
   CONTEST_RESOLUTION_UPHELD      = 1;
   CONTEST_RESOLUTION_VOIDED      = 2;
+}
+
+enum ReviewVoidReason {
+  REVIEW_VOID_REASON_UNSPECIFIED          = 0;
+  REVIEW_VOID_REASON_ABUSIVE              = 1;
+  REVIEW_VOID_REASON_NOT_ABOUT_THE_VISIT  = 2;
+  REVIEW_VOID_REASON_NOT_WRITTEN_BY_OWNER = 3;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -217,6 +225,7 @@ message OutcomeCheckIn {
   bool deferred_once = 7;
   google.protobuf.Timestamp due_at = 8;
   google.protobuf.Timestamp answered_at = 9;
+  string client_profile_id = 10;
 }
 
 message OutcomeCheckInResponse {
@@ -268,6 +277,7 @@ message Review {
   RatingEventStatus status = 9;
   google.protobuf.Timestamp occurred_at = 10;
   string rating_event_id = 11;
+  ReviewVoidReason void_reason = 12;
 }
 
 message ReviewResponse {
@@ -412,6 +422,8 @@ message RatingEvent {
   double value = 7;
   string status = 8;                  // "active", "contested", "annulled"
   google.protobuf.Timestamp occurred_at = 9;
+  OutcomeCheckIn check_in = 10;
+  ReviewVoidReason void_reason = 11;
 }
 
 message RatingEventResponse {
@@ -430,6 +442,7 @@ message ResolveContestRequest {
   ContestResolution resolution = 2;
   string case_id = 3;          // el expediente de Constancia que lo resolvió
   string resolved_by = 4;
+  ReviewVoidReason void_reason = 5;
 }
 
 message Contest {

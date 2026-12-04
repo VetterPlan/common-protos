@@ -140,6 +140,7 @@ service MedHistoryService {
   rpc GetConsultationRecord (GetConsultationRecordRequest) returns (ConsultationRecordResponse);
 
   rpc ListVetOpenRecords (ListVetOpenRecordsRequest) returns (ListVetOpenRecordsResponse);
+  rpc GetRecordClosureBasis (GetRecordClosureBasisRequest) returns (RecordClosureBasis);
 
   // Timeline longitudinal del pet + tendencia de vitales. Un pet a la vez,
   // nunca listado buscable (guardrail anti-fuga §8).
@@ -1110,6 +1111,22 @@ message CountFinalizedRecordsResponse {
   // Abiertos en el periodo y todavía sin cerrar hoy. No es `started - finalized`:
   // un registro abierto en junio pudo cerrarse en julio.
   int32 still_open = 3;
+}
+
+message GetRecordClosureBasisRequest {
+  string appointment_id = 1;
+}
+
+message RecordClosureBasis {
+  string record_id = 1;
+  string appointment_id = 2;
+  string vet_profile_id = 3;
+  ConsultationStatus status = 4;
+  google.protobuf.Timestamp finalization_deadline = 5;
+  google.protobuf.Timestamp finalized_at = 6;
+  bool closed_at_deadline = 7;
+  bool closed_within_deadline = 8;
+  bool deadline_passed_open = 9;
 }
 
 message ListVetOpenRecordsRequest {

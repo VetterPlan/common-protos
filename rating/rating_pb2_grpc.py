@@ -74,6 +74,11 @@ class RatingServiceStub:
                 request_serializer=rating_dot_rating__pb2.ListVetReviewsRequest.SerializeToString,
                 response_deserializer=rating_dot_rating__pb2.ListVetReviewsResponse.FromString,
                 _registered_method=True)
+        self.ListOwnVetReviews = channel.unary_unary(
+                '/rating.RatingService/ListOwnVetReviews',
+                request_serializer=rating_dot_rating__pb2.ListVetReviewsRequest.SerializeToString,
+                response_deserializer=rating_dot_rating__pb2.ListVetReviewsResponse.FromString,
+                _registered_method=True)
         self.GetVetReview = channel.unary_unary(
                 '/rating.RatingService/GetVetReview',
                 request_serializer=rating_dot_rating__pb2.GetVetReviewRequest.SerializeToString,
@@ -178,6 +183,12 @@ class RatingServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListOwnVetReviews(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GetVetReview(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -272,6 +283,11 @@ def add_RatingServiceServicer_to_server(servicer, server):
             ),
             'ListVetReviews': grpc.unary_unary_rpc_method_handler(
                     servicer.ListVetReviews,
+                    request_deserializer=rating_dot_rating__pb2.ListVetReviewsRequest.FromString,
+                    response_serializer=rating_dot_rating__pb2.ListVetReviewsResponse.SerializeToString,
+            ),
+            'ListOwnVetReviews': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListOwnVetReviews,
                     request_deserializer=rating_dot_rating__pb2.ListVetReviewsRequest.FromString,
                     response_serializer=rating_dot_rating__pb2.ListVetReviewsResponse.SerializeToString,
             ),
@@ -474,6 +490,33 @@ class RatingService:
             request,
             target,
             '/rating.RatingService/ListVetReviews',
+            rating_dot_rating__pb2.ListVetReviewsRequest.SerializeToString,
+            rating_dot_rating__pb2.ListVetReviewsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListOwnVetReviews(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rating.RatingService/ListOwnVetReviews',
             rating_dot_rating__pb2.ListVetReviewsRequest.SerializeToString,
             rating_dot_rating__pb2.ListVetReviewsResponse.FromString,
             options,

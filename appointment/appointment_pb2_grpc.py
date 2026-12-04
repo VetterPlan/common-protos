@@ -355,6 +355,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.GetChargeBasisRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.ChargeBasis.FromString,
                 _registered_method=True)
+        self.GetVisitReliabilityBasis = channel.unary_unary(
+                '/appointment.AppointmentService/GetVisitReliabilityBasis',
+                request_serializer=appointment_dot_appointment__pb2.GetVisitReliabilityBasisRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.VisitReliabilityBasis.FromString,
+                _registered_method=True)
         self.ProposeVetReschedule = channel.unary_unary(
                 '/appointment.AppointmentService/ProposeVetReschedule',
                 request_serializer=appointment_dot_appointment__pb2.ProposeVetRescheduleRequest.SerializeToString,
@@ -763,6 +768,12 @@ class AppointmentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetVisitReliabilityBasis(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ProposeVetReschedule(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1099,6 +1110,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     servicer.GetChargeBasis,
                     request_deserializer=appointment_dot_appointment__pb2.GetChargeBasisRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.ChargeBasis.SerializeToString,
+            ),
+            'GetVisitReliabilityBasis': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetVisitReliabilityBasis,
+                    request_deserializer=appointment_dot_appointment__pb2.GetVisitReliabilityBasisRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.VisitReliabilityBasis.SerializeToString,
             ),
             'ProposeVetReschedule': grpc.unary_unary_rpc_method_handler(
                     servicer.ProposeVetReschedule,
@@ -2806,6 +2822,33 @@ class AppointmentService:
             '/appointment.AppointmentService/GetChargeBasis',
             appointment_dot_appointment__pb2.GetChargeBasisRequest.SerializeToString,
             appointment_dot_appointment__pb2.ChargeBasis.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetVisitReliabilityBasis(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/GetVisitReliabilityBasis',
+            appointment_dot_appointment__pb2.GetVisitReliabilityBasisRequest.SerializeToString,
+            appointment_dot_appointment__pb2.VisitReliabilityBasis.FromString,
             options,
             channel_credentials,
             insecure,

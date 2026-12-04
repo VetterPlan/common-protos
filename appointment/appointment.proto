@@ -80,6 +80,7 @@ service AppointmentService {
   rpc GetVisitTimeLimitSettings (GetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
   rpc SetVisitTimeLimitSettings (SetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
   rpc GetChargeBasis (GetChargeBasisRequest) returns (ChargeBasis);
+  rpc GetVisitReliabilityBasis (GetVisitReliabilityBasisRequest) returns (VisitReliabilityBasis);
   rpc ProposeVetReschedule (ProposeVetRescheduleRequest) returns (VetRescheduleResponse);
   rpc AcceptVetReschedule (AnswerVetRescheduleRequest) returns (VetRescheduleResponse);
   rpc RejectVetReschedule (AnswerVetRescheduleRequest) returns (VetRescheduleResponse);
@@ -1369,6 +1370,31 @@ message ChargeBasis {
   NoShowFeeOutcome no_show_fee_outcome = 15;
   google.protobuf.Timestamp no_show_deadline = 16;
   google.protobuf.Timestamp free_cancellation_deadline = 17;
+}
+
+message GetVisitReliabilityBasisRequest {
+  string appointment_id = 1;
+}
+
+message VisitReliabilityBasis {
+  string appointment_id = 1;
+  string vet_profile_id = 2;
+  string client_profile_id = 3;
+  string status = 4;
+  bool visit_closed = 5;
+  google.protobuf.Timestamp agreed_start = 6;
+  google.protobuf.Timestamp measured_arrival_at = 7;
+  string arrival_measured_by = 8;
+  bool arrival_measured = 9;
+  bool arrived_late = 10;
+  int32 delay_minutes = 11;
+  int32 tolerance_minutes = 12;
+  google.protobuf.Timestamp arrival_pin_confirmed_at = 13;
+  bool rescheduled_by_client = 14;
+  bool cancelled_by_vet = 15;
+  bool cancellation_counts_as_strike = 16;
+  bool strike_excluded = 17;
+  string strike_group_id = 18;
 }
 
 enum VetRescheduleStatus {
