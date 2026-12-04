@@ -73,7 +73,7 @@ service PaymentService {
   rpc RequestPayout (RequestPayoutRequest) returns (PayoutResponse);
   rpc GetPayoutHistory (GetPayoutHistoryRequest) returns (PayoutHistoryResponse);
 
-  // ─── BANK ACCOUNTS & EARNINGS (7 RPCs) ───
+  // ─── BANK ACCOUNTS & EARNINGS (11 RPCs) ───
 
   rpc AddBankAccount (AddBankAccountRequest) returns (BankAccountResponse);
   rpc GetBankAccounts (GetBankAccountsRequest) returns (BankAccountsResponse);
@@ -82,6 +82,10 @@ service PaymentService {
   rpc SetPrimaryBankAccount (SetPrimaryBankAccountRequest) returns (BankAccountResponse);
   rpc VerifyBankAccount (VerifyBankAccountRequest) returns (BankAccountResponse);
   rpc ListBankAccountsPendingVerification (ListBankAccountsPendingVerificationRequest) returns (BankAccountsResponse);
+  rpc GenerateBankCertificateUploadUrl (GenerateBankCertificateUploadUrlRequest) returns (GenerateBankCertificateUploadUrlResponse);
+  rpc AttachBankCertificate (AttachBankCertificateRequest) returns (BankAccountResponse);
+  rpc GetBankCertificateUrl (GetBankCertificateUrlRequest) returns (BankCertificateUrlResponse);
+  rpc CheckBankAccountHolders (CheckBankAccountHoldersRequest) returns (CheckBankAccountHoldersResponse);
 
   // ─── PERFIL TRIBUTARIO Y OUTLOOK (P-3) ───
 
@@ -435,6 +439,8 @@ message VetBankAccount {
   google.protobuf.Timestamp verified_at = 12;
   string verified_by = 13;
   google.protobuf.Timestamp deactivated_at = 14;
+  bool has_certificate = 15;
+  google.protobuf.Timestamp certificate_uploaded_at = 16;
 }
 
 message VetPayout {
@@ -943,6 +949,57 @@ message ListBankAccountsPendingVerificationRequest {
   int32 offset = 2;
 }
 
+message GenerateBankCertificateUploadUrlRequest {
+  string vet_profile_id = 1;
+  string bank_account_id = 2;
+  string file_extension = 3;
+  string content_type = 4;
+}
+
+message GenerateBankCertificateUploadUrlResponse {
+  string upload_url = 1;
+  string object_key = 2;
+  int32 expires_in_seconds = 3;
+}
+
+message AttachBankCertificateRequest {
+  string vet_profile_id = 1;
+  string bank_account_id = 2;
+  string object_key = 3;
+}
+
+message GetBankCertificateUrlRequest {
+  string bank_account_id = 1;
+}
+
+message BankCertificateUrlResponse {
+  string url = 1;
+  int32 expires_in_seconds = 2;
+  string content_type = 3;
+  google.protobuf.Timestamp uploaded_at = 4;
+}
+
+enum BankHolderMatch {
+  BANK_HOLDER_MATCH_UNSPECIFIED = 0;
+  BANK_HOLDER_MATCH_MATCH = 1;
+  BANK_HOLDER_MATCH_MISMATCH = 2;
+  BANK_HOLDER_MATCH_NO_VERIFIED_DOCUMENT = 3;
+  BANK_HOLDER_MATCH_UNAVAILABLE = 4;
+}
+
+message CheckBankAccountHoldersRequest {
+  repeated string bank_account_ids = 1;
+}
+
+message BankAccountHolderCheck {
+  string bank_account_id = 1;
+  BankHolderMatch result = 2;
+}
+
+message CheckBankAccountHoldersResponse {
+  repeated BankAccountHolderCheck checks = 1;
+}
+
 // ─── Vet Earnings ───
 
 message GetVetBlockedEarningsRequest {
@@ -1093,6 +1150,7 @@ enum PayoutBlockedReason {
   PAYOUT_BLOCKED_REASON_NO_BANK_ACCOUNT = 9;
   PAYOUT_BLOCKED_REASON_OUTSTANDING_DEBT = 10;
   PAYOUT_BLOCKED_REASON_BELOW_MINIMUM = 11;
+  PAYOUT_BLOCKED_REASON_BANK_ACCOUNT_NOT_VERIFIED = 12;
 }
 
 message GetPayoutOutlookRequest {

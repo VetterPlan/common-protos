@@ -313,6 +313,26 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.ListBankAccountsPendingVerificationRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.BankAccountsResponse.FromString,
                 _registered_method=True)
+        self.GenerateBankCertificateUploadUrl = channel.unary_unary(
+                '/payment.PaymentService/GenerateBankCertificateUploadUrl',
+                request_serializer=payment_dot_payment__pb2.GenerateBankCertificateUploadUrlRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.GenerateBankCertificateUploadUrlResponse.FromString,
+                _registered_method=True)
+        self.AttachBankCertificate = channel.unary_unary(
+                '/payment.PaymentService/AttachBankCertificate',
+                request_serializer=payment_dot_payment__pb2.AttachBankCertificateRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.BankAccountResponse.FromString,
+                _registered_method=True)
+        self.GetBankCertificateUrl = channel.unary_unary(
+                '/payment.PaymentService/GetBankCertificateUrl',
+                request_serializer=payment_dot_payment__pb2.GetBankCertificateUrlRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.BankCertificateUrlResponse.FromString,
+                _registered_method=True)
+        self.CheckBankAccountHolders = channel.unary_unary(
+                '/payment.PaymentService/CheckBankAccountHolders',
+                request_serializer=payment_dot_payment__pb2.CheckBankAccountHoldersRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.CheckBankAccountHoldersResponse.FromString,
+                _registered_method=True)
         self.SetVetTaxProfile = channel.unary_unary(
                 '/payment.PaymentService/SetVetTaxProfile',
                 request_serializer=payment_dot_payment__pb2.SetVetTaxProfileRequest.SerializeToString,
@@ -793,7 +813,7 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def AddBankAccount(self, request, context):
-        """─── BANK ACCOUNTS & EARNINGS (7 RPCs) ───
+        """─── BANK ACCOUNTS & EARNINGS (11 RPCs) ───
 
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -831,6 +851,30 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def ListBankAccountsPendingVerification(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GenerateBankCertificateUploadUrl(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def AttachBankCertificate(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetBankCertificateUrl(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CheckBankAccountHolders(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1333,6 +1377,26 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.ListBankAccountsPendingVerification,
                     request_deserializer=payment_dot_payment__pb2.ListBankAccountsPendingVerificationRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.BankAccountsResponse.SerializeToString,
+            ),
+            'GenerateBankCertificateUploadUrl': grpc.unary_unary_rpc_method_handler(
+                    servicer.GenerateBankCertificateUploadUrl,
+                    request_deserializer=payment_dot_payment__pb2.GenerateBankCertificateUploadUrlRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.GenerateBankCertificateUploadUrlResponse.SerializeToString,
+            ),
+            'AttachBankCertificate': grpc.unary_unary_rpc_method_handler(
+                    servicer.AttachBankCertificate,
+                    request_deserializer=payment_dot_payment__pb2.AttachBankCertificateRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.BankAccountResponse.SerializeToString,
+            ),
+            'GetBankCertificateUrl': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetBankCertificateUrl,
+                    request_deserializer=payment_dot_payment__pb2.GetBankCertificateUrlRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.BankCertificateUrlResponse.SerializeToString,
+            ),
+            'CheckBankAccountHolders': grpc.unary_unary_rpc_method_handler(
+                    servicer.CheckBankAccountHolders,
+                    request_deserializer=payment_dot_payment__pb2.CheckBankAccountHoldersRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.CheckBankAccountHoldersResponse.SerializeToString,
             ),
             'SetVetTaxProfile': grpc.unary_unary_rpc_method_handler(
                     servicer.SetVetTaxProfile,
@@ -2960,6 +3024,114 @@ class PaymentService:
             '/payment.PaymentService/ListBankAccountsPendingVerification',
             payment_dot_payment__pb2.ListBankAccountsPendingVerificationRequest.SerializeToString,
             payment_dot_payment__pb2.BankAccountsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GenerateBankCertificateUploadUrl(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GenerateBankCertificateUploadUrl',
+            payment_dot_payment__pb2.GenerateBankCertificateUploadUrlRequest.SerializeToString,
+            payment_dot_payment__pb2.GenerateBankCertificateUploadUrlResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AttachBankCertificate(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/AttachBankCertificate',
+            payment_dot_payment__pb2.AttachBankCertificateRequest.SerializeToString,
+            payment_dot_payment__pb2.BankAccountResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetBankCertificateUrl(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GetBankCertificateUrl',
+            payment_dot_payment__pb2.GetBankCertificateUrlRequest.SerializeToString,
+            payment_dot_payment__pb2.BankCertificateUrlResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CheckBankAccountHolders(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/CheckBankAccountHolders',
+            payment_dot_payment__pb2.CheckBankAccountHoldersRequest.SerializeToString,
+            payment_dot_payment__pb2.CheckBankAccountHoldersResponse.FromString,
             options,
             channel_credentials,
             insecure,

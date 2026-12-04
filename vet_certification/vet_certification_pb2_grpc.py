@@ -168,6 +168,11 @@ class VetCertificationServiceStub:
                 request_serializer=vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialRequest.SerializeToString,
                 response_deserializer=vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialResponse.FromString,
                 _registered_method=True)
+        self.MatchVetIdentityDocument = channel.unary_unary(
+                '/vet_certification.VetCertificationService/MatchVetIdentityDocument',
+                request_serializer=vet__certification_dot_vet__certification__pb2.MatchVetIdentityDocumentRequest.SerializeToString,
+                response_deserializer=vet__certification_dot_vet__certification__pb2.MatchVetIdentityDocumentResponse.FromString,
+                _registered_method=True)
 
 
 class VetCertificationServiceServicer:
@@ -362,6 +367,12 @@ class VetCertificationServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def MatchVetIdentityDocument(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_VetCertificationServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -489,6 +500,11 @@ def add_VetCertificationServiceServicer_to_server(servicer, server):
                     servicer.RemoveAcademicCredential,
                     request_deserializer=vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialRequest.FromString,
                     response_serializer=vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialResponse.SerializeToString,
+            ),
+            'MatchVetIdentityDocument': grpc.unary_unary_rpc_method_handler(
+                    servicer.MatchVetIdentityDocument,
+                    request_deserializer=vet__certification_dot_vet__certification__pb2.MatchVetIdentityDocumentRequest.FromString,
+                    response_serializer=vet__certification_dot_vet__certification__pb2.MatchVetIdentityDocumentResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -1175,6 +1191,33 @@ class VetCertificationService:
             '/vet_certification.VetCertificationService/RemoveAcademicCredential',
             vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialRequest.SerializeToString,
             vet__certification_dot_vet__certification__pb2.RemoveAcademicCredentialResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def MatchVetIdentityDocument(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/vet_certification.VetCertificationService/MatchVetIdentityDocument',
+            vet__certification_dot_vet__certification__pb2.MatchVetIdentityDocumentRequest.SerializeToString,
+            vet__certification_dot_vet__certification__pb2.MatchVetIdentityDocumentResponse.FromString,
             options,
             channel_credentials,
             insecure,

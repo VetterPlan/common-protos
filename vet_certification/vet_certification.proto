@@ -79,6 +79,7 @@ service VetCertificationService {
   // Quita un titulo PENDING o REJECTED de la duena (fila + archivo). VERIFIED o
   // REVOKED aborta FAILED_PRECONDITION: son evidencia de una revision.
   rpc RemoveAcademicCredential (RemoveAcademicCredentialRequest) returns (RemoveAcademicCredentialResponse);
+  rpc MatchVetIdentityDocument (MatchVetIdentityDocumentRequest) returns (MatchVetIdentityDocumentResponse);
 }
 
 enum AcademicDegree {
@@ -736,4 +737,21 @@ message UpdateCertificationDetailsRequest {
   optional string document_number = 5;       // Ausente = no tocar; identico = conserva el sello
   DocumentIdType document_type = 6;          // Acompana a document_number; por defecto CC
   string updated_by = 7;                     // Required: UUID de quien actualiza
+}
+
+enum IdentityDocumentMatch {
+  IDENTITY_DOCUMENT_MATCH_UNSPECIFIED = 0;
+  IDENTITY_DOCUMENT_MATCH_MATCH = 1;
+  IDENTITY_DOCUMENT_MATCH_MISMATCH = 2;
+  IDENTITY_DOCUMENT_MATCH_NO_VERIFIED_DOCUMENT = 3;
+}
+
+message MatchVetIdentityDocumentRequest {
+  string vet_profile_id = 1;
+  DocumentIdType document_type = 2;
+  string document_number = 3;
+}
+
+message MatchVetIdentityDocumentResponse {
+  IdentityDocumentMatch result = 1;
 }
