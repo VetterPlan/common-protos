@@ -40,6 +40,10 @@ service NotificationService {
   rpc UnsubscribeLaunchWaitlist (LaunchWaitlistTokenRequest) returns (LaunchWaitlistTokenResponse);
   rpc ListLaunchWaitlist (ListLaunchWaitlistRequest) returns (ListLaunchWaitlistResponse);
   rpc NotifyLaunchWaitlist (NotifyLaunchWaitlistRequest) returns (NotifyLaunchWaitlistResponse);
+  rpc ListInbox (ListInboxRequest) returns (ListInboxResponse);
+  rpc CountUnreadInbox (CountUnreadInboxRequest) returns (CountUnreadInboxResponse);
+  rpc MarkInboxEntryRead (MarkInboxEntryReadRequest) returns (InboxEntry);
+  rpc MarkAllInboxRead (MarkAllInboxReadRequest) returns (MarkAllInboxReadResponse);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -193,6 +197,7 @@ message SendPushNotificationResponse {
   // siendo true —el aviso no se perdio— y esto dice cuando sale.
   bool   deferred          = 5;
   string deferred_until    = 6;
+  bool   stored_in_inbox   = 7;
 }
 
 message BroadcastToTopicRequest {
@@ -477,4 +482,43 @@ message NotifyLaunchWaitlistResponse {
   int32                     remaining    = 2;
   string                    store_url    = 3;
   google.protobuf.Timestamp deliver_from = 4;
+}
+
+message InboxEntry {
+  string id = 1;
+  NotificationEvent event = 2;
+  string title = 3;
+  string body = 4;
+  repeated NotificationDataEntry data = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp read_at = 7;
+}
+
+message ListInboxRequest {
+  int32 limit = 1;
+  string cursor = 2;
+  bool only_unread = 3;
+}
+
+message ListInboxResponse {
+  repeated InboxEntry entries = 1;
+  string next_cursor = 2;
+  int32 unread_count = 3;
+  google.protobuf.Timestamp retained_since = 4;
+}
+
+message CountUnreadInboxRequest {}
+
+message CountUnreadInboxResponse {
+  int32 unread_count = 1;
+}
+
+message MarkInboxEntryReadRequest {
+  string entry_id = 1;
+}
+
+message MarkAllInboxReadRequest {}
+
+message MarkAllInboxReadResponse {
+  int32 marked_count = 1;
 }

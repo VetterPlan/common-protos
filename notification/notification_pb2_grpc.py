@@ -140,6 +140,26 @@ class NotificationServiceStub:
                 request_serializer=notification_dot_notification__pb2.NotifyLaunchWaitlistRequest.SerializeToString,
                 response_deserializer=notification_dot_notification__pb2.NotifyLaunchWaitlistResponse.FromString,
                 _registered_method=True)
+        self.ListInbox = channel.unary_unary(
+                '/notification.NotificationService/ListInbox',
+                request_serializer=notification_dot_notification__pb2.ListInboxRequest.SerializeToString,
+                response_deserializer=notification_dot_notification__pb2.ListInboxResponse.FromString,
+                _registered_method=True)
+        self.CountUnreadInbox = channel.unary_unary(
+                '/notification.NotificationService/CountUnreadInbox',
+                request_serializer=notification_dot_notification__pb2.CountUnreadInboxRequest.SerializeToString,
+                response_deserializer=notification_dot_notification__pb2.CountUnreadInboxResponse.FromString,
+                _registered_method=True)
+        self.MarkInboxEntryRead = channel.unary_unary(
+                '/notification.NotificationService/MarkInboxEntryRead',
+                request_serializer=notification_dot_notification__pb2.MarkInboxEntryReadRequest.SerializeToString,
+                response_deserializer=notification_dot_notification__pb2.InboxEntry.FromString,
+                _registered_method=True)
+        self.MarkAllInboxRead = channel.unary_unary(
+                '/notification.NotificationService/MarkAllInboxRead',
+                request_serializer=notification_dot_notification__pb2.MarkAllInboxReadRequest.SerializeToString,
+                response_deserializer=notification_dot_notification__pb2.MarkAllInboxReadResponse.FromString,
+                _registered_method=True)
 
 
 class NotificationServiceServicer:
@@ -269,6 +289,30 @@ class NotificationServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListInbox(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CountUnreadInbox(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def MarkInboxEntryRead(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def MarkAllInboxRead(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_NotificationServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -361,6 +405,26 @@ def add_NotificationServiceServicer_to_server(servicer, server):
                     servicer.NotifyLaunchWaitlist,
                     request_deserializer=notification_dot_notification__pb2.NotifyLaunchWaitlistRequest.FromString,
                     response_serializer=notification_dot_notification__pb2.NotifyLaunchWaitlistResponse.SerializeToString,
+            ),
+            'ListInbox': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListInbox,
+                    request_deserializer=notification_dot_notification__pb2.ListInboxRequest.FromString,
+                    response_serializer=notification_dot_notification__pb2.ListInboxResponse.SerializeToString,
+            ),
+            'CountUnreadInbox': grpc.unary_unary_rpc_method_handler(
+                    servicer.CountUnreadInbox,
+                    request_deserializer=notification_dot_notification__pb2.CountUnreadInboxRequest.FromString,
+                    response_serializer=notification_dot_notification__pb2.CountUnreadInboxResponse.SerializeToString,
+            ),
+            'MarkInboxEntryRead': grpc.unary_unary_rpc_method_handler(
+                    servicer.MarkInboxEntryRead,
+                    request_deserializer=notification_dot_notification__pb2.MarkInboxEntryReadRequest.FromString,
+                    response_serializer=notification_dot_notification__pb2.InboxEntry.SerializeToString,
+            ),
+            'MarkAllInboxRead': grpc.unary_unary_rpc_method_handler(
+                    servicer.MarkAllInboxRead,
+                    request_deserializer=notification_dot_notification__pb2.MarkAllInboxReadRequest.FromString,
+                    response_serializer=notification_dot_notification__pb2.MarkAllInboxReadResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -865,6 +929,114 @@ class NotificationService:
             '/notification.NotificationService/NotifyLaunchWaitlist',
             notification_dot_notification__pb2.NotifyLaunchWaitlistRequest.SerializeToString,
             notification_dot_notification__pb2.NotifyLaunchWaitlistResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListInbox(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/notification.NotificationService/ListInbox',
+            notification_dot_notification__pb2.ListInboxRequest.SerializeToString,
+            notification_dot_notification__pb2.ListInboxResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CountUnreadInbox(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/notification.NotificationService/CountUnreadInbox',
+            notification_dot_notification__pb2.CountUnreadInboxRequest.SerializeToString,
+            notification_dot_notification__pb2.CountUnreadInboxResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def MarkInboxEntryRead(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/notification.NotificationService/MarkInboxEntryRead',
+            notification_dot_notification__pb2.MarkInboxEntryReadRequest.SerializeToString,
+            notification_dot_notification__pb2.InboxEntry.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def MarkAllInboxRead(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/notification.NotificationService/MarkAllInboxRead',
+            notification_dot_notification__pb2.MarkAllInboxReadRequest.SerializeToString,
+            notification_dot_notification__pb2.MarkAllInboxReadResponse.FromString,
             options,
             channel_credentials,
             insecure,
