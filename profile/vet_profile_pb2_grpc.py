@@ -93,6 +93,11 @@ class VetProfileServiceStub:
                 request_serializer=profile_dot_vet__profile__pb2.GetServiceTypePriceRangesRequest.SerializeToString,
                 response_deserializer=profile_dot_vet__profile__pb2.ServiceTypePriceRangesResponse.FromString,
                 _registered_method=True)
+        self.GetServicePriceLimits = channel.unary_unary(
+                '/profile.VetProfileService/GetServicePriceLimits',
+                request_serializer=profile_dot_vet__profile__pb2.GetServicePriceLimitsRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.ServicePriceLimitsResponse.FromString,
+                _registered_method=True)
         self.SetWorkingHours = channel.unary_unary(
                 '/profile.VetProfileService/SetWorkingHours',
                 request_serializer=profile_dot_vet__profile__pb2.SetWorkingHoursRequest.SerializeToString,
@@ -259,6 +264,12 @@ class VetProfileServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def GetServiceTypePriceRanges(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetServicePriceLimits(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -448,6 +459,11 @@ def add_VetProfileServiceServicer_to_server(servicer, server):
                     servicer.GetServiceTypePriceRanges,
                     request_deserializer=profile_dot_vet__profile__pb2.GetServiceTypePriceRangesRequest.FromString,
                     response_serializer=profile_dot_vet__profile__pb2.ServiceTypePriceRangesResponse.SerializeToString,
+            ),
+            'GetServicePriceLimits': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetServicePriceLimits,
+                    request_deserializer=profile_dot_vet__profile__pb2.GetServicePriceLimitsRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.ServicePriceLimitsResponse.SerializeToString,
             ),
             'SetWorkingHours': grpc.unary_unary_rpc_method_handler(
                     servicer.SetWorkingHours,
@@ -846,6 +862,33 @@ class VetProfileService:
             '/profile.VetProfileService/GetServiceTypePriceRanges',
             profile_dot_vet__profile__pb2.GetServiceTypePriceRangesRequest.SerializeToString,
             profile_dot_vet__profile__pb2.ServiceTypePriceRangesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetServicePriceLimits(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/GetServicePriceLimits',
+            profile_dot_vet__profile__pb2.GetServicePriceLimitsRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.ServicePriceLimitsResponse.FromString,
             options,
             channel_credentials,
             insecure,

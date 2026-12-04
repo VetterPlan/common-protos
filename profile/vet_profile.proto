@@ -22,6 +22,7 @@ service VetProfileService {
   rpc RemoveServicePrice (RemoveServicePriceRequest) returns (RemoveServicePriceResponse);
   rpc GetVetsByService (GetVetsByServiceRequest) returns (VetsByServiceResponse);
   rpc GetServiceTypePriceRanges (GetServiceTypePriceRangesRequest) returns (ServiceTypePriceRangesResponse);
+  rpc GetServicePriceLimits (GetServicePriceLimitsRequest) returns (ServicePriceLimitsResponse);
 
   // ─── Working Hours ───
   rpc SetWorkingHours (SetWorkingHoursRequest) returns (WorkingHoursResponse);
@@ -184,6 +185,7 @@ message UpdateVetProfileRequest {
   optional string address = 18;
   optional string city = 19;
   optional string country_code = 20;  // ISO 3166-1 alpha-2
+  repeated string clear_fields = 21;
 }
 
 message UpdateVetProfileStatusRequest {
@@ -318,6 +320,26 @@ message ServiceTypePriceRange {
 message ServiceTypePriceRangesResponse {
   repeated ServiceTypePriceRange ranges = 1;
   int32 total_service_types = 2;
+}
+
+message GetServicePriceLimitsRequest {
+}
+
+message PriceLimit {
+  int64 min_price = 1;
+  int64 max_price = 2;
+}
+
+message ServicePriceLimit {
+  string service_type = 1;
+  VetServiceType service_type_code = 2;
+  PriceLimit limit = 3;
+}
+
+message ServicePriceLimitsResponse {
+  repeated ServicePriceLimit services = 1;
+  PriceLimit vaccine_price = 2;
+  PriceLimit vaccination_visit_price = 3;
 }
 
 // ============================================================================
