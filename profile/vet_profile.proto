@@ -242,6 +242,8 @@ message SetServicePriceRequest {
 
 message ServicePriceResponse {
   ServicePrice price = 1;
+  ReferencePriceRange reference = 2;
+  bool reference_withheld = 3;
 }
 
 message GetVetServicePricesRequest {
@@ -330,10 +332,18 @@ message PriceLimit {
   int64 max_price = 2;
 }
 
+message ReferencePriceRange {
+  int64 min_price = 1;
+  int64 max_price = 2;
+  string source = 3;
+}
+
 message ServicePriceLimit {
   string service_type = 1;
   VetServiceType service_type_code = 2;
   PriceLimit limit = 3;
+  ReferencePriceRange reference = 4;
+  bool reference_withheld = 5;
 }
 
 message ServicePriceLimitsResponse {
