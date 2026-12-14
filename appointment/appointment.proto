@@ -85,6 +85,9 @@ service AppointmentService {
   rpc AcceptVetReschedule (AnswerVetRescheduleRequest) returns (VetRescheduleResponse);
   rpc RejectVetReschedule (AnswerVetRescheduleRequest) returns (VetRescheduleResponse);
   rpc GetVetRescheduleProposal (GetVetRescheduleProposalRequest) returns (VetRescheduleResponse);
+  rpc SendVisitChatMessage (SendVisitChatMessageRequest) returns (VisitChatMessage);
+  rpc ListVisitChatMessages (ListVisitChatMessagesRequest) returns (ListVisitChatMessagesResponse);
+  rpc HoldVisitChat (HoldVisitChatRequest) returns (HoldVisitChatResponse);
 }
 
 message ListAppointmentsRequest {
@@ -430,6 +433,7 @@ enum NoShowFeeOutcome {
   // cobra después», y confundirlos hace que el vet se coma el viaje siempre.
   NO_SHOW_FEE_OUTCOME_DEUDA = 7;
   NO_SHOW_FEE_OUTCOME_WAIVED_VET_LATE = 8;
+  NO_SHOW_FEE_OUTCOME_PENDING_NO_CONTACT = 9;
 }
 
 enum NoShowFeeDecision {
@@ -1440,4 +1444,49 @@ message VetRescheduleProposal {
 message VetRescheduleResponse {
   VetRescheduleProposal proposal = 1;
   repeated Appointment group_appointments = 2;
+}
+
+enum VisitChatSender {
+  VISIT_CHAT_SENDER_UNSPECIFIED = 0;
+  VISIT_CHAT_SENDER_VET = 1;
+  VISIT_CHAT_SENDER_CLIENT = 2;
+}
+
+message SendVisitChatMessageRequest {
+  string appointment_id = 1;
+  string body = 2;
+}
+
+message VisitChatMessage {
+  string id = 1;
+  string appointment_group_id = 2;
+  VisitChatSender sender = 3;
+  google.protobuf.Timestamp sent_at = 4;
+  string body = 5;
+  bool body_purged = 6;
+  string appointment_id = 7;
+}
+
+message ListVisitChatMessagesRequest {
+  string appointment_id = 1;
+}
+
+message ListVisitChatMessagesResponse {
+  repeated VisitChatMessage messages = 1;
+  bool open = 2;
+  google.protobuf.Timestamp closed_at = 3;
+  google.protobuf.Timestamp body_purge_at = 4;
+  bool held = 5;
+  string vet_profile_id = 6;
+  string client_profile_id = 7;
+}
+
+message HoldVisitChatRequest {
+  string appointment_id = 1;
+  string case_id = 2;
+}
+
+message HoldVisitChatResponse {
+  bool held = 1;
+  bool body_available = 2;
 }

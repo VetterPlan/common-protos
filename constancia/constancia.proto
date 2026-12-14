@@ -72,6 +72,7 @@ service ConstanciaService {
   rpc DeleteUserSupportThreads (DeleteUserSupportThreadsRequest) returns (DeleteUserSupportThreadsResponse);
   rpc ReassignSupportThread (ReassignSupportThreadRequest) returns (SupportThreadResponse);
   rpc HandSupportThreadToPerson (HandSupportThreadToPersonRequest) returns (SupportThreadResponse);
+  rpc ListCasesOnResources (ListCasesOnResourcesRequest) returns (ListCasesOnResourcesResponse);
 }
 
 // ─── Contexto de acceso ────────────────────────────────────────────────────
@@ -854,4 +855,12 @@ message ReassignSupportThreadRequest {
 message HandSupportThreadToPersonRequest {
   string        thread_id = 1;
   AccessContext access    = 2;
+}
+
+message ListCasesOnResourcesRequest {
+  repeated string resource_ids = 1;
+}
+
+message ListCasesOnResourcesResponse {
+  repeated string case_ids = 1;
 }

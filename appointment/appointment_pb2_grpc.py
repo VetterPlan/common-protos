@@ -380,6 +380,21 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.GetVetRescheduleProposalRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
                 _registered_method=True)
+        self.SendVisitChatMessage = channel.unary_unary(
+                '/appointment.AppointmentService/SendVisitChatMessage',
+                request_serializer=appointment_dot_appointment__pb2.SendVisitChatMessageRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.VisitChatMessage.FromString,
+                _registered_method=True)
+        self.ListVisitChatMessages = channel.unary_unary(
+                '/appointment.AppointmentService/ListVisitChatMessages',
+                request_serializer=appointment_dot_appointment__pb2.ListVisitChatMessagesRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.ListVisitChatMessagesResponse.FromString,
+                _registered_method=True)
+        self.HoldVisitChat = channel.unary_unary(
+                '/appointment.AppointmentService/HoldVisitChat',
+                request_serializer=appointment_dot_appointment__pb2.HoldVisitChatRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.HoldVisitChatResponse.FromString,
+                _registered_method=True)
 
 
 class AppointmentServiceServicer:
@@ -798,6 +813,24 @@ class AppointmentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SendVisitChatMessage(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListVisitChatMessages(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def HoldVisitChat(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_AppointmentServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -1135,6 +1168,21 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     servicer.GetVetRescheduleProposal,
                     request_deserializer=appointment_dot_appointment__pb2.GetVetRescheduleProposalRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.VetRescheduleResponse.SerializeToString,
+            ),
+            'SendVisitChatMessage': grpc.unary_unary_rpc_method_handler(
+                    servicer.SendVisitChatMessage,
+                    request_deserializer=appointment_dot_appointment__pb2.SendVisitChatMessageRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.VisitChatMessage.SerializeToString,
+            ),
+            'ListVisitChatMessages': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListVisitChatMessages,
+                    request_deserializer=appointment_dot_appointment__pb2.ListVisitChatMessagesRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.ListVisitChatMessagesResponse.SerializeToString,
+            ),
+            'HoldVisitChat': grpc.unary_unary_rpc_method_handler(
+                    servicer.HoldVisitChat,
+                    request_deserializer=appointment_dot_appointment__pb2.HoldVisitChatRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.HoldVisitChatResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -2957,6 +3005,87 @@ class AppointmentService:
             '/appointment.AppointmentService/GetVetRescheduleProposal',
             appointment_dot_appointment__pb2.GetVetRescheduleProposalRequest.SerializeToString,
             appointment_dot_appointment__pb2.VetRescheduleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SendVisitChatMessage(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/SendVisitChatMessage',
+            appointment_dot_appointment__pb2.SendVisitChatMessageRequest.SerializeToString,
+            appointment_dot_appointment__pb2.VisitChatMessage.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListVisitChatMessages(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/ListVisitChatMessages',
+            appointment_dot_appointment__pb2.ListVisitChatMessagesRequest.SerializeToString,
+            appointment_dot_appointment__pb2.ListVisitChatMessagesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def HoldVisitChat(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/HoldVisitChat',
+            appointment_dot_appointment__pb2.HoldVisitChatRequest.SerializeToString,
+            appointment_dot_appointment__pb2.HoldVisitChatResponse.FromString,
             options,
             channel_credentials,
             insecure,

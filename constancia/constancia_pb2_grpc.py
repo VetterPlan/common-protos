@@ -272,6 +272,11 @@ class ConstanciaServiceStub:
                 request_serializer=constancia_dot_constancia__pb2.HandSupportThreadToPersonRequest.SerializeToString,
                 response_deserializer=constancia_dot_constancia__pb2.SupportThreadResponse.FromString,
                 _registered_method=True)
+        self.ListCasesOnResources = channel.unary_unary(
+                '/constancia.ConstanciaService/ListCasesOnResources',
+                request_serializer=constancia_dot_constancia__pb2.ListCasesOnResourcesRequest.SerializeToString,
+                response_deserializer=constancia_dot_constancia__pb2.ListCasesOnResourcesResponse.FromString,
+                _registered_method=True)
 
 
 class ConstanciaServiceServicer:
@@ -558,6 +563,12 @@ class ConstanciaServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListCasesOnResources(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_ConstanciaServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -775,6 +786,11 @@ def add_ConstanciaServiceServicer_to_server(servicer, server):
                     servicer.HandSupportThreadToPerson,
                     request_deserializer=constancia_dot_constancia__pb2.HandSupportThreadToPersonRequest.FromString,
                     response_serializer=constancia_dot_constancia__pb2.SupportThreadResponse.SerializeToString,
+            ),
+            'ListCasesOnResources': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListCasesOnResources,
+                    request_deserializer=constancia_dot_constancia__pb2.ListCasesOnResourcesRequest.FromString,
+                    response_serializer=constancia_dot_constancia__pb2.ListCasesOnResourcesResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -1961,6 +1977,33 @@ class ConstanciaService:
             '/constancia.ConstanciaService/HandSupportThreadToPerson',
             constancia_dot_constancia__pb2.HandSupportThreadToPersonRequest.SerializeToString,
             constancia_dot_constancia__pb2.SupportThreadResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListCasesOnResources(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/constancia.ConstanciaService/ListCasesOnResources',
+            constancia_dot_constancia__pb2.ListCasesOnResourcesRequest.SerializeToString,
+            constancia_dot_constancia__pb2.ListCasesOnResourcesResponse.FromString,
             options,
             channel_credentials,
             insecure,
