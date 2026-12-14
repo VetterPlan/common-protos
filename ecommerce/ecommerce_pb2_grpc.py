@@ -184,6 +184,11 @@ class EcommerceServiceStub:
                 request_serializer=ecommerce_dot_ecommerce__pb2.ListProductsRequest.SerializeToString,
                 response_deserializer=ecommerce_dot_ecommerce__pb2.ListProductsResponse.FromString,
                 _registered_method=True)
+        self.GenerateProductPhotoUploadUrl = channel.unary_unary(
+                '/ecommerce.EcommerceService/GenerateProductPhotoUploadUrl',
+                request_serializer=ecommerce_dot_ecommerce__pb2.GenerateProductPhotoUploadUrlRequest.SerializeToString,
+                response_deserializer=ecommerce_dot_ecommerce__pb2.ProductPhotoUploadUrl.FromString,
+                _registered_method=True)
         self.ReceiveLot = channel.unary_unary(
                 '/ecommerce.EcommerceService/ReceiveLot',
                 request_serializer=ecommerce_dot_ecommerce__pb2.ReceiveLotRequest.SerializeToString,
@@ -399,6 +404,12 @@ class EcommerceServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GenerateProductPhotoUploadUrl(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ReceiveLot(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -587,6 +598,11 @@ def add_EcommerceServiceServicer_to_server(servicer, server):
                     servicer.ListProducts,
                     request_deserializer=ecommerce_dot_ecommerce__pb2.ListProductsRequest.FromString,
                     response_serializer=ecommerce_dot_ecommerce__pb2.ListProductsResponse.SerializeToString,
+            ),
+            'GenerateProductPhotoUploadUrl': grpc.unary_unary_rpc_method_handler(
+                    servicer.GenerateProductPhotoUploadUrl,
+                    request_deserializer=ecommerce_dot_ecommerce__pb2.GenerateProductPhotoUploadUrlRequest.FromString,
+                    response_serializer=ecommerce_dot_ecommerce__pb2.ProductPhotoUploadUrl.SerializeToString,
             ),
             'ReceiveLot': grpc.unary_unary_rpc_method_handler(
                     servicer.ReceiveLot,
@@ -1429,6 +1445,33 @@ class EcommerceService:
             '/ecommerce.EcommerceService/ListProducts',
             ecommerce_dot_ecommerce__pb2.ListProductsRequest.SerializeToString,
             ecommerce_dot_ecommerce__pb2.ListProductsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GenerateProductPhotoUploadUrl(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/ecommerce.EcommerceService/GenerateProductPhotoUploadUrl',
+            ecommerce_dot_ecommerce__pb2.GenerateProductPhotoUploadUrlRequest.SerializeToString,
+            ecommerce_dot_ecommerce__pb2.ProductPhotoUploadUrl.FromString,
             options,
             channel_credentials,
             insecure,

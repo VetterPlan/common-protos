@@ -34,6 +34,7 @@ service EcommerceService {
   rpc SetProductActive(SetProductActiveRequest) returns (Product);
   rpc GetProduct(GetProductRequest) returns (Product);
   rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+  rpc GenerateProductPhotoUploadUrl(GenerateProductPhotoUploadUrlRequest) returns (ProductPhotoUploadUrl);
 
   rpc ReceiveLot(ReceiveLotRequest) returns (StockMovement);
   rpc WriteOffStock(WriteOffStockRequest) returns (StockMovement);
@@ -523,4 +524,17 @@ message RecordOrderNotAppliedRequest {
   string actor_user_id = 2;
   string reason = 3;
   string note = 4;
+}
+
+message GenerateProductPhotoUploadUrlRequest {
+  string actor_user_id = 1;
+  string file_extension = 2;
+  string content_type = 3;
+}
+
+message ProductPhotoUploadUrl {
+  string upload_url = 1;
+  string file_url = 2;
+  int32 expires_in_seconds = 3;
+  int32 max_bytes = 4;
 }
