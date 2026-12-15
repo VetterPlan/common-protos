@@ -292,6 +292,16 @@ class ConstanciaServiceStub:
                 request_serializer=constancia_dot_constancia__pb2.SetAssistantSwitchRequest.SerializeToString,
                 response_deserializer=constancia_dot_constancia__pb2.AssistantSwitches.FromString,
                 _registered_method=True)
+        self.TeamOpenCase = channel.unary_unary(
+                '/constancia.ConstanciaService/TeamOpenCase',
+                request_serializer=constancia_dot_constancia__pb2.TeamOpenCaseRequest.SerializeToString,
+                response_deserializer=constancia_dot_constancia__pb2.CaseResponse.FromString,
+                _registered_method=True)
+        self.SuggestTeamReply = channel.unary_unary(
+                '/constancia.ConstanciaService/SuggestTeamReply',
+                request_serializer=constancia_dot_constancia__pb2.SuggestTeamReplyRequest.SerializeToString,
+                response_deserializer=constancia_dot_constancia__pb2.TeamReplySuggestion.FromString,
+                _registered_method=True)
 
 
 class ConstanciaServiceServicer:
@@ -602,6 +612,18 @@ class ConstanciaServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def TeamOpenCase(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SuggestTeamReply(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_ConstanciaServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -839,6 +861,16 @@ def add_ConstanciaServiceServicer_to_server(servicer, server):
                     servicer.SetAssistantSwitch,
                     request_deserializer=constancia_dot_constancia__pb2.SetAssistantSwitchRequest.FromString,
                     response_serializer=constancia_dot_constancia__pb2.AssistantSwitches.SerializeToString,
+            ),
+            'TeamOpenCase': grpc.unary_unary_rpc_method_handler(
+                    servicer.TeamOpenCase,
+                    request_deserializer=constancia_dot_constancia__pb2.TeamOpenCaseRequest.FromString,
+                    response_serializer=constancia_dot_constancia__pb2.CaseResponse.SerializeToString,
+            ),
+            'SuggestTeamReply': grpc.unary_unary_rpc_method_handler(
+                    servicer.SuggestTeamReply,
+                    request_deserializer=constancia_dot_constancia__pb2.SuggestTeamReplyRequest.FromString,
+                    response_serializer=constancia_dot_constancia__pb2.TeamReplySuggestion.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -2133,6 +2165,60 @@ class ConstanciaService:
             '/constancia.ConstanciaService/SetAssistantSwitch',
             constancia_dot_constancia__pb2.SetAssistantSwitchRequest.SerializeToString,
             constancia_dot_constancia__pb2.AssistantSwitches.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def TeamOpenCase(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/constancia.ConstanciaService/TeamOpenCase',
+            constancia_dot_constancia__pb2.TeamOpenCaseRequest.SerializeToString,
+            constancia_dot_constancia__pb2.CaseResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SuggestTeamReply(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/constancia.ConstanciaService/SuggestTeamReply',
+            constancia_dot_constancia__pb2.SuggestTeamReplyRequest.SerializeToString,
+            constancia_dot_constancia__pb2.TeamReplySuggestion.FromString,
             options,
             channel_credentials,
             insecure,

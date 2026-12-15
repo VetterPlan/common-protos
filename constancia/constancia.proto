@@ -76,6 +76,8 @@ service ConstanciaService {
   rpc RejectPlan (RejectPlanRequest) returns (CaseResponse);
   rpc GetAssistantSwitches (GetAssistantSwitchesRequest) returns (AssistantSwitches);
   rpc SetAssistantSwitch (SetAssistantSwitchRequest) returns (AssistantSwitches);
+  rpc TeamOpenCase (TeamOpenCaseRequest) returns (CaseResponse);
+  rpc SuggestTeamReply (SuggestTeamReplyRequest) returns (TeamReplySuggestion);
 }
 
 // ─── Contexto de acceso ────────────────────────────────────────────────────
@@ -486,6 +488,7 @@ message AdminListCasesRequest {
   bool          assigned_to_requester = 6;
   bool          unassigned  = 7;
   bool          only_assistant_handled = 8;
+  string        user_id     = 9;
 }
 
 message TrustMetricsRequest {
@@ -908,4 +911,25 @@ message ListCasesOnResourcesRequest {
 
 message ListCasesOnResourcesResponse {
   repeated string case_ids = 1;
+}
+
+message TeamOpenCaseRequest {
+  string        user_id        = 1;
+  CaseParty     side           = 2;
+  string        trigger        = 3;
+  string        appointment_id = 4;
+  string        reason         = 5;
+  AccessContext access         = 6;
+}
+
+message SuggestTeamReplyRequest {
+  string        thread_id = 1;
+  string        case_id   = 2;
+  AccessContext access    = 3;
+}
+
+message TeamReplySuggestion {
+  bool   available          = 1;
+  string text               = 2;
+  string unavailable_reason = 3;
 }
