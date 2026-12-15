@@ -43,6 +43,7 @@ service AuthService {
   rpc GetPendingLegalAcceptances (GetPendingLegalAcceptancesRequest) returns (GetPendingLegalAcceptancesResponse);
   rpc PublishLegalDocument (PublishLegalDocumentRequest) returns (LegalDocumentResponse);
   rpc ListLegalDocuments (ListLegalDocumentsRequest) returns (ListLegalDocumentsResponse);
+  rpc GetTermsAcceptanceAt (GetTermsAcceptanceAtRequest) returns (TermsAcceptanceAt);
 
   // Canal de habeas data (Ley 1581): consultas (10 dias habiles) y reclamos
   // (15), con vencimiento calculado al radicar y prorroga unica informada.
@@ -536,4 +537,23 @@ message DataRightsRequestResponse {
 
 message DataRightsRequestsResponse {
   repeated DataRightsRequest requests = 1;
+}
+
+message GetTermsAcceptanceAtRequest {
+  string user_id          = 1;
+  string holder_pseudonym = 2;
+  string doc_type         = 3;
+  string at               = 4;
+}
+
+message TermsAcceptanceAt {
+  bool   found         = 1;
+  string doc_type      = 2;
+  int32  version       = 3;
+  string body_hash     = 4;
+  string accepted_at   = 5;
+  string ip            = 6;
+  string app_version   = 7;
+  string copy_sent_at  = 8;
+  bool   by_pseudonym  = 9;
 }

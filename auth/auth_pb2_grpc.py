@@ -214,6 +214,11 @@ class AuthServiceStub:
                 request_serializer=auth_dot_auth__pb2.ListLegalDocumentsRequest.SerializeToString,
                 response_deserializer=auth_dot_auth__pb2.ListLegalDocumentsResponse.FromString,
                 _registered_method=True)
+        self.GetTermsAcceptanceAt = channel.unary_unary(
+                '/auth.AuthService/GetTermsAcceptanceAt',
+                request_serializer=auth_dot_auth__pb2.GetTermsAcceptanceAtRequest.SerializeToString,
+                response_deserializer=auth_dot_auth__pb2.TermsAcceptanceAt.FromString,
+                _registered_method=True)
         self.SubmitDataRightsRequest = channel.unary_unary(
                 '/auth.AuthService/SubmitDataRightsRequest',
                 request_serializer=auth_dot_auth__pb2.SubmitDataRightsRequestRequest.SerializeToString,
@@ -459,6 +464,12 @@ class AuthServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetTermsAcceptanceAt(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def SubmitDataRightsRequest(self, request, context):
         """Canal de habeas data (Ley 1581): consultas (10 dias habiles) y reclamos
         (15), con vencimiento calculado al radicar y prorroga unica informada.
@@ -667,6 +678,11 @@ def add_AuthServiceServicer_to_server(servicer, server):
                     servicer.ListLegalDocuments,
                     request_deserializer=auth_dot_auth__pb2.ListLegalDocumentsRequest.FromString,
                     response_serializer=auth_dot_auth__pb2.ListLegalDocumentsResponse.SerializeToString,
+            ),
+            'GetTermsAcceptanceAt': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetTermsAcceptanceAt,
+                    request_deserializer=auth_dot_auth__pb2.GetTermsAcceptanceAtRequest.FromString,
+                    response_serializer=auth_dot_auth__pb2.TermsAcceptanceAt.SerializeToString,
             ),
             'SubmitDataRightsRequest': grpc.unary_unary_rpc_method_handler(
                     servicer.SubmitDataRightsRequest,
@@ -1661,6 +1677,33 @@ class AuthService:
             '/auth.AuthService/ListLegalDocuments',
             auth_dot_auth__pb2.ListLegalDocumentsRequest.SerializeToString,
             auth_dot_auth__pb2.ListLegalDocumentsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetTermsAcceptanceAt(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/auth.AuthService/GetTermsAcceptanceAt',
+            auth_dot_auth__pb2.GetTermsAcceptanceAtRequest.SerializeToString,
+            auth_dot_auth__pb2.TermsAcceptanceAt.FromString,
             options,
             channel_credentials,
             insecure,

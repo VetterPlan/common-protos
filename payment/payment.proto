@@ -41,6 +41,7 @@ service PaymentService {
   rpc ReportRefundUndeliverable (ReportRefundUndeliverableRequest) returns (RefundResponse);
   rpc GetFailedRefundCredit (GetFailedRefundCreditRequest) returns (FailedRefundCreditResponse);
   rpc AbandonFailedRefundCredit (AbandonFailedRefundCreditRequest) returns (FailedRefundCreditResponse);
+  rpc RecordManualChargeback (RecordManualChargebackRequest) returns (ManualChargebackResponse);
   rpc GetClientCollectionStatus (GetClientCollectionStatusRequest) returns (GetClientCollectionStatusResponse);
   rpc SettleClientDebtWithBalance (SettleClientDebtWithBalanceRequest) returns (SettleClientDebtWithBalanceResponse);
   rpc ListFailedCollections (ListFailedCollectionsRequest) returns (ListFailedCollectionsResponse);
@@ -1953,4 +1954,22 @@ message GetLedgerGateStatusResponse {
   repeated string reasons = 3;
   int32 green_streak_days = 4;
   int32 required_days = 5;
+}
+
+message RecordManualChargebackRequest {
+  string payment_id        = 1;
+  string amount            = 2;
+  string gateway_reference = 3;
+  string reason            = 4;
+  string actor_user_id     = 5;
+}
+
+message ManualChargebackResponse {
+  string payment_id          = 1;
+  string status              = 2;
+  bool   already_recorded    = 3;
+  string reversed_by_bank    = 4;
+  string recovered_from_vet  = 5;
+  string left_as_vet_debt    = 6;
+  string platform_loss       = 7;
 }

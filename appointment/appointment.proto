@@ -81,6 +81,7 @@ service AppointmentService {
   rpc SetVisitTimeLimitSettings (SetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
   rpc GetChargeBasis (GetChargeBasisRequest) returns (ChargeBasis);
   rpc GetVisitReliabilityBasis (GetVisitReliabilityBasisRequest) returns (VisitReliabilityBasis);
+  rpc GetChargebackBasis (GetChargebackBasisRequest) returns (ChargebackBasis);
   rpc ProposeVetReschedule (ProposeVetRescheduleRequest) returns (VetRescheduleResponse);
   rpc AcceptVetReschedule (AnswerVetRescheduleRequest) returns (VetRescheduleResponse);
   rpc RejectVetReschedule (AnswerVetRescheduleRequest) returns (VetRescheduleResponse);
@@ -1490,4 +1491,31 @@ message HoldVisitChatRequest {
 message HoldVisitChatResponse {
   bool held = 1;
   bool body_available = 2;
+}
+
+message GetChargebackBasisRequest {
+  string appointment_id = 1;
+}
+
+message ChargebackBasis {
+  string appointment_id                              = 1;
+  string group_id                                    = 2;
+  string client_profile_id                           = 3;
+  string holder_pseudonym                            = 4;
+  string vet_profile_id                              = 5;
+  string status                                      = 6;
+  google.protobuf.Timestamp created_at               = 7;
+  google.protobuf.Timestamp accepted_at              = 8;
+  google.protobuf.Timestamp scheduled_start          = 9;
+  string estimated_price                             = 10;
+  string final_price                                 = 11;
+  string currency                                    = 12;
+  google.protobuf.Timestamp en_route_at              = 13;
+  google.protobuf.Timestamp geofence_arrived_at      = 14;
+  bool   arrival_distance_measured                   = 15;
+  int32  arrival_distance_m                          = 16;
+  bool   arrival_overridden                          = 17;
+  google.protobuf.Timestamp arrival_pin_confirmed_at = 18;
+  google.protobuf.Timestamp started_at               = 19;
+  google.protobuf.Timestamp completed_at             = 20;
 }

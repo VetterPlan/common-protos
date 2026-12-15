@@ -153,6 +153,11 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.AbandonFailedRefundCreditRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.FailedRefundCreditResponse.FromString,
                 _registered_method=True)
+        self.RecordManualChargeback = channel.unary_unary(
+                '/payment.PaymentService/RecordManualChargeback',
+                request_serializer=payment_dot_payment__pb2.RecordManualChargebackRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ManualChargebackResponse.FromString,
+                _registered_method=True)
         self.GetClientCollectionStatus = channel.unary_unary(
                 '/payment.PaymentService/GetClientCollectionStatus',
                 request_serializer=payment_dot_payment__pb2.GetClientCollectionStatusRequest.SerializeToString,
@@ -653,6 +658,12 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def AbandonFailedRefundCredit(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RecordManualChargeback(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1217,6 +1228,11 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.AbandonFailedRefundCredit,
                     request_deserializer=payment_dot_payment__pb2.AbandonFailedRefundCreditRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.FailedRefundCreditResponse.SerializeToString,
+            ),
+            'RecordManualChargeback': grpc.unary_unary_rpc_method_handler(
+                    servicer.RecordManualChargeback,
+                    request_deserializer=payment_dot_payment__pb2.RecordManualChargebackRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ManualChargebackResponse.SerializeToString,
             ),
             'GetClientCollectionStatus': grpc.unary_unary_rpc_method_handler(
                     servicer.GetClientCollectionStatus,
@@ -2160,6 +2176,33 @@ class PaymentService:
             '/payment.PaymentService/AbandonFailedRefundCredit',
             payment_dot_payment__pb2.AbandonFailedRefundCreditRequest.SerializeToString,
             payment_dot_payment__pb2.FailedRefundCreditResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RecordManualChargeback(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/RecordManualChargeback',
+            payment_dot_payment__pb2.RecordManualChargebackRequest.SerializeToString,
+            payment_dot_payment__pb2.ManualChargebackResponse.FromString,
             options,
             channel_credentials,
             insecure,

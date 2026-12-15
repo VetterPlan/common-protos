@@ -78,6 +78,7 @@ service ConstanciaService {
   rpc SetAssistantSwitch (SetAssistantSwitchRequest) returns (AssistantSwitches);
   rpc TeamOpenCase (TeamOpenCaseRequest) returns (CaseResponse);
   rpc SuggestTeamReply (SuggestTeamReplyRequest) returns (TeamReplySuggestion);
+  rpc BuildChargebackDossier (BuildChargebackDossierRequest) returns (ChargebackDossier);
 }
 
 // ─── Contexto de acceso ────────────────────────────────────────────────────
@@ -932,4 +933,39 @@ message TeamReplySuggestion {
   bool   available          = 1;
   string text               = 2;
   string unavailable_reason = 3;
+}
+
+message BuildChargebackDossierRequest {
+  string        appointment_id = 1;
+  string        payment_id     = 2;
+  AccessContext access         = 3;
+}
+
+enum DossierSectionStatus {
+  DOSSIER_SECTION_STATUS_UNSPECIFIED = 0;
+  DOSSIER_SECTION_STATUS_PRESENT     = 1;
+  DOSSIER_SECTION_STATUS_MISSING     = 2;
+  DOSSIER_SECTION_STATUS_UNAVAILABLE = 3;
+}
+
+message DossierLine {
+  string label = 1;
+  string value = 2;
+}
+
+message DossierSection {
+  string               key    = 1;
+  string               title  = 2;
+  DossierSectionStatus status = 3;
+  string               note   = 4;
+  repeated DossierLine lines  = 5;
+  string               source = 6;
+}
+
+message ChargebackDossier {
+  string                    appointment_id = 1;
+  string                    payment_id     = 2;
+  google.protobuf.Timestamp generated_at   = 3;
+  bool                      complete       = 4;
+  repeated DossierSection   sections       = 5;
 }

@@ -141,6 +141,7 @@ service MedHistoryService {
 
   rpc ListVetOpenRecords (ListVetOpenRecordsRequest) returns (ListVetOpenRecordsResponse);
   rpc GetRecordClosureBasis (GetRecordClosureBasisRequest) returns (RecordClosureBasis);
+  rpc GetChargebackEvidence (GetChargebackEvidenceRequest) returns (ChargebackEvidence);
 
   // Timeline longitudinal del pet + tendencia de vitales. Un pet a la vez,
   // nunca listado buscable (guardrail anti-fuga §8).
@@ -2167,4 +2168,26 @@ message ApplicationGuideStep {
 message ApplicationGuide {
   string presentation = 1;
   repeated ApplicationGuideStep steps = 2;
+}
+
+message GetChargebackEvidenceRequest {
+  string appointment_id = 1;
+}
+
+message ChargebackEvidence {
+  bool   record_found                              = 1;
+  string record_id                                 = 2;
+  ConsultationStatus record_status                 = 3;
+  google.protobuf.Timestamp finalized_at           = 4;
+  bool   closed_at_deadline                        = 5;
+  bool   consent_found                             = 6;
+  int32  consent_template_version                  = 7;
+  string consent_rendered_hash                     = 8;
+  google.protobuf.Timestamp consent_accepted_at    = 9;
+  google.protobuf.Timestamp consent_signed_at_device = 10;
+  google.protobuf.Timestamp consent_received_at    = 11;
+  google.protobuf.Timestamp consent_vet_attested_at = 12;
+  google.protobuf.Timestamp consent_revoked_at     = 13;
+  bool   consent_has_signature_image               = 14;
+  bool   consent_has_pdf                           = 15;
 }

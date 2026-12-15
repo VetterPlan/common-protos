@@ -220,6 +220,11 @@ class MedHistoryServiceStub:
                 request_serializer=medhistory_dot_medhistory__pb2.GetRecordClosureBasisRequest.SerializeToString,
                 response_deserializer=medhistory_dot_medhistory__pb2.RecordClosureBasis.FromString,
                 _registered_method=True)
+        self.GetChargebackEvidence = channel.unary_unary(
+                '/medhistory.MedHistoryService/GetChargebackEvidence',
+                request_serializer=medhistory_dot_medhistory__pb2.GetChargebackEvidenceRequest.SerializeToString,
+                response_deserializer=medhistory_dot_medhistory__pb2.ChargebackEvidence.FromString,
+                _registered_method=True)
         self.GetPetMedicalHistory = channel.unary_unary(
                 '/medhistory.MedHistoryService/GetPetMedicalHistory',
                 request_serializer=medhistory_dot_medhistory__pb2.GetPetMedicalHistoryRequest.SerializeToString,
@@ -682,6 +687,12 @@ class MedHistoryServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetChargebackEvidence(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GetPetMedicalHistory(self, request, context):
         """Timeline longitudinal del pet + tendencia de vitales. Un pet a la vez,
         nunca listado buscable (guardrail anti-fuga §8).
@@ -1122,6 +1133,11 @@ def add_MedHistoryServiceServicer_to_server(servicer, server):
                     servicer.GetRecordClosureBasis,
                     request_deserializer=medhistory_dot_medhistory__pb2.GetRecordClosureBasisRequest.FromString,
                     response_serializer=medhistory_dot_medhistory__pb2.RecordClosureBasis.SerializeToString,
+            ),
+            'GetChargebackEvidence': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetChargebackEvidence,
+                    request_deserializer=medhistory_dot_medhistory__pb2.GetChargebackEvidenceRequest.FromString,
+                    response_serializer=medhistory_dot_medhistory__pb2.ChargebackEvidence.SerializeToString,
             ),
             'GetPetMedicalHistory': grpc.unary_unary_rpc_method_handler(
                     servicer.GetPetMedicalHistory,
@@ -2211,6 +2227,33 @@ class MedHistoryService:
             '/medhistory.MedHistoryService/GetRecordClosureBasis',
             medhistory_dot_medhistory__pb2.GetRecordClosureBasisRequest.SerializeToString,
             medhistory_dot_medhistory__pb2.RecordClosureBasis.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetChargebackEvidence(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/medhistory.MedHistoryService/GetChargebackEvidence',
+            medhistory_dot_medhistory__pb2.GetChargebackEvidenceRequest.SerializeToString,
+            medhistory_dot_medhistory__pb2.ChargebackEvidence.FromString,
             options,
             channel_credentials,
             insecure,

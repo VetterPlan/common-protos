@@ -302,6 +302,11 @@ class ConstanciaServiceStub:
                 request_serializer=constancia_dot_constancia__pb2.SuggestTeamReplyRequest.SerializeToString,
                 response_deserializer=constancia_dot_constancia__pb2.TeamReplySuggestion.FromString,
                 _registered_method=True)
+        self.BuildChargebackDossier = channel.unary_unary(
+                '/constancia.ConstanciaService/BuildChargebackDossier',
+                request_serializer=constancia_dot_constancia__pb2.BuildChargebackDossierRequest.SerializeToString,
+                response_deserializer=constancia_dot_constancia__pb2.ChargebackDossier.FromString,
+                _registered_method=True)
 
 
 class ConstanciaServiceServicer:
@@ -624,6 +629,12 @@ class ConstanciaServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def BuildChargebackDossier(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_ConstanciaServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -871,6 +882,11 @@ def add_ConstanciaServiceServicer_to_server(servicer, server):
                     servicer.SuggestTeamReply,
                     request_deserializer=constancia_dot_constancia__pb2.SuggestTeamReplyRequest.FromString,
                     response_serializer=constancia_dot_constancia__pb2.TeamReplySuggestion.SerializeToString,
+            ),
+            'BuildChargebackDossier': grpc.unary_unary_rpc_method_handler(
+                    servicer.BuildChargebackDossier,
+                    request_deserializer=constancia_dot_constancia__pb2.BuildChargebackDossierRequest.FromString,
+                    response_serializer=constancia_dot_constancia__pb2.ChargebackDossier.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -2219,6 +2235,33 @@ class ConstanciaService:
             '/constancia.ConstanciaService/SuggestTeamReply',
             constancia_dot_constancia__pb2.SuggestTeamReplyRequest.SerializeToString,
             constancia_dot_constancia__pb2.TeamReplySuggestion.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def BuildChargebackDossier(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/constancia.ConstanciaService/BuildChargebackDossier',
+            constancia_dot_constancia__pb2.BuildChargebackDossierRequest.SerializeToString,
+            constancia_dot_constancia__pb2.ChargebackDossier.FromString,
             options,
             channel_credentials,
             insecure,
