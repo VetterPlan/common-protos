@@ -73,6 +73,9 @@ service ConstanciaService {
   rpc ReassignSupportThread (ReassignSupportThreadRequest) returns (SupportThreadResponse);
   rpc HandSupportThreadToPerson (HandSupportThreadToPersonRequest) returns (SupportThreadResponse);
   rpc ListCasesOnResources (ListCasesOnResourcesRequest) returns (ListCasesOnResourcesResponse);
+  rpc RejectPlan (RejectPlanRequest) returns (CaseResponse);
+  rpc GetAssistantSwitches (GetAssistantSwitchesRequest) returns (AssistantSwitches);
+  rpc SetAssistantSwitch (SetAssistantSwitchRequest) returns (AssistantSwitches);
 }
 
 // ─── Contexto de acceso ────────────────────────────────────────────────────
@@ -203,6 +206,7 @@ message GuardianObjection {
   string kind   = 1;
   string intent = 2;
   string detail = 3;
+  string label  = 4;
 }
 
 // ─── Catálogo de acciones ──────────────────────────────────────────────────
@@ -518,9 +522,50 @@ message SendMessageRequest {
 }
 
 message CloseCaseRequest {
+  string           case_id       = 1;
+  string           reason        = 2;
+  AccessContext    access        = 3;
+  CaseCloseOutcome outcome       = 4;
+  string           note_to_owner = 5;
+}
+
+enum CaseCloseOutcome {
+  CASE_CLOSE_OUTCOME_UNSPECIFIED = 0;
+  CASE_CLOSE_OUTCOME_RESOLVED    = 1;
+  CASE_CLOSE_OUTCOME_NO_ACTION   = 2;
+}
+
+message RejectPlanRequest {
   string        case_id = 1;
-  string        reason  = 2;
-  AccessContext access  = 3;
+  string        plan_id = 2;
+  string        reason  = 3;
+  AccessContext access  = 4;
+}
+
+message GetAssistantSwitchesRequest {
+  AccessContext access = 1;
+}
+
+message SetAssistantSwitchRequest {
+  string        key     = 1;
+  bool          enabled = 2;
+  string        reason  = 3;
+  AccessContext access  = 4;
+}
+
+message AssistantSwitch {
+  string key        = 1;
+  string label      = 2;
+  bool   enabled    = 3;
+  bool   configured = 4;
+  string changed_by = 5;
+  string reason     = 6;
+}
+
+message AssistantSwitches {
+  repeated AssistantSwitch switches        = 1;
+  bool                     reviews_enabled = 2;
+  int32                    on_call_count   = 3;
 }
 
 message ConfirmPlanRequest {

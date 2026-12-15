@@ -277,6 +277,21 @@ class ConstanciaServiceStub:
                 request_serializer=constancia_dot_constancia__pb2.ListCasesOnResourcesRequest.SerializeToString,
                 response_deserializer=constancia_dot_constancia__pb2.ListCasesOnResourcesResponse.FromString,
                 _registered_method=True)
+        self.RejectPlan = channel.unary_unary(
+                '/constancia.ConstanciaService/RejectPlan',
+                request_serializer=constancia_dot_constancia__pb2.RejectPlanRequest.SerializeToString,
+                response_deserializer=constancia_dot_constancia__pb2.CaseResponse.FromString,
+                _registered_method=True)
+        self.GetAssistantSwitches = channel.unary_unary(
+                '/constancia.ConstanciaService/GetAssistantSwitches',
+                request_serializer=constancia_dot_constancia__pb2.GetAssistantSwitchesRequest.SerializeToString,
+                response_deserializer=constancia_dot_constancia__pb2.AssistantSwitches.FromString,
+                _registered_method=True)
+        self.SetAssistantSwitch = channel.unary_unary(
+                '/constancia.ConstanciaService/SetAssistantSwitch',
+                request_serializer=constancia_dot_constancia__pb2.SetAssistantSwitchRequest.SerializeToString,
+                response_deserializer=constancia_dot_constancia__pb2.AssistantSwitches.FromString,
+                _registered_method=True)
 
 
 class ConstanciaServiceServicer:
@@ -569,6 +584,24 @@ class ConstanciaServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def RejectPlan(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetAssistantSwitches(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetAssistantSwitch(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_ConstanciaServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -791,6 +824,21 @@ def add_ConstanciaServiceServicer_to_server(servicer, server):
                     servicer.ListCasesOnResources,
                     request_deserializer=constancia_dot_constancia__pb2.ListCasesOnResourcesRequest.FromString,
                     response_serializer=constancia_dot_constancia__pb2.ListCasesOnResourcesResponse.SerializeToString,
+            ),
+            'RejectPlan': grpc.unary_unary_rpc_method_handler(
+                    servicer.RejectPlan,
+                    request_deserializer=constancia_dot_constancia__pb2.RejectPlanRequest.FromString,
+                    response_serializer=constancia_dot_constancia__pb2.CaseResponse.SerializeToString,
+            ),
+            'GetAssistantSwitches': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetAssistantSwitches,
+                    request_deserializer=constancia_dot_constancia__pb2.GetAssistantSwitchesRequest.FromString,
+                    response_serializer=constancia_dot_constancia__pb2.AssistantSwitches.SerializeToString,
+            ),
+            'SetAssistantSwitch': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetAssistantSwitch,
+                    request_deserializer=constancia_dot_constancia__pb2.SetAssistantSwitchRequest.FromString,
+                    response_serializer=constancia_dot_constancia__pb2.AssistantSwitches.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -2004,6 +2052,87 @@ class ConstanciaService:
             '/constancia.ConstanciaService/ListCasesOnResources',
             constancia_dot_constancia__pb2.ListCasesOnResourcesRequest.SerializeToString,
             constancia_dot_constancia__pb2.ListCasesOnResourcesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RejectPlan(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/constancia.ConstanciaService/RejectPlan',
+            constancia_dot_constancia__pb2.RejectPlanRequest.SerializeToString,
+            constancia_dot_constancia__pb2.CaseResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetAssistantSwitches(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/constancia.ConstanciaService/GetAssistantSwitches',
+            constancia_dot_constancia__pb2.GetAssistantSwitchesRequest.SerializeToString,
+            constancia_dot_constancia__pb2.AssistantSwitches.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetAssistantSwitch(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/constancia.ConstanciaService/SetAssistantSwitch',
+            constancia_dot_constancia__pb2.SetAssistantSwitchRequest.SerializeToString,
+            constancia_dot_constancia__pb2.AssistantSwitches.FromString,
             options,
             channel_credentials,
             insecure,
