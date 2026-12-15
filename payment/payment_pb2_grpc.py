@@ -158,6 +158,26 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.RecordManualChargebackRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.ManualChargebackResponse.FromString,
                 _registered_method=True)
+        self.GrantPromotionCredit = channel.unary_unary(
+                '/payment.PaymentService/GrantPromotionCredit',
+                request_serializer=payment_dot_payment__pb2.GrantPromotionCreditRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.PromotionCreditResponse.FromString,
+                _registered_method=True)
+        self.RevokePromotionCredit = channel.unary_unary(
+                '/payment.PaymentService/RevokePromotionCredit',
+                request_serializer=payment_dot_payment__pb2.RevokePromotionCreditRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.PromotionCreditResponse.FromString,
+                _registered_method=True)
+        self.ListPromotionCredits = channel.unary_unary(
+                '/payment.PaymentService/ListPromotionCredits',
+                request_serializer=payment_dot_payment__pb2.ListPromotionCreditsRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ListPromotionCreditsResponse.FromString,
+                _registered_method=True)
+        self.ExtinguishPromotionCredits = channel.unary_unary(
+                '/payment.PaymentService/ExtinguishPromotionCredits',
+                request_serializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsResponse.FromString,
+                _registered_method=True)
         self.GetClientCollectionStatus = channel.unary_unary(
                 '/payment.PaymentService/GetClientCollectionStatus',
                 request_serializer=payment_dot_payment__pb2.GetClientCollectionStatusRequest.SerializeToString,
@@ -664,6 +684,30 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def RecordManualChargeback(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GrantPromotionCredit(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RevokePromotionCredit(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListPromotionCredits(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ExtinguishPromotionCredits(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1233,6 +1277,26 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.RecordManualChargeback,
                     request_deserializer=payment_dot_payment__pb2.RecordManualChargebackRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.ManualChargebackResponse.SerializeToString,
+            ),
+            'GrantPromotionCredit': grpc.unary_unary_rpc_method_handler(
+                    servicer.GrantPromotionCredit,
+                    request_deserializer=payment_dot_payment__pb2.GrantPromotionCreditRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.PromotionCreditResponse.SerializeToString,
+            ),
+            'RevokePromotionCredit': grpc.unary_unary_rpc_method_handler(
+                    servicer.RevokePromotionCredit,
+                    request_deserializer=payment_dot_payment__pb2.RevokePromotionCreditRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.PromotionCreditResponse.SerializeToString,
+            ),
+            'ListPromotionCredits': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListPromotionCredits,
+                    request_deserializer=payment_dot_payment__pb2.ListPromotionCreditsRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ListPromotionCreditsResponse.SerializeToString,
+            ),
+            'ExtinguishPromotionCredits': grpc.unary_unary_rpc_method_handler(
+                    servicer.ExtinguishPromotionCredits,
+                    request_deserializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsResponse.SerializeToString,
             ),
             'GetClientCollectionStatus': grpc.unary_unary_rpc_method_handler(
                     servicer.GetClientCollectionStatus,
@@ -2203,6 +2267,114 @@ class PaymentService:
             '/payment.PaymentService/RecordManualChargeback',
             payment_dot_payment__pb2.RecordManualChargebackRequest.SerializeToString,
             payment_dot_payment__pb2.ManualChargebackResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GrantPromotionCredit(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GrantPromotionCredit',
+            payment_dot_payment__pb2.GrantPromotionCreditRequest.SerializeToString,
+            payment_dot_payment__pb2.PromotionCreditResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RevokePromotionCredit(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/RevokePromotionCredit',
+            payment_dot_payment__pb2.RevokePromotionCreditRequest.SerializeToString,
+            payment_dot_payment__pb2.PromotionCreditResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListPromotionCredits(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/ListPromotionCredits',
+            payment_dot_payment__pb2.ListPromotionCreditsRequest.SerializeToString,
+            payment_dot_payment__pb2.ListPromotionCreditsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ExtinguishPromotionCredits(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/ExtinguishPromotionCredits',
+            payment_dot_payment__pb2.ExtinguishPromotionCreditsRequest.SerializeToString,
+            payment_dot_payment__pb2.ExtinguishPromotionCreditsResponse.FromString,
             options,
             channel_credentials,
             insecure,

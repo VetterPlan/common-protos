@@ -42,6 +42,10 @@ service PaymentService {
   rpc GetFailedRefundCredit (GetFailedRefundCreditRequest) returns (FailedRefundCreditResponse);
   rpc AbandonFailedRefundCredit (AbandonFailedRefundCreditRequest) returns (FailedRefundCreditResponse);
   rpc RecordManualChargeback (RecordManualChargebackRequest) returns (ManualChargebackResponse);
+  rpc GrantPromotionCredit (GrantPromotionCreditRequest) returns (PromotionCreditResponse);
+  rpc RevokePromotionCredit (RevokePromotionCreditRequest) returns (PromotionCreditResponse);
+  rpc ListPromotionCredits (ListPromotionCreditsRequest) returns (ListPromotionCreditsResponse);
+  rpc ExtinguishPromotionCredits (ExtinguishPromotionCreditsRequest) returns (ExtinguishPromotionCreditsResponse);
   rpc GetClientCollectionStatus (GetClientCollectionStatusRequest) returns (GetClientCollectionStatusResponse);
   rpc SettleClientDebtWithBalance (SettleClientDebtWithBalanceRequest) returns (SettleClientDebtWithBalanceResponse);
   rpc ListFailedCollections (ListFailedCollectionsRequest) returns (ListFailedCollectionsResponse);
@@ -375,6 +379,7 @@ message Payment {
   string order_id = 44;
   string supply_amount = 45;
   string supply_amount_at_close = 46;
+  string promotion_credit_amount = 47;
 }
 
 message Wallet {
@@ -1972,4 +1977,61 @@ message ManualChargebackResponse {
   string recovered_from_vet  = 5;
   string left_as_vet_debt    = 6;
   string platform_loss       = 7;
+}
+
+message PromotionCredit {
+  string id = 1;
+  string client_profile_id = 2;
+  string amount = 3;
+  string remaining = 4;
+  string expires_at = 5;
+  string origin = 6;
+  string granted_by = 7;
+  string reason = 8;
+  string reference_id = 9;
+  string status = 10;
+  string created_at = 11;
+  string revoked_at = 12;
+  string extinguished_at = 13;
+}
+
+message GrantPromotionCreditRequest {
+  string client_profile_id = 1;
+  string amount = 2;
+  int32 valid_days = 3;
+  string origin = 4;
+  string granted_by = 5;
+  string reason = 6;
+  string reference_id = 7;
+  string idempotency_key = 8;
+}
+
+message RevokePromotionCreditRequest {
+  string grant_idempotency_key = 1;
+  string revoked_by = 2;
+  string reason = 3;
+  string credit_id = 4;
+}
+
+message PromotionCreditResponse {
+  PromotionCredit credit = 1;
+  bool already_done = 2;
+}
+
+message ListPromotionCreditsRequest {
+  string client_profile_id = 1;
+}
+
+message ListPromotionCreditsResponse {
+  repeated PromotionCredit credits = 1;
+  string available_total = 2;
+}
+
+message ExtinguishPromotionCreditsRequest {
+  string client_profile_id = 1;
+}
+
+message ExtinguishPromotionCreditsResponse {
+  int32 extinguished_count = 1;
+  string extinguished_amount = 2;
 }
