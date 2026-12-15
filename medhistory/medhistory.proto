@@ -2118,6 +2118,7 @@ message PreviewDocumentTemplateResponse {
 
 message AnonymizeClientDataRequest {
   string client_profile_id = 1;
+  string holder_pseudonym = 2;
 }
 
 message AnonymizeClientDataResponse {

@@ -26,6 +26,7 @@ service NotificationService {
   rpc UnregisterDeviceToken (UnregisterDeviceTokenRequest) returns (UnregisterDeviceTokenResponse);
   rpc PurgeUserDeviceTokens (PurgeUserDeviceTokensRequest) returns (PurgeUserDeviceTokensResponse);
   rpc PurgeUserInbox (PurgeUserInboxRequest) returns (PurgeUserInboxResponse);
+  rpc PseudonymizeUserDeliveries (PseudonymizeUserDeliveriesRequest) returns (PseudonymizeUserDeliveriesResponse);
   rpc SendPushNotification (SendPushNotificationRequest) returns (SendPushNotificationResponse);
   rpc BroadcastToTopic (BroadcastToTopicRequest) returns (BroadcastToTopicResponse);
   rpc ListDeliveries (ListDeliveriesRequest) returns (ListDeliveriesResponse);
@@ -165,6 +166,16 @@ message PurgeUserDeviceTokensResponse {
 
 message PurgeUserInboxRequest {
   string user_id = 1;
+}
+
+message PseudonymizeUserDeliveriesRequest {
+  string user_id = 1;
+  string holder_pseudonym = 2;
+}
+
+message PseudonymizeUserDeliveriesResponse {
+  int32 legal_kept = 1;
+  int32 ordinary_deleted = 2;
 }
 
 message PurgeUserInboxResponse {
