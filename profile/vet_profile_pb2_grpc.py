@@ -178,6 +178,11 @@ class VetProfileServiceStub:
                 request_serializer=profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseRequest.SerializeToString,
                 response_deserializer=profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseResponse.FromString,
                 _registered_method=True)
+        self.SetRutConfirmation = channel.unary_unary(
+                '/profile.VetProfileService/SetRutConfirmation',
+                request_serializer=profile_dot_vet__profile__pb2.SetRutConfirmationRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.SetRutConfirmationResponse.FromString,
+                _registered_method=True)
         self.UpdateVetRating = channel.unary_unary(
                 '/profile.VetProfileService/UpdateVetRating',
                 request_serializer=profile_dot_vet__profile__pb2.UpdateVetRatingRequest.SerializeToString,
@@ -388,6 +393,12 @@ class VetProfileServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SetRutConfirmation(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def UpdateVetRating(self, request, context):
         """─── Rating (S2-4) — called by Appointment Service on SubmitReview ───
         """
@@ -566,6 +577,11 @@ def add_VetProfileServiceServicer_to_server(servicer, server):
                     servicer.SetVeterinaryActivityPause,
                     request_deserializer=profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseRequest.FromString,
                     response_serializer=profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseResponse.SerializeToString,
+            ),
+            'SetRutConfirmation': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetRutConfirmation,
+                    request_deserializer=profile_dot_vet__profile__pb2.SetRutConfirmationRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.SetRutConfirmationResponse.SerializeToString,
             ),
             'UpdateVetRating': grpc.unary_unary_rpc_method_handler(
                     servicer.UpdateVetRating,
@@ -1353,6 +1369,33 @@ class VetProfileService:
             '/profile.VetProfileService/SetVeterinaryActivityPause',
             profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseRequest.SerializeToString,
             profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetRutConfirmation(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/SetRutConfirmation',
+            profile_dot_vet__profile__pb2.SetRutConfirmationRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.SetRutConfirmationResponse.FromString,
             options,
             channel_credentials,
             insecure,

@@ -56,6 +56,8 @@ service VetProfileService {
 
   rpc SetVeterinaryActivityPause (SetVeterinaryActivityPauseRequest) returns (SetVeterinaryActivityPauseResponse);
 
+  rpc SetRutConfirmation (SetRutConfirmationRequest) returns (SetRutConfirmationResponse);
+
   // ─── Rating (S2-4) — called by Appointment Service on SubmitReview ───
   rpc UpdateVetRating (UpdateVetRatingRequest) returns (UpdateVetRatingResponse);
 
@@ -150,6 +152,7 @@ message VetProfile {
 
   bool paused_as_vat_responsible = 32;
   bool paused_without_veterinary_activity = 33;
+  bool paused_without_confirmed_rut = 34;
 }
 
 message CreateVetProfileRequest {
@@ -575,6 +578,18 @@ message SetVeterinaryActivityPauseRequest {
 
 message SetVeterinaryActivityPauseResponse {
   bool paused = 1;
+  bool applied = 2;
+  bool changed = 3;
+}
+
+message SetRutConfirmationRequest {
+  string vet_profile_id = 1;
+  bool confirmed = 2;
+  google.protobuf.Timestamp as_of = 3;
+}
+
+message SetRutConfirmationResponse {
+  bool confirmed = 1;
   bool applied = 2;
   bool changed = 3;
 }
