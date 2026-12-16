@@ -428,6 +428,16 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.ValidatePromoCodeRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.ValidatePromoCodeResponse.FromString,
                 _registered_method=True)
+        self.ReservePromotionUse = channel.unary_unary(
+                '/payment.PaymentService/ReservePromotionUse',
+                request_serializer=payment_dot_payment__pb2.ReservePromotionUseRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ReservePromotionUseResponse.FromString,
+                _registered_method=True)
+        self.ReleasePromotionUse = channel.unary_unary(
+                '/payment.PaymentService/ReleasePromotionUse',
+                request_serializer=payment_dot_payment__pb2.ReleasePromotionUseRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ReleasePromotionUseResponse.FromString,
+                _registered_method=True)
         self.GetVetCommissionTier = channel.unary_unary(
                 '/payment.PaymentService/GetVetCommissionTier',
                 request_serializer=payment_dot_payment__pb2.GetVetCommissionTierRequest.SerializeToString,
@@ -1035,6 +1045,18 @@ class PaymentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ReservePromotionUse(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ReleasePromotionUse(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GetVetCommissionTier(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1569,6 +1591,16 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.ValidatePromoCode,
                     request_deserializer=payment_dot_payment__pb2.ValidatePromoCodeRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.ValidatePromoCodeResponse.SerializeToString,
+            ),
+            'ReservePromotionUse': grpc.unary_unary_rpc_method_handler(
+                    servicer.ReservePromotionUse,
+                    request_deserializer=payment_dot_payment__pb2.ReservePromotionUseRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ReservePromotionUseResponse.SerializeToString,
+            ),
+            'ReleasePromotionUse': grpc.unary_unary_rpc_method_handler(
+                    servicer.ReleasePromotionUse,
+                    request_deserializer=payment_dot_payment__pb2.ReleasePromotionUseRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ReleasePromotionUseResponse.SerializeToString,
             ),
             'GetVetCommissionTier': grpc.unary_unary_rpc_method_handler(
                     servicer.GetVetCommissionTier,
@@ -3757,6 +3789,60 @@ class PaymentService:
             '/payment.PaymentService/ValidatePromoCode',
             payment_dot_payment__pb2.ValidatePromoCodeRequest.SerializeToString,
             payment_dot_payment__pb2.ValidatePromoCodeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ReservePromotionUse(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/ReservePromotionUse',
+            payment_dot_payment__pb2.ReservePromotionUseRequest.SerializeToString,
+            payment_dot_payment__pb2.ReservePromotionUseResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ReleasePromotionUse(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/ReleasePromotionUse',
+            payment_dot_payment__pb2.ReleasePromotionUseRequest.SerializeToString,
+            payment_dot_payment__pb2.ReleasePromotionUseResponse.FromString,
             options,
             channel_credentials,
             insecure,

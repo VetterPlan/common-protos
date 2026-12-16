@@ -114,6 +114,8 @@ service PaymentService {
   // ─── PROMOTIONS (FASE 3 — disabled until PROMOTIONS_ENABLED=true) ───
 
   rpc ValidatePromoCode (ValidatePromoCodeRequest) returns (ValidatePromoCodeResponse);
+  rpc ReservePromotionUse (ReservePromotionUseRequest) returns (ReservePromotionUseResponse);
+  rpc ReleasePromotionUse (ReleasePromotionUseRequest) returns (ReleasePromotionUseResponse);
   rpc GetVetCommissionTier (GetVetCommissionTierRequest) returns (GetVetCommissionTierResponse);
   rpc GetCommissionTiersByVets (GetCommissionTiersByVetsRequest) returns (GetCommissionTiersByVetsResponse);
 
@@ -1416,6 +1418,32 @@ message ValidatePromoCodeResponse {
   double discount_amount = 3;    // COP amount to deduct
   double final_amount = 4;
   string error_message = 5;      // set when is_valid=false
+}
+
+message ReservePromotionUseRequest {
+  string promo_id = 1;
+  string appointment_id = 2;
+  string client_profile_id = 3;
+  string service_type = 4;
+  string amount_subtotal = 5;
+  string payment_method_id = 6;
+}
+
+message ReservePromotionUseResponse {
+  bool reserved = 1;
+  string promo_id = 2;
+  string discount_amount = 3;
+  string rejection_reason = 4;
+}
+
+message ReleasePromotionUseRequest {
+  string appointment_id = 1;
+  string reason = 2;
+}
+
+message ReleasePromotionUseResponse {
+  bool released = 1;
+  string state = 2;
 }
 
 // ─── Tiered commission ───

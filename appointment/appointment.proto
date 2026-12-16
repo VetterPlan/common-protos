@@ -755,6 +755,8 @@ message AppointmentResponse {
   repeated Appointment group_appointments = 2;
   string cancellation_fee_waived_reason = 3;
   repeated ExcludedGroupMember excluded_members = 4;
+  string reserved_promo_discount = 5;
+  string reserved_promo_appointment_id = 6;
 }
 
 message ExcludedGroupMember {
