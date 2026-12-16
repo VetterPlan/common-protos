@@ -553,6 +553,8 @@ message CreatePaymentRequest {
   double discount_amount = 8;
   double iva_amount = 9;
   string supply_amount = 10;
+  string reference_price = 11;
+  string vet_offer_id = 12;
 }
 
 message AuthorizePaymentRequest {
