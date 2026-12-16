@@ -373,6 +373,16 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.ConfirmVetTaxProfileRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.VetTaxProfileResponse.FromString,
                 _registered_method=True)
+        self.GenerateRutUploadUrl = channel.unary_unary(
+                '/payment.PaymentService/GenerateRutUploadUrl',
+                request_serializer=payment_dot_payment__pb2.GenerateRutUploadUrlRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.GenerateRutUploadUrlResponse.FromString,
+                _registered_method=True)
+        self.GetRutDocumentUrl = channel.unary_unary(
+                '/payment.PaymentService/GetRutDocumentUrl',
+                request_serializer=payment_dot_payment__pb2.GetRutDocumentUrlRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.RutDocumentUrlResponse.FromString,
+                _registered_method=True)
         self.ListPendingVetTaxProfiles = channel.unary_unary(
                 '/payment.PaymentService/ListPendingVetTaxProfiles',
                 request_serializer=payment_dot_payment__pb2.ListPendingVetTaxProfilesRequest.SerializeToString,
@@ -955,6 +965,18 @@ class PaymentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GenerateRutUploadUrl(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetRutDocumentUrl(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ListPendingVetTaxProfiles(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1492,6 +1514,16 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.ConfirmVetTaxProfile,
                     request_deserializer=payment_dot_payment__pb2.ConfirmVetTaxProfileRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.VetTaxProfileResponse.SerializeToString,
+            ),
+            'GenerateRutUploadUrl': grpc.unary_unary_rpc_method_handler(
+                    servicer.GenerateRutUploadUrl,
+                    request_deserializer=payment_dot_payment__pb2.GenerateRutUploadUrlRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.GenerateRutUploadUrlResponse.SerializeToString,
+            ),
+            'GetRutDocumentUrl': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetRutDocumentUrl,
+                    request_deserializer=payment_dot_payment__pb2.GetRutDocumentUrlRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.RutDocumentUrlResponse.SerializeToString,
             ),
             'ListPendingVetTaxProfiles': grpc.unary_unary_rpc_method_handler(
                     servicer.ListPendingVetTaxProfiles,
@@ -3428,6 +3460,60 @@ class PaymentService:
             '/payment.PaymentService/ConfirmVetTaxProfile',
             payment_dot_payment__pb2.ConfirmVetTaxProfileRequest.SerializeToString,
             payment_dot_payment__pb2.VetTaxProfileResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GenerateRutUploadUrl(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GenerateRutUploadUrl',
+            payment_dot_payment__pb2.GenerateRutUploadUrlRequest.SerializeToString,
+            payment_dot_payment__pb2.GenerateRutUploadUrlResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetRutDocumentUrl(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GetRutDocumentUrl',
+            payment_dot_payment__pb2.GetRutDocumentUrlRequest.SerializeToString,
+            payment_dot_payment__pb2.RutDocumentUrlResponse.FromString,
             options,
             channel_credentials,
             insecure,

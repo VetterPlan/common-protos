@@ -97,6 +97,8 @@ service PaymentService {
   rpc SetVetTaxProfile (SetVetTaxProfileRequest) returns (VetTaxProfileResponse);
   rpc GetVetTaxProfile (GetVetTaxProfileRequest) returns (VetTaxProfileResponse);
   rpc ConfirmVetTaxProfile (ConfirmVetTaxProfileRequest) returns (VetTaxProfileResponse);
+  rpc GenerateRutUploadUrl (GenerateRutUploadUrlRequest) returns (GenerateRutUploadUrlResponse);
+  rpc GetRutDocumentUrl (GetRutDocumentUrlRequest) returns (RutDocumentUrlResponse);
   rpc ListPendingVetTaxProfiles (ListPendingVetTaxProfilesRequest) returns (VetTaxProfilesResponse);
   rpc GetPayoutOutlook (GetPayoutOutlookRequest) returns (PayoutOutlookResponse);
   rpc GetVetBlockedEarnings (GetVetBlockedEarningsRequest) returns (VetBlockedEarningsResponse);
@@ -1093,6 +1095,30 @@ message VetTaxProfile {
   google.protobuf.Timestamp review_due_by = 35;
   bool review_overdue = 36;
   string operation_paused_reason = 37;
+  google.protobuf.Timestamp rut_document_uploaded_at = 38;
+}
+
+message GenerateRutUploadUrlRequest {
+  string vet_profile_id = 1;
+  string file_extension = 2;
+  string content_type = 3;
+}
+
+message GenerateRutUploadUrlResponse {
+  string upload_url = 1;
+  string object_key = 2;
+  int32 expires_in_seconds = 3;
+}
+
+message GetRutDocumentUrlRequest {
+  string vet_profile_id = 1;
+}
+
+message RutDocumentUrlResponse {
+  string url = 1;
+  int32 expires_in_seconds = 2;
+  string content_type = 3;
+  google.protobuf.Timestamp uploaded_at = 4;
 }
 
 message SetVetTaxProfileRequest {
