@@ -1,0 +1,141 @@
+syntax = "proto3";
+
+package profile;
+
+import "google/protobuf/timestamp.proto";
+
+service VetOfferService {
+  rpc CreateVetOffer (CreateVetOfferRequest) returns (VetOffer);
+  rpc UpdateVetOffer (UpdateVetOfferRequest) returns (VetOffer);
+  rpc DeleteVetOffer (DeleteVetOfferRequest) returns (DeleteVetOfferResponse);
+  rpc ListVetOffers (ListVetOffersRequest) returns (ListVetOffersResponse);
+  rpc GetVetOfferOwner (GetVetOfferOwnerRequest) returns (GetVetOfferOwnerResponse);
+  rpc GetOffersOfVets (GetOffersOfVetsRequest) returns (GetOffersOfVetsResponse);
+  rpc GetVetOffer (GetVetOfferRequest) returns (VetOffer);
+  rpc SuspendVetOffer (SuspendVetOfferRequest) returns (VetOffer);
+  rpc ListVetOfferRevisions (ListVetOfferRevisionsRequest) returns (ListVetOfferRevisionsResponse);
+  rpc GetVetOfferPolicy (GetVetOfferPolicyRequest) returns (VetOfferPolicy);
+  rpc SetVetOfferPolicy (SetVetOfferPolicyRequest) returns (VetOfferPolicy);
+}
+
+message VetOffer {
+  string id = 1;
+  string vet_profile_id = 2;
+  string service_type = 3;
+  string campaign_id = 4;
+  string offer_price = 5;
+  string reference_price = 6;
+  google.protobuf.Timestamp starts_at = 7;
+  google.protobuf.Timestamp ends_at = 8;
+  int32 max_bookings = 9;
+  bool new_clients_only = 10;
+  bool promotion_only = 11;
+  string status = 12;
+  int32 policy_version = 13;
+  string suspension_reason = 14;
+  google.protobuf.Timestamp created_at = 15;
+  string discount_percent = 16;
+}
+
+message CreateVetOfferRequest {
+  string vet_profile_id = 1;
+  string service_type = 2;
+  string offer_price = 3;
+  google.protobuf.Timestamp starts_at = 4;
+  google.protobuf.Timestamp ends_at = 5;
+  int32 max_bookings = 6;
+  bool new_clients_only = 7;
+  bool promotion_only = 8;
+  string campaign_id = 9;
+}
+
+message UpdateVetOfferRequest {
+  string offer_id = 1;
+  string offer_price = 2;
+  google.protobuf.Timestamp starts_at = 3;
+  google.protobuf.Timestamp ends_at = 4;
+  int32 max_bookings = 5;
+  bool new_clients_only = 6;
+  bool promotion_only = 7;
+}
+
+message DeleteVetOfferRequest {
+  string offer_id = 1;
+}
+
+message DeleteVetOfferResponse {
+  bool deleted = 1;
+}
+
+message ListVetOffersRequest {
+  string vet_profile_id = 1;
+}
+
+message ListVetOffersResponse {
+  repeated VetOffer offers = 1;
+}
+
+message GetVetOfferOwnerRequest {
+  string offer_id = 1;
+}
+
+message GetVetOfferOwnerResponse {
+  string owner_profile_id = 1;
+}
+
+message GetOffersOfVetsRequest {
+  repeated string vet_profile_ids = 1;
+  string service_type = 2;
+}
+
+message GetOffersOfVetsResponse {
+  repeated VetOffer offers = 1;
+}
+
+message GetVetOfferRequest {
+  string offer_id = 1;
+}
+
+message SuspendVetOfferRequest {
+  string offer_id = 1;
+  string reason = 2;
+}
+
+message VetOfferRevision {
+  string offer_id = 1;
+  string action = 2;
+  string actor_user_id = 3;
+  string snapshot_json = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message ListVetOfferRevisionsRequest {
+  string offer_id = 1;
+}
+
+message ListVetOfferRevisionsResponse {
+  repeated VetOfferRevision revisions = 1;
+}
+
+message VetOfferPolicy {
+  int32 version = 1;
+  int32 max_duration_days = 2;
+  string min_discount_percent = 3;
+  string max_discount_percent = 4;
+  int32 reference_window_days = 5;
+  int32 cooldown_days = 6;
+  string changed_by = 7;
+  string reason = 8;
+  google.protobuf.Timestamp created_at = 9;
+}
+
+message GetVetOfferPolicyRequest {}
+
+message SetVetOfferPolicyRequest {
+  int32 max_duration_days = 1;
+  string min_discount_percent = 2;
+  string max_discount_percent = 3;
+  int32 reference_window_days = 4;
+  int32 cooldown_days = 5;
+  string reason = 6;
+}
