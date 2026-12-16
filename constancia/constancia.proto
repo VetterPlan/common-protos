@@ -72,6 +72,7 @@ service ConstanciaService {
   rpc DeleteUserSupportThreads (DeleteUserSupportThreadsRequest) returns (DeleteUserSupportThreadsResponse);
   rpc ReassignSupportThread (ReassignSupportThreadRequest) returns (SupportThreadResponse);
   rpc HandSupportThreadToPerson (HandSupportThreadToPersonRequest) returns (SupportThreadResponse);
+  rpc ReturnSupportThreadToAssistant (ReturnSupportThreadToAssistantRequest) returns (SupportThreadResponse);
   rpc ListCasesOnResources (ListCasesOnResourcesRequest) returns (ListCasesOnResourcesResponse);
   rpc RejectPlan (RejectPlanRequest) returns (CaseResponse);
   rpc GetAssistantSwitches (GetAssistantSwitchesRequest) returns (AssistantSwitches);
@@ -862,6 +863,7 @@ message AdminListSupportThreadsRequest {
 message SupportThreadList {
   repeated SupportThread threads     = 1;
   int32                  total_count = 2;
+  int32                  assistant_active_count = 3;
 }
 
 message FileSupportThreadRequest {
@@ -873,6 +875,7 @@ message FileSupportThreadRequest {
 message CloseSupportThreadRequest {
   string        thread_id = 1;
   AccessContext access    = 2;
+  bool          resolved  = 3;
 }
 
 message TakeSupportThreadRequest {
@@ -902,6 +905,11 @@ message ReassignSupportThreadRequest {
 }
 
 message HandSupportThreadToPersonRequest {
+  string        thread_id = 1;
+  AccessContext access    = 2;
+}
+
+message ReturnSupportThreadToAssistantRequest {
   string        thread_id = 1;
   AccessContext access    = 2;
 }
