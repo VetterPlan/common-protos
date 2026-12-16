@@ -1092,6 +1092,7 @@ message VetTaxProfile {
   bool has_veterinary_activity = 34;
   google.protobuf.Timestamp review_due_by = 35;
   bool review_overdue = 36;
+  string operation_paused_reason = 37;
 }
 
 message SetVetTaxProfileRequest {

@@ -52,6 +52,8 @@ service VetProfileService {
 
   rpc LiftStrikeSuspension (LiftStrikeSuspensionRequest) returns (LiftStrikeSuspensionResponse);
 
+  rpc SetVatResponsiblePause (SetVatResponsiblePauseRequest) returns (SetVatResponsiblePauseResponse);
+
   // ─── Rating (S2-4) — called by Appointment Service on SubmitReview ───
   rpc UpdateVetRating (UpdateVetRatingRequest) returns (UpdateVetRatingResponse);
 
@@ -143,6 +145,8 @@ message VetProfile {
 
   string suspension_reason = 30;
   google.protobuf.Timestamp suspended_at = 31;
+
+  bool paused_as_vat_responsible = 32;
 }
 
 message CreateVetProfileRequest {
@@ -546,6 +550,18 @@ message SetCancellationStrikesRequest {
 message SetCancellationStrikesResponse {
   int32 strike_count = 1;
   bool suspended = 2;               // la suspensión es trinquete: bajar no reactiva
+}
+
+message SetVatResponsiblePauseRequest {
+  string vet_profile_id = 1;
+  bool paused = 2;
+  google.protobuf.Timestamp as_of = 3;
+}
+
+message SetVatResponsiblePauseResponse {
+  bool paused = 1;
+  bool applied = 2;
+  bool changed = 3;
 }
 
 // ============================================================================
