@@ -204,6 +204,7 @@ message ActionPlan {
   PlanStatus             status                 = 7;
   repeated GuardianObjection objections        = 8;
   google.protobuf.Timestamp refund_destination_deadline = 9;
+  string                 refund_balance_promotion_cop = 10;
 }
 
 message GuardianObjection {
