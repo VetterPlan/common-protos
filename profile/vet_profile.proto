@@ -54,6 +54,8 @@ service VetProfileService {
 
   rpc SetVatResponsiblePause (SetVatResponsiblePauseRequest) returns (SetVatResponsiblePauseResponse);
 
+  rpc SetVeterinaryActivityPause (SetVeterinaryActivityPauseRequest) returns (SetVeterinaryActivityPauseResponse);
+
   // ─── Rating (S2-4) — called by Appointment Service on SubmitReview ───
   rpc UpdateVetRating (UpdateVetRatingRequest) returns (UpdateVetRatingResponse);
 
@@ -147,6 +149,7 @@ message VetProfile {
   google.protobuf.Timestamp suspended_at = 31;
 
   bool paused_as_vat_responsible = 32;
+  bool paused_without_veterinary_activity = 33;
 }
 
 message CreateVetProfileRequest {
@@ -559,6 +562,18 @@ message SetVatResponsiblePauseRequest {
 }
 
 message SetVatResponsiblePauseResponse {
+  bool paused = 1;
+  bool applied = 2;
+  bool changed = 3;
+}
+
+message SetVeterinaryActivityPauseRequest {
+  string vet_profile_id = 1;
+  bool paused = 2;
+  google.protobuf.Timestamp as_of = 3;
+}
+
+message SetVeterinaryActivityPauseResponse {
   bool paused = 1;
   bool applied = 2;
   bool changed = 3;

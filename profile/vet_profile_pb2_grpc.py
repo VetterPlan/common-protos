@@ -173,6 +173,11 @@ class VetProfileServiceStub:
                 request_serializer=profile_dot_vet__profile__pb2.SetVatResponsiblePauseRequest.SerializeToString,
                 response_deserializer=profile_dot_vet__profile__pb2.SetVatResponsiblePauseResponse.FromString,
                 _registered_method=True)
+        self.SetVeterinaryActivityPause = channel.unary_unary(
+                '/profile.VetProfileService/SetVeterinaryActivityPause',
+                request_serializer=profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseResponse.FromString,
+                _registered_method=True)
         self.UpdateVetRating = channel.unary_unary(
                 '/profile.VetProfileService/UpdateVetRating',
                 request_serializer=profile_dot_vet__profile__pb2.UpdateVetRatingRequest.SerializeToString,
@@ -377,6 +382,12 @@ class VetProfileServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SetVeterinaryActivityPause(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def UpdateVetRating(self, request, context):
         """─── Rating (S2-4) — called by Appointment Service on SubmitReview ───
         """
@@ -550,6 +561,11 @@ def add_VetProfileServiceServicer_to_server(servicer, server):
                     servicer.SetVatResponsiblePause,
                     request_deserializer=profile_dot_vet__profile__pb2.SetVatResponsiblePauseRequest.FromString,
                     response_serializer=profile_dot_vet__profile__pb2.SetVatResponsiblePauseResponse.SerializeToString,
+            ),
+            'SetVeterinaryActivityPause': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetVeterinaryActivityPause,
+                    request_deserializer=profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseResponse.SerializeToString,
             ),
             'UpdateVetRating': grpc.unary_unary_rpc_method_handler(
                     servicer.UpdateVetRating,
@@ -1310,6 +1326,33 @@ class VetProfileService:
             '/profile.VetProfileService/SetVatResponsiblePause',
             profile_dot_vet__profile__pb2.SetVatResponsiblePauseRequest.SerializeToString,
             profile_dot_vet__profile__pb2.SetVatResponsiblePauseResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetVeterinaryActivityPause(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/SetVeterinaryActivityPause',
+            profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.SetVeterinaryActivityPauseResponse.FromString,
             options,
             channel_credentials,
             insecure,
