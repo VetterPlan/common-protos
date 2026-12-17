@@ -18,6 +18,7 @@ import "google/protobuf/timestamp.proto";
 service AppointmentService {
   rpc RequestAppointment (RequestAppointmentRequest) returns (AppointmentResponse);
   rpc QuoteVisit (QuoteVisitRequest) returns (QuoteVisitResponse);
+  rpc GetVetOfferEligibility (GetVetOfferEligibilityRequest) returns (GetVetOfferEligibilityResponse);
   rpc AcceptAppointment (AcceptAppointmentRequest) returns (AppointmentResponse);
   rpc UpdateAppointmentStatus (UpdateAppointmentStatusRequest) returns (AppointmentResponse);
   rpc ConfirmArrival (ConfirmArrivalRequest) returns (AppointmentResponse);
@@ -567,6 +568,25 @@ message SetAppointmentProductChargeRequest {
 
 message SetAppointmentProductChargeResponse {
   bool applied = 1;
+}
+
+message GetVetOfferEligibilityRequest {
+  string client_profile_id = 1;
+  repeated string vet_profile_ids = 2;
+  string service_type = 3;
+  string promo_id = 4;
+}
+
+message GetVetOfferEligibilityResponse {
+  bool enabled = 1;
+  repeated VetOfferEligibility offers = 2;
+}
+
+message VetOfferEligibility {
+  string offer_id = 1;
+  string vet_profile_id = 2;
+  bool eligible = 3;
+  string reason = 4;
 }
 
 message QuoteVisitRequest {
