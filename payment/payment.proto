@@ -120,6 +120,8 @@ service PaymentService {
 
   rpc ValidatePromoCode (ValidatePromoCodeRequest) returns (ValidatePromoCodeResponse);
   rpc DescribePromotionCode (DescribePromotionCodeRequest) returns (DescribePromotionCodeResponse);
+  rpc GetFeaturedPromotionCode (GetFeaturedPromotionCodeRequest) returns (DescribePromotionCodeResponse);
+  rpc SetFeaturedPromotionCode (SetFeaturedPromotionCodeRequest) returns (PromotionCodeResponse);
   rpc QuoteVisitCharge (QuoteVisitChargeRequest) returns (QuoteVisitChargeResponse);
   rpc ReservePromotionUse (ReservePromotionUseRequest) returns (ReservePromotionUseResponse);
   rpc ReleasePromotionUse (ReleasePromotionUseRequest) returns (ReleasePromotionUseResponse);
@@ -2221,6 +2223,15 @@ message PromotionCode {
   int32 consumed_uses = 18;
   string consumed_discount_total = 19;
   repeated PromotionCodeStatusChange status_changes = 20;
+  bool featured = 21;
+}
+
+message GetFeaturedPromotionCodeRequest {}
+
+message SetFeaturedPromotionCodeRequest {
+  string promotion_id = 1;
+  bool featured = 2;
+  string changed_by = 3;
 }
 
 message PromotionCodeStatusChange {

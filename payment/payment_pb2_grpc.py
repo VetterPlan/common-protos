@@ -458,6 +458,16 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.DescribePromotionCodeRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.DescribePromotionCodeResponse.FromString,
                 _registered_method=True)
+        self.GetFeaturedPromotionCode = channel.unary_unary(
+                '/payment.PaymentService/GetFeaturedPromotionCode',
+                request_serializer=payment_dot_payment__pb2.GetFeaturedPromotionCodeRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.DescribePromotionCodeResponse.FromString,
+                _registered_method=True)
+        self.SetFeaturedPromotionCode = channel.unary_unary(
+                '/payment.PaymentService/SetFeaturedPromotionCode',
+                request_serializer=payment_dot_payment__pb2.SetFeaturedPromotionCodeRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.PromotionCodeResponse.FromString,
+                _registered_method=True)
         self.QuoteVisitCharge = channel.unary_unary(
                 '/payment.PaymentService/QuoteVisitCharge',
                 request_serializer=payment_dot_payment__pb2.QuoteVisitChargeRequest.SerializeToString,
@@ -1116,6 +1126,18 @@ class PaymentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetFeaturedPromotionCode(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetFeaturedPromotionCode(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def QuoteVisitCharge(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1698,6 +1720,16 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.DescribePromotionCode,
                     request_deserializer=payment_dot_payment__pb2.DescribePromotionCodeRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.DescribePromotionCodeResponse.SerializeToString,
+            ),
+            'GetFeaturedPromotionCode': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetFeaturedPromotionCode,
+                    request_deserializer=payment_dot_payment__pb2.GetFeaturedPromotionCodeRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.DescribePromotionCodeResponse.SerializeToString,
+            ),
+            'SetFeaturedPromotionCode': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetFeaturedPromotionCode,
+                    request_deserializer=payment_dot_payment__pb2.SetFeaturedPromotionCodeRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.PromotionCodeResponse.SerializeToString,
             ),
             'QuoteVisitCharge': grpc.unary_unary_rpc_method_handler(
                     servicer.QuoteVisitCharge,
@@ -4063,6 +4095,60 @@ class PaymentService:
             '/payment.PaymentService/DescribePromotionCode',
             payment_dot_payment__pb2.DescribePromotionCodeRequest.SerializeToString,
             payment_dot_payment__pb2.DescribePromotionCodeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetFeaturedPromotionCode(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GetFeaturedPromotionCode',
+            payment_dot_payment__pb2.GetFeaturedPromotionCodeRequest.SerializeToString,
+            payment_dot_payment__pb2.DescribePromotionCodeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetFeaturedPromotionCode(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/SetFeaturedPromotionCode',
+            payment_dot_payment__pb2.SetFeaturedPromotionCodeRequest.SerializeToString,
+            payment_dot_payment__pb2.PromotionCodeResponse.FromString,
             options,
             channel_credentials,
             insecure,
