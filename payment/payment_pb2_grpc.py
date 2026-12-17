@@ -173,6 +173,16 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.ListPromotionCreditsRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.ListPromotionCreditsResponse.FromString,
                 _registered_method=True)
+        self.GetReferralCode = channel.unary_unary(
+                '/payment.PaymentService/GetReferralCode',
+                request_serializer=payment_dot_payment__pb2.GetReferralCodeRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ReferralCodeResponse.FromString,
+                _registered_method=True)
+        self.ClaimReferralCode = channel.unary_unary(
+                '/payment.PaymentService/ClaimReferralCode',
+                request_serializer=payment_dot_payment__pb2.ClaimReferralCodeRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ClaimReferralCodeResponse.FromString,
+                _registered_method=True)
         self.ExtinguishPromotionCredits = channel.unary_unary(
                 '/payment.PaymentService/ExtinguishPromotionCredits',
                 request_serializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsRequest.SerializeToString,
@@ -722,6 +732,18 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def ListPromotionCredits(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetReferralCode(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ClaimReferralCode(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1336,6 +1358,16 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.ListPromotionCredits,
                     request_deserializer=payment_dot_payment__pb2.ListPromotionCreditsRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.ListPromotionCreditsResponse.SerializeToString,
+            ),
+            'GetReferralCode': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetReferralCode,
+                    request_deserializer=payment_dot_payment__pb2.GetReferralCodeRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ReferralCodeResponse.SerializeToString,
+            ),
+            'ClaimReferralCode': grpc.unary_unary_rpc_method_handler(
+                    servicer.ClaimReferralCode,
+                    request_deserializer=payment_dot_payment__pb2.ClaimReferralCodeRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ClaimReferralCodeResponse.SerializeToString,
             ),
             'ExtinguishPromotionCredits': grpc.unary_unary_rpc_method_handler(
                     servicer.ExtinguishPromotionCredits,
@@ -2412,6 +2444,60 @@ class PaymentService:
             '/payment.PaymentService/ListPromotionCredits',
             payment_dot_payment__pb2.ListPromotionCreditsRequest.SerializeToString,
             payment_dot_payment__pb2.ListPromotionCreditsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetReferralCode(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GetReferralCode',
+            payment_dot_payment__pb2.GetReferralCodeRequest.SerializeToString,
+            payment_dot_payment__pb2.ReferralCodeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ClaimReferralCode(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/ClaimReferralCode',
+            payment_dot_payment__pb2.ClaimReferralCodeRequest.SerializeToString,
+            payment_dot_payment__pb2.ClaimReferralCodeResponse.FromString,
             options,
             channel_credentials,
             insecure,

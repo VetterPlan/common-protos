@@ -45,6 +45,8 @@ service PaymentService {
   rpc GrantPromotionCredit (GrantPromotionCreditRequest) returns (PromotionCreditResponse);
   rpc RevokePromotionCredit (RevokePromotionCreditRequest) returns (PromotionCreditResponse);
   rpc ListPromotionCredits (ListPromotionCreditsRequest) returns (ListPromotionCreditsResponse);
+  rpc GetReferralCode (GetReferralCodeRequest) returns (ReferralCodeResponse);
+  rpc ClaimReferralCode (ClaimReferralCodeRequest) returns (ClaimReferralCodeResponse);
   rpc ExtinguishPromotionCredits (ExtinguishPromotionCreditsRequest) returns (ExtinguishPromotionCreditsResponse);
   rpc GetClientCollectionStatus (GetClientCollectionStatusRequest) returns (GetClientCollectionStatusResponse);
   rpc SettleClientDebtWithBalance (SettleClientDebtWithBalanceRequest) returns (SettleClientDebtWithBalanceResponse);
@@ -555,6 +557,7 @@ message CreatePaymentRequest {
   string supply_amount = 10;
   string reference_price = 11;
   string vet_offer_id = 12;
+  string visit_id = 13;
 }
 
 message AuthorizePaymentRequest {
@@ -2082,6 +2085,37 @@ message ListPromotionCreditsRequest {
 message ListPromotionCreditsResponse {
   repeated PromotionCredit credits = 1;
   string available_total = 2;
+}
+
+enum ReferralKind {
+  REFERRAL_KIND_UNSPECIFIED = 0;
+  REFERRAL_KIND_CLIENT = 1;
+  REFERRAL_KIND_VET = 2;
+}
+
+message GetReferralCodeRequest {
+  string profile_id = 1;
+  ReferralKind kind = 2;
+}
+
+message ReferralCodeResponse {
+  string code = 1;
+  int32 claimed_this_month = 2;
+  int32 monthly_cap = 3;
+  int32 first_visits_completed = 4;
+  bool accepting_new_accounts = 5;
+}
+
+message ClaimReferralCodeRequest {
+  string profile_id = 1;
+  ReferralKind kind = 2;
+  string code = 3;
+}
+
+message ClaimReferralCodeResponse {
+  bool claimed = 1;
+  string benefit_percent = 2;
+  google.protobuf.Timestamp valid_until = 3;
 }
 
 message ExtinguishPromotionCreditsRequest {
