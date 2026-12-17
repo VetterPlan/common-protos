@@ -188,6 +188,21 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsResponse.FromString,
                 _registered_method=True)
+        self.CreatePromotionCode = channel.unary_unary(
+                '/payment.PaymentService/CreatePromotionCode',
+                request_serializer=payment_dot_payment__pb2.CreatePromotionCodeRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.PromotionCodeResponse.FromString,
+                _registered_method=True)
+        self.SetPromotionCodeStatus = channel.unary_unary(
+                '/payment.PaymentService/SetPromotionCodeStatus',
+                request_serializer=payment_dot_payment__pb2.SetPromotionCodeStatusRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.PromotionCodeResponse.FromString,
+                _registered_method=True)
+        self.ListPromotionCodes = channel.unary_unary(
+                '/payment.PaymentService/ListPromotionCodes',
+                request_serializer=payment_dot_payment__pb2.ListPromotionCodesRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ListPromotionCodesResponse.FromString,
+                _registered_method=True)
         self.GetClientCollectionStatus = channel.unary_unary(
                 '/payment.PaymentService/GetClientCollectionStatus',
                 request_serializer=payment_dot_payment__pb2.GetClientCollectionStatusRequest.SerializeToString,
@@ -750,6 +765,24 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def ExtinguishPromotionCredits(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CreatePromotionCode(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetPromotionCodeStatus(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListPromotionCodes(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1373,6 +1406,21 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.ExtinguishPromotionCredits,
                     request_deserializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsResponse.SerializeToString,
+            ),
+            'CreatePromotionCode': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreatePromotionCode,
+                    request_deserializer=payment_dot_payment__pb2.CreatePromotionCodeRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.PromotionCodeResponse.SerializeToString,
+            ),
+            'SetPromotionCodeStatus': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetPromotionCodeStatus,
+                    request_deserializer=payment_dot_payment__pb2.SetPromotionCodeStatusRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.PromotionCodeResponse.SerializeToString,
+            ),
+            'ListPromotionCodes': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListPromotionCodes,
+                    request_deserializer=payment_dot_payment__pb2.ListPromotionCodesRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ListPromotionCodesResponse.SerializeToString,
             ),
             'GetClientCollectionStatus': grpc.unary_unary_rpc_method_handler(
                     servicer.GetClientCollectionStatus,
@@ -2525,6 +2573,87 @@ class PaymentService:
             '/payment.PaymentService/ExtinguishPromotionCredits',
             payment_dot_payment__pb2.ExtinguishPromotionCreditsRequest.SerializeToString,
             payment_dot_payment__pb2.ExtinguishPromotionCreditsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreatePromotionCode(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/CreatePromotionCode',
+            payment_dot_payment__pb2.CreatePromotionCodeRequest.SerializeToString,
+            payment_dot_payment__pb2.PromotionCodeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetPromotionCodeStatus(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/SetPromotionCodeStatus',
+            payment_dot_payment__pb2.SetPromotionCodeStatusRequest.SerializeToString,
+            payment_dot_payment__pb2.PromotionCodeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListPromotionCodes(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/ListPromotionCodes',
+            payment_dot_payment__pb2.ListPromotionCodesRequest.SerializeToString,
+            payment_dot_payment__pb2.ListPromotionCodesResponse.FromString,
             options,
             channel_credentials,
             insecure,
