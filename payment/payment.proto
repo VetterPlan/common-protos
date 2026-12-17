@@ -119,6 +119,7 @@ service PaymentService {
   // ─── PROMOTIONS (FASE 3 — disabled until PROMOTIONS_ENABLED=true) ───
 
   rpc ValidatePromoCode (ValidatePromoCodeRequest) returns (ValidatePromoCodeResponse);
+  rpc DescribePromotionCode (DescribePromotionCodeRequest) returns (DescribePromotionCodeResponse);
   rpc ReservePromotionUse (ReservePromotionUseRequest) returns (ReservePromotionUseResponse);
   rpc ReleasePromotionUse (ReleasePromotionUseRequest) returns (ReleasePromotionUseResponse);
   rpc GetVetCommissionTier (GetVetCommissionTierRequest) returns (GetVetCommissionTierResponse);
@@ -1428,6 +1429,28 @@ message ValidatePromoCodeResponse {
   double discount_amount = 3;    // COP amount to deduct
   double final_amount = 4;
   string error_message = 5;      // set when is_valid=false
+}
+
+message DescribePromotionCodeRequest {
+  string code = 1;
+  string client_profile_id = 2;
+  string service_type = 3;
+}
+
+message DescribePromotionCodeResponse {
+  bool enabled = 1;
+  bool valid = 2;
+  string rejection_reason = 3;
+  string message = 4;
+  string promo_id = 5;
+  string code = 6;
+  string discount_type = 7;
+  string discount_value = 8;
+  string max_discount_amount = 9;
+  int32 max_uses_per_user = 10;
+  google.protobuf.Timestamp valid_until = 11;
+  string applies_to = 12;
+  string service_type_filter = 13;
 }
 
 message ReservePromotionUseRequest {
