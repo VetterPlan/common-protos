@@ -389,6 +389,8 @@ message Payment {
   string supply_amount = 45;
   string supply_amount_at_close = 46;
   string promotion_credit_amount = 47;
+  string applied_benefit = 48;
+  string applied_promo_code = 49;
 }
 
 message Wallet {
@@ -2141,6 +2143,15 @@ message PromotionCode {
   int32 reserved_uses = 17;
   int32 consumed_uses = 18;
   string consumed_discount_total = 19;
+  repeated PromotionCodeStatusChange status_changes = 20;
+}
+
+message PromotionCodeStatusChange {
+  string from_status = 1;
+  string to_status = 2;
+  string changed_by = 3;
+  string reason = 4;
+  google.protobuf.Timestamp changed_at = 5;
 }
 
 message CreatePromotionCodeRequest {
