@@ -48,6 +48,9 @@ service PaymentService {
   rpc GetReferralCode (GetReferralCodeRequest) returns (ReferralCodeResponse);
   rpc ClaimReferralCode (ClaimReferralCodeRequest) returns (ClaimReferralCodeResponse);
   rpc ExtinguishPromotionCredits (ExtinguishPromotionCreditsRequest) returns (ExtinguishPromotionCreditsResponse);
+  rpc CreatePromotionCode (CreatePromotionCodeRequest) returns (PromotionCodeResponse);
+  rpc SetPromotionCodeStatus (SetPromotionCodeStatusRequest) returns (PromotionCodeResponse);
+  rpc ListPromotionCodes (ListPromotionCodesRequest) returns (ListPromotionCodesResponse);
   rpc GetClientCollectionStatus (GetClientCollectionStatusRequest) returns (GetClientCollectionStatusResponse);
   rpc SettleClientDebtWithBalance (SettleClientDebtWithBalanceRequest) returns (SettleClientDebtWithBalanceResponse);
   rpc ListFailedCollections (ListFailedCollectionsRequest) returns (ListFailedCollectionsResponse);
@@ -2116,6 +2119,62 @@ message ClaimReferralCodeResponse {
   bool claimed = 1;
   string benefit_percent = 2;
   google.protobuf.Timestamp valid_until = 3;
+}
+
+message PromotionCode {
+  string id = 1;
+  string code = 2;
+  string name = 3;
+  string description = 4;
+  string discount_type = 5;
+  string discount_value = 6;
+  string max_discount_amount = 7;
+  string applies_to = 8;
+  string service_type_filter = 9;
+  int32 max_uses = 10;
+  int32 max_uses_per_user = 11;
+  string status = 12;
+  google.protobuf.Timestamp valid_from = 13;
+  google.protobuf.Timestamp valid_until = 14;
+  string created_by = 15;
+  google.protobuf.Timestamp created_at = 16;
+  int32 reserved_uses = 17;
+  int32 consumed_uses = 18;
+  string consumed_discount_total = 19;
+}
+
+message CreatePromotionCodeRequest {
+  string code = 1;
+  string name = 2;
+  string description = 3;
+  string discount_type = 4;
+  string discount_value = 5;
+  string max_discount_amount = 6;
+  string applies_to = 7;
+  string service_type_filter = 8;
+  int32 max_uses = 9;
+  int32 max_uses_per_user = 10;
+  google.protobuf.Timestamp valid_from = 11;
+  google.protobuf.Timestamp valid_until = 12;
+  string created_by = 13;
+}
+
+message SetPromotionCodeStatusRequest {
+  string promotion_id = 1;
+  string status = 2;
+  string changed_by = 3;
+  string reason = 4;
+}
+
+message PromotionCodeResponse {
+  PromotionCode promotion = 1;
+}
+
+message ListPromotionCodesRequest {}
+
+message ListPromotionCodesResponse {
+  repeated PromotionCode promotions = 1;
+  bool promotions_enabled = 2;
 }
 
 message ExtinguishPromotionCreditsRequest {
