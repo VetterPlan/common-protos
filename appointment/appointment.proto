@@ -17,6 +17,7 @@ import "google/protobuf/timestamp.proto";
 
 service AppointmentService {
   rpc RequestAppointment (RequestAppointmentRequest) returns (AppointmentResponse);
+  rpc QuoteVisit (QuoteVisitRequest) returns (QuoteVisitResponse);
   rpc AcceptAppointment (AcceptAppointmentRequest) returns (AppointmentResponse);
   rpc UpdateAppointmentStatus (UpdateAppointmentStatusRequest) returns (AppointmentResponse);
   rpc ConfirmArrival (ConfirmArrivalRequest) returns (AppointmentResponse);
@@ -566,6 +567,50 @@ message SetAppointmentProductChargeRequest {
 
 message SetAppointmentProductChargeResponse {
   bool applied = 1;
+}
+
+message QuoteVisitRequest {
+  string client_profile_id = 1;
+  string preferred_vet_id = 2;
+  string scheduled_date = 3;
+  repeated PetRequestItem pets = 4;
+  string promo_id = 5;
+}
+
+message QuotedVisitLine {
+  string pet_id = 1;
+  ServiceType service_type = 2;
+  string visit_price = 3;
+  string reference_price = 4;
+  string vet_offer_id = 5;
+  string offer_saving = 6;
+  string vaccine_total = 7;
+  string applied_benefit = 8;
+  string applied_promo_code = 9;
+  string benefit_label = 10;
+  string discount_amount = 11;
+  string promotion_credit_amount = 12;
+  string service_fee = 13;
+  string service_fee_base = 14;
+  string service_fee_vat = 15;
+  string client_total = 16;
+}
+
+message QuoteSavedBenefit {
+  string kind = 1;
+  string label = 2;
+  string would_save = 3;
+  google.protobuf.Timestamp expires_at = 4;
+}
+
+message QuoteVisitResponse {
+  bool promotions_enabled = 1;
+  repeated QuotedVisitLine lines = 2;
+  string total_before_balance = 3;
+  string balance_applied = 4;
+  string amount_to_pay = 5;
+  string saving = 6;
+  repeated QuoteSavedBenefit saved_benefits = 7;
 }
 
 message RequestAppointmentRequest {

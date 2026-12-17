@@ -458,6 +458,11 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.DescribePromotionCodeRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.DescribePromotionCodeResponse.FromString,
                 _registered_method=True)
+        self.QuoteVisitCharge = channel.unary_unary(
+                '/payment.PaymentService/QuoteVisitCharge',
+                request_serializer=payment_dot_payment__pb2.QuoteVisitChargeRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.QuoteVisitChargeResponse.FromString,
+                _registered_method=True)
         self.ReservePromotionUse = channel.unary_unary(
                 '/payment.PaymentService/ReservePromotionUse',
                 request_serializer=payment_dot_payment__pb2.ReservePromotionUseRequest.SerializeToString,
@@ -1111,6 +1116,12 @@ class PaymentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def QuoteVisitCharge(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ReservePromotionUse(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1687,6 +1698,11 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.DescribePromotionCode,
                     request_deserializer=payment_dot_payment__pb2.DescribePromotionCodeRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.DescribePromotionCodeResponse.SerializeToString,
+            ),
+            'QuoteVisitCharge': grpc.unary_unary_rpc_method_handler(
+                    servicer.QuoteVisitCharge,
+                    request_deserializer=payment_dot_payment__pb2.QuoteVisitChargeRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.QuoteVisitChargeResponse.SerializeToString,
             ),
             'ReservePromotionUse': grpc.unary_unary_rpc_method_handler(
                     servicer.ReservePromotionUse,
@@ -4047,6 +4063,33 @@ class PaymentService:
             '/payment.PaymentService/DescribePromotionCode',
             payment_dot_payment__pb2.DescribePromotionCodeRequest.SerializeToString,
             payment_dot_payment__pb2.DescribePromotionCodeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def QuoteVisitCharge(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/QuoteVisitCharge',
+            payment_dot_payment__pb2.QuoteVisitChargeRequest.SerializeToString,
+            payment_dot_payment__pb2.QuoteVisitChargeResponse.FromString,
             options,
             channel_credentials,
             insecure,

@@ -50,6 +50,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.RequestAppointmentRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.AppointmentResponse.FromString,
                 _registered_method=True)
+        self.QuoteVisit = channel.unary_unary(
+                '/appointment.AppointmentService/QuoteVisit',
+                request_serializer=appointment_dot_appointment__pb2.QuoteVisitRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.QuoteVisitResponse.FromString,
+                _registered_method=True)
         self.AcceptAppointment = channel.unary_unary(
                 '/appointment.AppointmentService/AcceptAppointment',
                 request_serializer=appointment_dot_appointment__pb2.AcceptAppointmentRequest.SerializeToString,
@@ -417,6 +422,12 @@ class AppointmentServiceServicer:
     """
 
     def RequestAppointment(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def QuoteVisit(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -850,6 +861,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     request_deserializer=appointment_dot_appointment__pb2.RequestAppointmentRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.AppointmentResponse.SerializeToString,
             ),
+            'QuoteVisit': grpc.unary_unary_rpc_method_handler(
+                    servicer.QuoteVisit,
+                    request_deserializer=appointment_dot_appointment__pb2.QuoteVisitRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.QuoteVisitResponse.SerializeToString,
+            ),
             'AcceptAppointment': grpc.unary_unary_rpc_method_handler(
                     servicer.AcceptAppointment,
                     request_deserializer=appointment_dot_appointment__pb2.AcceptAppointmentRequest.FromString,
@@ -1239,6 +1255,33 @@ class AppointmentService:
             '/appointment.AppointmentService/RequestAppointment',
             appointment_dot_appointment__pb2.RequestAppointmentRequest.SerializeToString,
             appointment_dot_appointment__pb2.AppointmentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def QuoteVisit(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/QuoteVisit',
+            appointment_dot_appointment__pb2.QuoteVisitRequest.SerializeToString,
+            appointment_dot_appointment__pb2.QuoteVisitResponse.FromString,
             options,
             channel_credentials,
             insecure,

@@ -120,6 +120,7 @@ service PaymentService {
 
   rpc ValidatePromoCode (ValidatePromoCodeRequest) returns (ValidatePromoCodeResponse);
   rpc DescribePromotionCode (DescribePromotionCodeRequest) returns (DescribePromotionCodeResponse);
+  rpc QuoteVisitCharge (QuoteVisitChargeRequest) returns (QuoteVisitChargeResponse);
   rpc ReservePromotionUse (ReservePromotionUseRequest) returns (ReservePromotionUseResponse);
   rpc ReleasePromotionUse (ReleasePromotionUseRequest) returns (ReleasePromotionUseResponse);
   rpc GetVetCommissionTier (GetVetCommissionTierRequest) returns (GetVetCommissionTierResponse);
@@ -1429,6 +1430,58 @@ message ValidatePromoCodeResponse {
   double discount_amount = 3;    // COP amount to deduct
   double final_amount = 4;
   string error_message = 5;      // set when is_valid=false
+}
+
+message QuoteChargeLine {
+  string line_id = 1;
+  string amount_subtotal = 2;
+  string appointment_id = 3;
+  string reference_price = 4;
+  string vet_offer_id = 5;
+  string supply_amount = 6;
+  string promo_id = 7;
+}
+
+message QuoteVisitChargeRequest {
+  string client_profile_id = 1;
+  string vet_profile_id = 2;
+  string visit_id = 3;
+  repeated QuoteChargeLine lines = 4;
+}
+
+message QuotedChargeLine {
+  string line_id = 1;
+  string visit_price = 2;
+  string reference_price = 3;
+  string offer_saving = 4;
+  string supply_amount = 5;
+  string applied_benefit = 6;
+  string applied_promo_code = 7;
+  string benefit_label = 8;
+  string discount_amount = 9;
+  string promotion_credit_amount = 10;
+  string service_fee = 11;
+  string service_fee_base = 12;
+  string service_fee_vat = 13;
+  string client_total = 14;
+  bool from_payment = 15;
+}
+
+message QuotedSavedBenefit {
+  string kind = 1;
+  string label = 2;
+  string would_save = 3;
+  google.protobuf.Timestamp expires_at = 4;
+}
+
+message QuoteVisitChargeResponse {
+  bool promotions_enabled = 1;
+  repeated QuotedChargeLine lines = 2;
+  string total_before_balance = 3;
+  string balance_applied = 4;
+  string amount_to_pay = 5;
+  string saving = 6;
+  repeated QuotedSavedBenefit saved_benefits = 7;
 }
 
 message DescribePromotionCodeRequest {
