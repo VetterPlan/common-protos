@@ -47,6 +47,7 @@ service PaymentService {
   rpc ListPromotionCredits (ListPromotionCreditsRequest) returns (ListPromotionCreditsResponse);
   rpc GetReferralCode (GetReferralCodeRequest) returns (ReferralCodeResponse);
   rpc ClaimReferralCode (ClaimReferralCodeRequest) returns (ClaimReferralCodeResponse);
+  rpc GetReferralBenefits (GetReferralBenefitsRequest) returns (GetReferralBenefitsResponse);
   rpc ExtinguishPromotionCredits (ExtinguishPromotionCreditsRequest) returns (ExtinguishPromotionCreditsResponse);
   rpc CreatePromotionCode (CreatePromotionCodeRequest) returns (PromotionCodeResponse);
   rpc SetPromotionCodeStatus (SetPromotionCodeStatusRequest) returns (PromotionCodeResponse);
@@ -2200,6 +2201,29 @@ message ClaimReferralCodeResponse {
   bool claimed = 1;
   string benefit_percent = 2;
   google.protobuf.Timestamp valid_until = 3;
+}
+
+message GetReferralBenefitsRequest {
+  string profile_id = 1;
+  ReferralKind kind = 2;
+}
+
+message GetReferralBenefitsResponse {
+  bool enabled = 1;
+  bool can_claim_code = 2;
+  repeated ReferralBenefitSummary benefits = 3;
+  repeated ReferralGuest guests = 4;
+}
+
+message ReferralBenefitSummary {
+  string percent = 1;
+  google.protobuf.Timestamp valid_until = 2;
+  string state = 3;
+  string role = 4;
+}
+
+message ReferralGuest {
+  string state = 1;
 }
 
 message PromotionCode {

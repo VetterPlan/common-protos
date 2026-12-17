@@ -183,6 +183,11 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.ClaimReferralCodeRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.ClaimReferralCodeResponse.FromString,
                 _registered_method=True)
+        self.GetReferralBenefits = channel.unary_unary(
+                '/payment.PaymentService/GetReferralBenefits',
+                request_serializer=payment_dot_payment__pb2.GetReferralBenefitsRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.GetReferralBenefitsResponse.FromString,
+                _registered_method=True)
         self.ExtinguishPromotionCredits = channel.unary_unary(
                 '/payment.PaymentService/ExtinguishPromotionCredits',
                 request_serializer=payment_dot_payment__pb2.ExtinguishPromotionCreditsRequest.SerializeToString,
@@ -779,6 +784,12 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def ClaimReferralCode(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetReferralBenefits(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1445,6 +1456,11 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.ClaimReferralCode,
                     request_deserializer=payment_dot_payment__pb2.ClaimReferralCodeRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.ClaimReferralCodeResponse.SerializeToString,
+            ),
+            'GetReferralBenefits': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetReferralBenefits,
+                    request_deserializer=payment_dot_payment__pb2.GetReferralBenefitsRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.GetReferralBenefitsResponse.SerializeToString,
             ),
             'ExtinguishPromotionCredits': grpc.unary_unary_rpc_method_handler(
                     servicer.ExtinguishPromotionCredits,
@@ -2610,6 +2626,33 @@ class PaymentService:
             '/payment.PaymentService/ClaimReferralCode',
             payment_dot_payment__pb2.ClaimReferralCodeRequest.SerializeToString,
             payment_dot_payment__pb2.ClaimReferralCodeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetReferralBenefits(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GetReferralBenefits',
+            payment_dot_payment__pb2.GetReferralBenefitsRequest.SerializeToString,
+            payment_dot_payment__pb2.GetReferralBenefitsResponse.FromString,
             options,
             channel_credentials,
             insecure,
