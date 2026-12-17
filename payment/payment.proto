@@ -2189,6 +2189,7 @@ message ReferralCodeResponse {
   int32 monthly_cap = 3;
   int32 first_visits_completed = 4;
   bool accepting_new_accounts = 5;
+  string share_url = 6;
 }
 
 message ClaimReferralCodeRequest {
