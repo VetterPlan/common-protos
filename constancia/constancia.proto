@@ -205,6 +205,10 @@ message ActionPlan {
   repeated GuardianObjection objections        = 8;
   google.protobuf.Timestamp refund_destination_deadline = 9;
   string                 refund_balance_promotion_cop = 10;
+  google.protobuf.Timestamp promotion_valid_until = 11;
+  string                 refund_card_last4 = 12;
+  bool                   courtesy = 13;
+  string                 courtesy_promotion_cop = 14;
 }
 
 message GuardianObjection {
