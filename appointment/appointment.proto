@@ -348,6 +348,9 @@ message Appointment {
   double quoted_visit_price = 61;
   google.protobuf.Timestamp late_estimated_arrival_at = 62;
   google.protobuf.Timestamp cancelled_at = 63;
+  string vet_offer_id = 64;
+  string offer_price = 65;
+  string offer_reference_price = 66;
 }
 
 enum BookingPurpose {
