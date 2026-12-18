@@ -651,6 +651,7 @@ message ChargeCancellationFeeRequest {
   string payment_id = 1;
   string idempotency_key = 2;
   string reason = 3;
+  string supply_amount = 4;
 }
 
 message QuoteCancellationFeeRequest {
@@ -1475,6 +1476,7 @@ message QuotedChargeLine {
   string service_fee_vat = 13;
   string client_total = 14;
   bool from_payment = 15;
+  string consent_refusal_fee = 16;
 }
 
 message QuotedSavedBenefit {

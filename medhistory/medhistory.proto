@@ -1216,6 +1216,7 @@ message DewormingCalendarResponse {
 
 message GetAppliedVaccinesRequest {
   string appointment_id = 1;
+  string assessed_as_of = 2;
 }
 
 message AppliedVaccineEntry {
@@ -1229,6 +1230,7 @@ message AppliedVaccineEntry {
 message GetAppliedVaccinesResponse {
   bool record_found = 1;
   repeated AppliedVaccineEntry entries = 2;
+  bool assessment_recorded = 3;
 }
 
 message GetVaccinationCalendarRequest {

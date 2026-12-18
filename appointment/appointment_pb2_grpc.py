@@ -95,6 +95,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.StopVisitsForRevokedConsentRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.StopVisitsForRevokedConsentResponse.FromString,
                 _registered_method=True)
+        self.QuoteConsentRevocation = channel.unary_unary(
+                '/appointment.AppointmentService/QuoteConsentRevocation',
+                request_serializer=appointment_dot_appointment__pb2.QuoteConsentRevocationRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.QuoteConsentRevocationResponse.FromString,
+                _registered_method=True)
         self.ReportRunningLate = channel.unary_unary(
                 '/appointment.AppointmentService/ReportRunningLate',
                 request_serializer=appointment_dot_appointment__pb2.ReportRunningLateRequest.SerializeToString,
@@ -481,6 +486,12 @@ class AppointmentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def StopVisitsForRevokedConsent(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def QuoteConsentRevocation(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -916,6 +927,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     servicer.StopVisitsForRevokedConsent,
                     request_deserializer=appointment_dot_appointment__pb2.StopVisitsForRevokedConsentRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.StopVisitsForRevokedConsentResponse.SerializeToString,
+            ),
+            'QuoteConsentRevocation': grpc.unary_unary_rpc_method_handler(
+                    servicer.QuoteConsentRevocation,
+                    request_deserializer=appointment_dot_appointment__pb2.QuoteConsentRevocationRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.QuoteConsentRevocationResponse.SerializeToString,
             ),
             'ReportRunningLate': grpc.unary_unary_rpc_method_handler(
                     servicer.ReportRunningLate,
@@ -1514,6 +1530,33 @@ class AppointmentService:
             '/appointment.AppointmentService/StopVisitsForRevokedConsent',
             appointment_dot_appointment__pb2.StopVisitsForRevokedConsentRequest.SerializeToString,
             appointment_dot_appointment__pb2.StopVisitsForRevokedConsentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def QuoteConsentRevocation(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/QuoteConsentRevocation',
+            appointment_dot_appointment__pb2.QuoteConsentRevocationRequest.SerializeToString,
+            appointment_dot_appointment__pb2.QuoteConsentRevocationResponse.FromString,
             options,
             channel_credentials,
             insecure,
