@@ -563,6 +563,36 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.SetGatewayTariffRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.GatewayTariffResponse.FromString,
                 _registered_method=True)
+        self.PreviewPayoutHold = channel.unary_unary(
+                '/payment.PaymentService/PreviewPayoutHold',
+                request_serializer=payment_dot_payment__pb2.PreviewPayoutHoldRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.PayoutHoldPreview.FromString,
+                _registered_method=True)
+        self.OpenPayoutHold = channel.unary_unary(
+                '/payment.PaymentService/OpenPayoutHold',
+                request_serializer=payment_dot_payment__pb2.OpenPayoutHoldRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.PayoutHoldResponse.FromString,
+                _registered_method=True)
+        self.ResolvePayoutHold = channel.unary_unary(
+                '/payment.PaymentService/ResolvePayoutHold',
+                request_serializer=payment_dot_payment__pb2.ResolvePayoutHoldRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.PayoutHoldResponse.FromString,
+                _registered_method=True)
+        self.ListPayoutHolds = channel.unary_unary(
+                '/payment.PaymentService/ListPayoutHolds',
+                request_serializer=payment_dot_payment__pb2.ListPayoutHoldsRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ListPayoutHoldsResponse.FromString,
+                _registered_method=True)
+        self.PreviewVetSettlement = channel.unary_unary(
+                '/payment.PaymentService/PreviewVetSettlement',
+                request_serializer=payment_dot_payment__pb2.PreviewVetSettlementRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.VetSettlementPreview.FromString,
+                _registered_method=True)
+        self.SettleVetBalance = channel.unary_unary(
+                '/payment.PaymentService/SettleVetBalance',
+                request_serializer=payment_dot_payment__pb2.SettleVetBalanceRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.PayoutResponse.FromString,
+                _registered_method=True)
         self.OpenPayoutBatch = channel.unary_unary(
                 '/payment.PaymentService/OpenPayoutBatch',
                 request_serializer=payment_dot_payment__pb2.OpenPayoutBatchRequest.SerializeToString,
@@ -1265,6 +1295,42 @@ class PaymentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def PreviewPayoutHold(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def OpenPayoutHold(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ResolvePayoutHold(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListPayoutHolds(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def PreviewVetSettlement(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SettleVetBalance(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def OpenPayoutBatch(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1836,6 +1902,36 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.SetGatewayTariff,
                     request_deserializer=payment_dot_payment__pb2.SetGatewayTariffRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.GatewayTariffResponse.SerializeToString,
+            ),
+            'PreviewPayoutHold': grpc.unary_unary_rpc_method_handler(
+                    servicer.PreviewPayoutHold,
+                    request_deserializer=payment_dot_payment__pb2.PreviewPayoutHoldRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.PayoutHoldPreview.SerializeToString,
+            ),
+            'OpenPayoutHold': grpc.unary_unary_rpc_method_handler(
+                    servicer.OpenPayoutHold,
+                    request_deserializer=payment_dot_payment__pb2.OpenPayoutHoldRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.PayoutHoldResponse.SerializeToString,
+            ),
+            'ResolvePayoutHold': grpc.unary_unary_rpc_method_handler(
+                    servicer.ResolvePayoutHold,
+                    request_deserializer=payment_dot_payment__pb2.ResolvePayoutHoldRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.PayoutHoldResponse.SerializeToString,
+            ),
+            'ListPayoutHolds': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListPayoutHolds,
+                    request_deserializer=payment_dot_payment__pb2.ListPayoutHoldsRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ListPayoutHoldsResponse.SerializeToString,
+            ),
+            'PreviewVetSettlement': grpc.unary_unary_rpc_method_handler(
+                    servicer.PreviewVetSettlement,
+                    request_deserializer=payment_dot_payment__pb2.PreviewVetSettlementRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.VetSettlementPreview.SerializeToString,
+            ),
+            'SettleVetBalance': grpc.unary_unary_rpc_method_handler(
+                    servicer.SettleVetBalance,
+                    request_deserializer=payment_dot_payment__pb2.SettleVetBalanceRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.PayoutResponse.SerializeToString,
             ),
             'OpenPayoutBatch': grpc.unary_unary_rpc_method_handler(
                     servicer.OpenPayoutBatch,
@@ -4678,6 +4774,168 @@ class PaymentService:
             '/payment.PaymentService/SetGatewayTariff',
             payment_dot_payment__pb2.SetGatewayTariffRequest.SerializeToString,
             payment_dot_payment__pb2.GatewayTariffResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def PreviewPayoutHold(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/PreviewPayoutHold',
+            payment_dot_payment__pb2.PreviewPayoutHoldRequest.SerializeToString,
+            payment_dot_payment__pb2.PayoutHoldPreview.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def OpenPayoutHold(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/OpenPayoutHold',
+            payment_dot_payment__pb2.OpenPayoutHoldRequest.SerializeToString,
+            payment_dot_payment__pb2.PayoutHoldResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ResolvePayoutHold(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/ResolvePayoutHold',
+            payment_dot_payment__pb2.ResolvePayoutHoldRequest.SerializeToString,
+            payment_dot_payment__pb2.PayoutHoldResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListPayoutHolds(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/ListPayoutHolds',
+            payment_dot_payment__pb2.ListPayoutHoldsRequest.SerializeToString,
+            payment_dot_payment__pb2.ListPayoutHoldsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def PreviewVetSettlement(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/PreviewVetSettlement',
+            payment_dot_payment__pb2.PreviewVetSettlementRequest.SerializeToString,
+            payment_dot_payment__pb2.VetSettlementPreview.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SettleVetBalance(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/SettleVetBalance',
+            payment_dot_payment__pb2.SettleVetBalanceRequest.SerializeToString,
+            payment_dot_payment__pb2.PayoutResponse.FromString,
             options,
             channel_credentials,
             insecure,

@@ -154,6 +154,12 @@ service PaymentService {
   rpc GetWebhookHealth (GetWebhookHealthRequest) returns (GetWebhookHealthResponse);
   rpc SetGatewayTariff (SetGatewayTariffRequest) returns (GatewayTariffResponse);
 
+  rpc PreviewPayoutHold (PreviewPayoutHoldRequest) returns (PayoutHoldPreview);
+  rpc OpenPayoutHold (OpenPayoutHoldRequest) returns (PayoutHoldResponse);
+  rpc ResolvePayoutHold (ResolvePayoutHoldRequest) returns (PayoutHoldResponse);
+  rpc ListPayoutHolds (ListPayoutHoldsRequest) returns (ListPayoutHoldsResponse);
+  rpc PreviewVetSettlement (PreviewVetSettlementRequest) returns (VetSettlementPreview);
+  rpc SettleVetBalance (SettleVetBalanceRequest) returns (PayoutResponse);
   rpc OpenPayoutBatch (OpenPayoutBatchRequest) returns (PayoutBatchResponse);
   rpc ListPayoutBatches (ListPayoutBatchesRequest) returns (ListPayoutBatchesResponse);
   rpc GetPayoutBatch (GetPayoutBatchRequest) returns (PayoutBatchResponse);
@@ -1226,6 +1232,7 @@ message PayoutOutlookResponse {
   VetPayout last_payout = 16;
   PayoutSchedule payout_schedule = 17;
   double transfer_fee_deducted = 18;
+  double held_for_claims = 19;
 }
 
 message GetClientSpendingHistoryRequest {
@@ -2308,4 +2315,104 @@ message ExtinguishPromotionCreditsRequest {
 message ExtinguishPromotionCreditsResponse {
   int32 extinguished_count = 1;
   string extinguished_amount = 2;
+}
+
+enum PayoutHoldKind {
+  PAYOUT_HOLD_KIND_UNSPECIFIED = 0;
+  PAYOUT_HOLD_KIND_CHARGEBACK = 1;
+  PAYOUT_HOLD_KIND_REVERSAL = 2;
+}
+
+enum PayoutHoldStatus {
+  PAYOUT_HOLD_STATUS_UNSPECIFIED = 0;
+  PAYOUT_HOLD_STATUS_OPEN = 1;
+  PAYOUT_HOLD_STATUS_RELEASED = 2;
+  PAYOUT_HOLD_STATUS_APPLIED = 3;
+  PAYOUT_HOLD_STATUS_EXPIRED = 4;
+}
+
+enum PayoutHoldOutcome {
+  PAYOUT_HOLD_OUTCOME_UNSPECIFIED = 0;
+  PAYOUT_HOLD_OUTCOME_IN_FAVOUR = 1;
+  PAYOUT_HOLD_OUTCOME_AGAINST = 2;
+}
+
+message PayoutHold {
+  string id = 1;
+  string payment_id = 2;
+  string appointment_id = 3;
+  string vet_profile_id = 4;
+  double amount = 5;
+  PayoutHoldKind kind = 6;
+  PayoutHoldStatus status = 7;
+  string gateway_reference = 8;
+  google.protobuf.Timestamp notified_at = 9;
+  google.protobuf.Timestamp expires_at = 10;
+  string opened_by = 11;
+  google.protobuf.Timestamp created_at = 12;
+  string resolved_by = 13;
+  google.protobuf.Timestamp resolved_at = 14;
+  string resolution_note = 15;
+}
+
+message PreviewPayoutHoldRequest {
+  string payment_id = 1;
+}
+
+message PayoutHoldPreview {
+  string payment_id = 1;
+  string vet_profile_id = 2;
+  double amount = 3;
+  double payment_total = 4;
+  bool already_dispersed = 5;
+  PayoutHold open_hold = 6;
+}
+
+message OpenPayoutHoldRequest {
+  string payment_id = 1;
+  PayoutHoldKind kind = 2;
+  string gateway_reference = 3;
+  string notified_on = 4;
+  string actor_user_id = 5;
+}
+
+message ResolvePayoutHoldRequest {
+  string hold_id = 1;
+  PayoutHoldOutcome outcome = 2;
+  string note = 3;
+  string actor_user_id = 4;
+}
+
+message PayoutHoldResponse {
+  PayoutHold hold = 1;
+}
+
+message ListPayoutHoldsRequest {
+  bool only_open = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+message ListPayoutHoldsResponse {
+  repeated PayoutHold holds = 1;
+  int32 total_count = 2;
+}
+
+message PreviewVetSettlementRequest {
+  string vet_profile_id = 1;
+}
+
+message VetSettlementPreview {
+  string vet_profile_id = 1;
+  double amount = 2;
+  double held_for_claims = 3;
+  double outstanding_debt = 4;
+  double transfer_fee_deducted = 5;
+  PayoutBlockedReason blocked_reason = 6;
+}
+
+message SettleVetBalanceRequest {
+  string vet_profile_id = 1;
+  string reason = 2;
+  string actor_user_id = 3;
 }
