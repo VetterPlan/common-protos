@@ -54,6 +54,7 @@ service VetCertificationService {
   rpc ReviewCertification (ReviewCertificationRequest) returns (CertificationResponse);
   rpc ListCertificationsForReview (ListCertificationsForReviewRequest) returns (ListCertificationsForReviewResponse);
   rpc HardDeleteVetCertifications (HardDeleteVetCertificationsRequest) returns (HardDeleteVetCertificationsResponse);
+  rpc RecordOfferorRegistry (RecordOfferorRegistryRequest) returns (RecordOfferorRegistryResponse);
 
   // ─── SUPPORTING DOCUMENTS (private R2) ───
 
@@ -754,4 +755,15 @@ message MatchVetIdentityDocumentRequest {
 
 message MatchVetIdentityDocumentResponse {
   IdentityDocumentMatch result = 1;
+}
+
+message RecordOfferorRegistryRequest {
+  string vet_profile_id = 1;
+  string full_name = 2;
+  string address = 3;
+  string phone = 4;
+}
+
+message RecordOfferorRegistryResponse {
+  bool recorded = 1;
 }

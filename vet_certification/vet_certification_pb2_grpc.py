@@ -103,6 +103,11 @@ class VetCertificationServiceStub:
                 request_serializer=vet__certification_dot_vet__certification__pb2.HardDeleteVetCertificationsRequest.SerializeToString,
                 response_deserializer=vet__certification_dot_vet__certification__pb2.HardDeleteVetCertificationsResponse.FromString,
                 _registered_method=True)
+        self.RecordOfferorRegistry = channel.unary_unary(
+                '/vet_certification.VetCertificationService/RecordOfferorRegistry',
+                request_serializer=vet__certification_dot_vet__certification__pb2.RecordOfferorRegistryRequest.SerializeToString,
+                response_deserializer=vet__certification_dot_vet__certification__pb2.RecordOfferorRegistryResponse.FromString,
+                _registered_method=True)
         self.GenerateCertificationDocumentUploadUrl = channel.unary_unary(
                 '/vet_certification.VetCertificationService/GenerateCertificationDocumentUploadUrl',
                 request_serializer=vet__certification_dot_vet__certification__pb2.GenerateCertificationDocumentUploadUrlRequest.SerializeToString,
@@ -280,6 +285,12 @@ class VetCertificationServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def RecordOfferorRegistry(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GenerateCertificationDocumentUploadUrl(self, request, context):
         """─── SUPPORTING DOCUMENTS (private R2) ───
 
@@ -435,6 +446,11 @@ def add_VetCertificationServiceServicer_to_server(servicer, server):
                     servicer.HardDeleteVetCertifications,
                     request_deserializer=vet__certification_dot_vet__certification__pb2.HardDeleteVetCertificationsRequest.FromString,
                     response_serializer=vet__certification_dot_vet__certification__pb2.HardDeleteVetCertificationsResponse.SerializeToString,
+            ),
+            'RecordOfferorRegistry': grpc.unary_unary_rpc_method_handler(
+                    servicer.RecordOfferorRegistry,
+                    request_deserializer=vet__certification_dot_vet__certification__pb2.RecordOfferorRegistryRequest.FromString,
+                    response_serializer=vet__certification_dot_vet__certification__pb2.RecordOfferorRegistryResponse.SerializeToString,
             ),
             'GenerateCertificationDocumentUploadUrl': grpc.unary_unary_rpc_method_handler(
                     servicer.GenerateCertificationDocumentUploadUrl,
@@ -840,6 +856,33 @@ class VetCertificationService:
             '/vet_certification.VetCertificationService/HardDeleteVetCertifications',
             vet__certification_dot_vet__certification__pb2.HardDeleteVetCertificationsRequest.SerializeToString,
             vet__certification_dot_vet__certification__pb2.HardDeleteVetCertificationsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RecordOfferorRegistry(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/vet_certification.VetCertificationService/RecordOfferorRegistry',
+            vet__certification_dot_vet__certification__pb2.RecordOfferorRegistryRequest.SerializeToString,
+            vet__certification_dot_vet__certification__pb2.RecordOfferorRegistryResponse.FromString,
             options,
             channel_credentials,
             insecure,

@@ -85,6 +85,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.CancelAppointmentRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.AppointmentResponse.FromString,
                 _registered_method=True)
+        self.CancelAppointmentsOfSuspendedVet = channel.unary_unary(
+                '/appointment.AppointmentService/CancelAppointmentsOfSuspendedVet',
+                request_serializer=appointment_dot_appointment__pb2.CancelAppointmentsOfSuspendedVetRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.CancelAppointmentsOfSuspendedVetResponse.FromString,
+                _registered_method=True)
         self.AbortAppointment = channel.unary_unary(
                 '/appointment.AppointmentService/AbortAppointment',
                 request_serializer=appointment_dot_appointment__pb2.AbortAppointmentRequest.SerializeToString,
@@ -474,6 +479,12 @@ class AppointmentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def CancelAppointment(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CancelAppointmentsOfSuspendedVet(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -917,6 +928,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     servicer.CancelAppointment,
                     request_deserializer=appointment_dot_appointment__pb2.CancelAppointmentRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.AppointmentResponse.SerializeToString,
+            ),
+            'CancelAppointmentsOfSuspendedVet': grpc.unary_unary_rpc_method_handler(
+                    servicer.CancelAppointmentsOfSuspendedVet,
+                    request_deserializer=appointment_dot_appointment__pb2.CancelAppointmentsOfSuspendedVetRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.CancelAppointmentsOfSuspendedVetResponse.SerializeToString,
             ),
             'AbortAppointment': grpc.unary_unary_rpc_method_handler(
                     servicer.AbortAppointment,
@@ -1476,6 +1492,33 @@ class AppointmentService:
             '/appointment.AppointmentService/CancelAppointment',
             appointment_dot_appointment__pb2.CancelAppointmentRequest.SerializeToString,
             appointment_dot_appointment__pb2.AppointmentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CancelAppointmentsOfSuspendedVet(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/CancelAppointmentsOfSuspendedVet',
+            appointment_dot_appointment__pb2.CancelAppointmentsOfSuspendedVetRequest.SerializeToString,
+            appointment_dot_appointment__pb2.CancelAppointmentsOfSuspendedVetResponse.FromString,
             options,
             channel_credentials,
             insecure,

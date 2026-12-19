@@ -24,6 +24,7 @@ service AppointmentService {
   rpc ConfirmArrival (ConfirmArrivalRequest) returns (AppointmentResponse);
   rpc StartConsentedVisit (StartConsentedVisitRequest) returns (AppointmentResponse);
   rpc CancelAppointment (CancelAppointmentRequest) returns (AppointmentResponse);
+  rpc CancelAppointmentsOfSuspendedVet (CancelAppointmentsOfSuspendedVetRequest) returns (CancelAppointmentsOfSuspendedVetResponse);
   rpc AbortAppointment (AbortAppointmentRequest) returns (AppointmentResponse);
   rpc StopVisitsForRevokedConsent (StopVisitsForRevokedConsentRequest) returns (StopVisitsForRevokedConsentResponse);
   rpc QuoteConsentRevocation (QuoteConsentRevocationRequest) returns (QuoteConsentRevocationResponse);
@@ -1622,4 +1623,12 @@ message ChargebackBasis {
   google.protobuf.Timestamp arrival_pin_confirmed_at = 18;
   google.protobuf.Timestamp started_at               = 19;
   google.protobuf.Timestamp completed_at             = 20;
+}
+
+message CancelAppointmentsOfSuspendedVetRequest {
+  string vet_profile_id = 1;
+}
+
+message CancelAppointmentsOfSuspendedVetResponse {
+  int32 cancelled_count = 1;
 }
