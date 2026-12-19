@@ -30,6 +30,7 @@ service PaymentService {
   rpc ChargeVetCancellationFee (ChargeVetCancellationFeeRequest) returns (PaymentResponse);
   rpc QuoteCancellationFee (QuoteCancellationFeeRequest) returns (QuoteCancellationFeeResponse);
   rpc QuoteServiceFees (QuoteServiceFeesRequest) returns (QuoteServiceFeesResponse);
+  rpc GetServiceFeeTerms (GetServiceFeeTermsRequest) returns (ServiceFeeTerms);
   rpc AddTip (AddTipRequest) returns (PaymentResponse);
   rpc GetPayment (GetPaymentRequest) returns (PaymentResponse);
   rpc GetPaymentByAppointment (GetPaymentByAppointmentRequest) returns (PaymentResponse);
@@ -1977,6 +1978,13 @@ message Quoted {
   double client_total = 4;
   double service_fee_base = 5;
   double service_fee_vat = 6;
+}
+
+message GetServiceFeeTermsRequest {}
+
+message ServiceFeeTerms {
+  optional double rate_percent = 1;
+  double minimum_fee = 2;
 }
 
 message QuoteServiceFeesResponse {

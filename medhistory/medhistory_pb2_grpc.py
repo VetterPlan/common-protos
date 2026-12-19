@@ -155,6 +155,11 @@ class MedHistoryServiceStub:
                 request_serializer=medhistory_dot_medhistory__pb2.MarkVaccineReactionReportedToIcaRequest.SerializeToString,
                 response_deserializer=medhistory_dot_medhistory__pb2.VaccineReactionReport.FromString,
                 _registered_method=True)
+        self.NotifyVetOfPetReactions = channel.unary_unary(
+                '/medhistory.MedHistoryService/NotifyVetOfPetReactions',
+                request_serializer=medhistory_dot_medhistory__pb2.NotifyVetOfPetReactionsRequest.SerializeToString,
+                response_deserializer=medhistory_dot_medhistory__pb2.NotifyVetOfPetReactionsResponse.FromString,
+                _registered_method=True)
         self.UpsertReferenceItem = channel.unary_unary(
                 '/medhistory.MedHistoryService/UpsertReferenceItem',
                 request_serializer=medhistory_dot_medhistory__pb2.UpsertReferenceItemRequest.SerializeToString,
@@ -564,6 +569,12 @@ class MedHistoryServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def MarkVaccineReactionReportedToIca(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def NotifyVetOfPetReactions(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1068,6 +1079,11 @@ def add_MedHistoryServiceServicer_to_server(servicer, server):
                     servicer.MarkVaccineReactionReportedToIca,
                     request_deserializer=medhistory_dot_medhistory__pb2.MarkVaccineReactionReportedToIcaRequest.FromString,
                     response_serializer=medhistory_dot_medhistory__pb2.VaccineReactionReport.SerializeToString,
+            ),
+            'NotifyVetOfPetReactions': grpc.unary_unary_rpc_method_handler(
+                    servicer.NotifyVetOfPetReactions,
+                    request_deserializer=medhistory_dot_medhistory__pb2.NotifyVetOfPetReactionsRequest.FromString,
+                    response_serializer=medhistory_dot_medhistory__pb2.NotifyVetOfPetReactionsResponse.SerializeToString,
             ),
             'UpsertReferenceItem': grpc.unary_unary_rpc_method_handler(
                     servicer.UpsertReferenceItem,
@@ -1876,6 +1892,33 @@ class MedHistoryService:
             '/medhistory.MedHistoryService/MarkVaccineReactionReportedToIca',
             medhistory_dot_medhistory__pb2.MarkVaccineReactionReportedToIcaRequest.SerializeToString,
             medhistory_dot_medhistory__pb2.VaccineReactionReport.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def NotifyVetOfPetReactions(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/medhistory.MedHistoryService/NotifyVetOfPetReactions',
+            medhistory_dot_medhistory__pb2.NotifyVetOfPetReactionsRequest.SerializeToString,
+            medhistory_dot_medhistory__pb2.NotifyVetOfPetReactionsResponse.FromString,
             options,
             channel_credentials,
             insecure,

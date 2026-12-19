@@ -76,6 +76,7 @@ service MedHistoryService {
   rpc ReportVaccineReaction (ReportVaccineReactionRequest) returns (VaccineReactionReport);
   rpc ListVaccineReactionReports (ListVaccineReactionReportsRequest) returns (ListVaccineReactionReportsResponse);
   rpc MarkVaccineReactionReportedToIca (MarkVaccineReactionReportedToIcaRequest) returns (VaccineReactionReport);
+  rpc NotifyVetOfPetReactions (NotifyVetOfPetReactionsRequest) returns (NotifyVetOfPetReactionsResponse);
 
   // Crea o edita una fila de vocabulario. Solo admin (se enforza en la gateway).
   // Editar el contenido clínico REVIERTE is_validated_by_vet a false: si cambió
@@ -2192,4 +2193,12 @@ message ChargebackEvidence {
   google.protobuf.Timestamp consent_revoked_at     = 13;
   bool   consent_has_signature_image               = 14;
   bool   consent_has_pdf                           = 15;
+}
+
+message NotifyVetOfPetReactionsRequest {
+  string appointment_id = 1;
+}
+
+message NotifyVetOfPetReactionsResponse {
+  int32 queued = 1;
 }
