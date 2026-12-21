@@ -188,6 +188,11 @@ class VetProfileServiceStub:
                 request_serializer=profile_dot_vet__profile__pb2.RefreshMandateAcceptanceRequest.SerializeToString,
                 response_deserializer=profile_dot_vet__profile__pb2.RefreshMandateAcceptanceResponse.FromString,
                 _registered_method=True)
+        self.SetLostVisitsUnderReview = channel.unary_unary(
+                '/profile.VetProfileService/SetLostVisitsUnderReview',
+                request_serializer=profile_dot_vet__profile__pb2.SetLostVisitsUnderReviewRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.SetLostVisitsUnderReviewResponse.FromString,
+                _registered_method=True)
         self.LiftLostVisitsPause = channel.unary_unary(
                 '/profile.VetProfileService/LiftLostVisitsPause',
                 request_serializer=profile_dot_vet__profile__pb2.LiftLostVisitsPauseRequest.SerializeToString,
@@ -415,6 +420,12 @@ class VetProfileServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SetLostVisitsUnderReview(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def LiftLostVisitsPause(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -609,6 +620,11 @@ def add_VetProfileServiceServicer_to_server(servicer, server):
                     servicer.RefreshMandateAcceptance,
                     request_deserializer=profile_dot_vet__profile__pb2.RefreshMandateAcceptanceRequest.FromString,
                     response_serializer=profile_dot_vet__profile__pb2.RefreshMandateAcceptanceResponse.SerializeToString,
+            ),
+            'SetLostVisitsUnderReview': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetLostVisitsUnderReview,
+                    request_deserializer=profile_dot_vet__profile__pb2.SetLostVisitsUnderReviewRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.SetLostVisitsUnderReviewResponse.SerializeToString,
             ),
             'LiftLostVisitsPause': grpc.unary_unary_rpc_method_handler(
                     servicer.LiftLostVisitsPause,
@@ -1455,6 +1471,33 @@ class VetProfileService:
             '/profile.VetProfileService/RefreshMandateAcceptance',
             profile_dot_vet__profile__pb2.RefreshMandateAcceptanceRequest.SerializeToString,
             profile_dot_vet__profile__pb2.RefreshMandateAcceptanceResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetLostVisitsUnderReview(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/SetLostVisitsUnderReview',
+            profile_dot_vet__profile__pb2.SetLostVisitsUnderReviewRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.SetLostVisitsUnderReviewResponse.FromString,
             options,
             channel_credentials,
             insecure,

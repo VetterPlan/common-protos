@@ -58,6 +58,7 @@ service VetProfileService {
 
   rpc SetRutConfirmation (SetRutConfirmationRequest) returns (SetRutConfirmationResponse);
   rpc RefreshMandateAcceptance (RefreshMandateAcceptanceRequest) returns (RefreshMandateAcceptanceResponse);
+  rpc SetLostVisitsUnderReview (SetLostVisitsUnderReviewRequest) returns (SetLostVisitsUnderReviewResponse);
   rpc LiftLostVisitsPause (LiftLostVisitsPauseRequest) returns (LiftLostVisitsPauseResponse);
 
   // ─── Rating (S2-4) — called by Appointment Service on SubmitReview ───
@@ -157,6 +158,8 @@ message VetProfile {
   bool paused_without_confirmed_rut = 34;
   bool paused_without_accepted_mandate = 35;
   bool paused_by_lost_visits = 36;
+  int32 lost_visits_shown = 37;
+  bool lost_visits_under_review = 38;
 }
 
 message CreateVetProfileRequest {
@@ -604,6 +607,16 @@ message RefreshMandateAcceptanceRequest {
 
 message RefreshMandateAcceptanceResponse {
   bool accepted = 1;
+  bool changed = 2;
+}
+
+message SetLostVisitsUnderReviewRequest {
+  string vet_profile_id = 1;
+  bool under_review = 2;
+}
+
+message SetLostVisitsUnderReviewResponse {
+  bool under_review = 1;
   bool changed = 2;
 }
 
