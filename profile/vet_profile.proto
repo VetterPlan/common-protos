@@ -613,6 +613,7 @@ message RefreshMandateAcceptanceResponse {
 message SetLostVisitsUnderReviewRequest {
   string vet_profile_id = 1;
   bool under_review = 2;
+  google.protobuf.Timestamp as_of = 3;
 }
 
 message SetLostVisitsUnderReviewResponse {
