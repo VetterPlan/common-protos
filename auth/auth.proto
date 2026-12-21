@@ -44,6 +44,7 @@ service AuthService {
   rpc PublishLegalDocument (PublishLegalDocumentRequest) returns (LegalDocumentResponse);
   rpc ListLegalDocuments (ListLegalDocumentsRequest) returns (ListLegalDocumentsResponse);
   rpc GetTermsAcceptanceAt (GetTermsAcceptanceAtRequest) returns (TermsAcceptanceAt);
+  rpc GetMandateAcceptances (GetMandateAcceptancesRequest) returns (GetMandateAcceptancesResponse);
 
   // Canal de habeas data (Ley 1581): consultas (10 dias habiles) y reclamos
   // (15), con vencimiento calculado al radicar y prorroga unica informada.
@@ -484,6 +485,14 @@ message PublishLegalDocumentRequest {
   bool requires_reaccept = 5;
   string published_by_user_id = 6;
   string notes = 7;
+}
+
+message GetMandateAcceptancesRequest {
+  repeated string user_ids = 1;
+}
+
+message GetMandateAcceptancesResponse {
+  repeated string accepted_user_ids = 1;
 }
 
 message ListLegalDocumentsRequest {
