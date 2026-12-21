@@ -43,6 +43,8 @@ service PaymentService {
   rpc GetFailedRefundCredit (GetFailedRefundCreditRequest) returns (FailedRefundCreditResponse);
   rpc AbandonFailedRefundCredit (AbandonFailedRefundCreditRequest) returns (FailedRefundCreditResponse);
   rpc RecordManualChargeback (RecordManualChargebackRequest) returns (ManualChargebackResponse);
+  rpc GetChargebackWin (GetChargebackWinRequest) returns (ChargebackWinResponse);
+  rpc RecordChargebackWin (RecordChargebackWinRequest) returns (ChargebackWinResponse);
   rpc GrantPromotionCredit (GrantPromotionCreditRequest) returns (PromotionCreditResponse);
   rpc RevokePromotionCredit (RevokePromotionCreditRequest) returns (PromotionCreditResponse);
   rpc ListPromotionCredits (ListPromotionCreditsRequest) returns (ListPromotionCreditsResponse);
@@ -2138,6 +2140,34 @@ message ManualChargebackResponse {
   string recovered_from_vet  = 5;
   string left_as_vet_debt    = 6;
   string platform_loss       = 7;
+}
+
+message GetChargebackWinRequest {
+  string payment_id = 1;
+}
+
+message RecordChargebackWinRequest {
+  string payment_id        = 1;
+  string gateway_reference = 2;
+  string reason            = 3;
+  string actor_user_id     = 4;
+}
+
+message ChargebackWinResponse {
+  string payment_id        = 1;
+  bool   chargeback_found  = 2;
+  string blocked_reason    = 3;
+  bool   recorded          = 4;
+  bool   already_recorded  = 5;
+  string charged_back_at   = 6;
+  string debited_from_vet  = 7;
+  string to_balance        = 8;
+  string debt_cancelled    = 9;
+  string platform_loss     = 10;
+  string recorded_at       = 11;
+  string recorded_by       = 12;
+  string gateway_reference = 13;
+  string reason            = 14;
 }
 
 message PromotionCredit {

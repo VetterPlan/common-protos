@@ -163,6 +163,16 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.RecordManualChargebackRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.ManualChargebackResponse.FromString,
                 _registered_method=True)
+        self.GetChargebackWin = channel.unary_unary(
+                '/payment.PaymentService/GetChargebackWin',
+                request_serializer=payment_dot_payment__pb2.GetChargebackWinRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ChargebackWinResponse.FromString,
+                _registered_method=True)
+        self.RecordChargebackWin = channel.unary_unary(
+                '/payment.PaymentService/RecordChargebackWin',
+                request_serializer=payment_dot_payment__pb2.RecordChargebackWinRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.ChargebackWinResponse.FromString,
+                _registered_method=True)
         self.GrantPromotionCredit = channel.unary_unary(
                 '/payment.PaymentService/GrantPromotionCredit',
                 request_serializer=payment_dot_payment__pb2.GrantPromotionCreditRequest.SerializeToString,
@@ -795,6 +805,18 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def RecordManualChargeback(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetChargebackWin(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RecordChargebackWin(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1513,6 +1535,16 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.RecordManualChargeback,
                     request_deserializer=payment_dot_payment__pb2.RecordManualChargebackRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.ManualChargebackResponse.SerializeToString,
+            ),
+            'GetChargebackWin': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetChargebackWin,
+                    request_deserializer=payment_dot_payment__pb2.GetChargebackWinRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ChargebackWinResponse.SerializeToString,
+            ),
+            'RecordChargebackWin': grpc.unary_unary_rpc_method_handler(
+                    servicer.RecordChargebackWin,
+                    request_deserializer=payment_dot_payment__pb2.RecordChargebackWinRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.ChargebackWinResponse.SerializeToString,
             ),
             'GrantPromotionCredit': grpc.unary_unary_rpc_method_handler(
                     servicer.GrantPromotionCredit,
@@ -2630,6 +2662,60 @@ class PaymentService:
             '/payment.PaymentService/RecordManualChargeback',
             payment_dot_payment__pb2.RecordManualChargebackRequest.SerializeToString,
             payment_dot_payment__pb2.ManualChargebackResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetChargebackWin(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GetChargebackWin',
+            payment_dot_payment__pb2.GetChargebackWinRequest.SerializeToString,
+            payment_dot_payment__pb2.ChargebackWinResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RecordChargebackWin(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/RecordChargebackWin',
+            payment_dot_payment__pb2.RecordChargebackWinRequest.SerializeToString,
+            payment_dot_payment__pb2.ChargebackWinResponse.FromString,
             options,
             channel_credentials,
             insecure,
