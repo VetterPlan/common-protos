@@ -60,6 +60,7 @@ service VetProfileService {
   rpc RefreshMandateAcceptance (RefreshMandateAcceptanceRequest) returns (RefreshMandateAcceptanceResponse);
   rpc SetLostVisitsUnderReview (SetLostVisitsUnderReviewRequest) returns (SetLostVisitsUnderReviewResponse);
   rpc LiftLostVisitsPause (LiftLostVisitsPauseRequest) returns (LiftLostVisitsPauseResponse);
+  rpc AdminLiftLostVisitsPause (AdminLiftLostVisitsPauseRequest) returns (LiftLostVisitsPauseResponse);
 
   // ─── Rating (S2-4) — called by Appointment Service on SubmitReview ───
   rpc UpdateVetRating (UpdateVetRatingRequest) returns (UpdateVetRatingResponse);
@@ -628,6 +629,12 @@ message LiftLostVisitsPauseRequest {
 message LiftLostVisitsPauseResponse {
   bool lifted = 1;
   int32 cancellation_strikes = 2;
+}
+
+message AdminLiftLostVisitsPauseRequest {
+  string vet_profile_id = 1;
+  string reason = 2;
+  string admin_user_id = 3;
 }
 
 // ============================================================================
