@@ -466,6 +466,7 @@ message PendingLegalAcceptance {
   int32 version = 2;
   string title = 3;
   string locale = 4;
+  string accept_by = 5;
 }
 
 message GetPendingLegalAcceptancesRequest {
