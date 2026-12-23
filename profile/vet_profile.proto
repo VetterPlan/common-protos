@@ -73,6 +73,8 @@ service VetProfileService {
   rpc GetVetProfilesByIds (GetVetProfilesByIdsRequest) returns (GetVetProfilesByIdsResponse);
 
   rpc ListVetProfiles (ListVetProfilesRequest) returns (ListVetProfilesResponse);
+  rpc CountVetProfilesByReadiness (CountVetProfilesByReadinessRequest) returns (VetReadinessCounts);
+  rpc SetPayoutAccountStatus (SetPayoutAccountStatusRequest) returns (SetPayoutAccountStatusResponse);
 
   // ─── Avatar Upload ───
   // Generate a presigned URL for direct avatar upload to R2 storage
@@ -161,6 +163,46 @@ message VetProfile {
   bool paused_by_lost_visits = 36;
   int32 lost_visits_shown = 37;
   bool lost_visits_under_review = 38;
+  VetReadiness readiness = 39;
+  bool rut_confirmed = 40;
+  PayoutAccountStatus payout_account_status = 41;
+}
+
+enum VetReadiness {
+  VET_READINESS_UNSPECIFIED = 0;
+  VET_READINESS_READY = 1;
+  VET_READINESS_PENDING = 2;
+  VET_READINESS_VERIFYING = 3;
+  VET_READINESS_STOPPED = 4;
+}
+
+enum PayoutAccountStatus {
+  PAYOUT_ACCOUNT_STATUS_UNSPECIFIED = 0;
+  PAYOUT_ACCOUNT_STATUS_MISSING = 1;
+  PAYOUT_ACCOUNT_STATUS_PENDING_VERIFICATION = 2;
+  PAYOUT_ACCOUNT_STATUS_VERIFIED = 3;
+}
+
+message CountVetProfilesByReadinessRequest {
+  string name_contains = 1;
+}
+
+message VetReadinessCounts {
+  int32 ready = 1;
+  int32 pending = 2;
+  int32 verifying = 3;
+  int32 stopped = 4;
+}
+
+message SetPayoutAccountStatusRequest {
+  string vet_profile_id = 1;
+  PayoutAccountStatus status = 2;
+  google.protobuf.Timestamp as_of = 3;
+}
+
+message SetPayoutAccountStatusResponse {
+  bool applied = 1;
+  bool changed = 2;
 }
 
 message CreateVetProfileRequest {
@@ -675,6 +717,8 @@ message ListVetProfilesRequest {
   optional int32 limit = 1;          // default 50, max 200
   optional int32 offset = 2;         // for pagination
   optional string status_filter = 3; // "active", "pending_verification", "suspended", "incomplete" — empty = all
+  optional string name_contains = 4;
+  VetReadiness readiness_filter = 5;
 }
 
 message ListVetProfilesResponse {

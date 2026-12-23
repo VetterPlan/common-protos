@@ -184,6 +184,8 @@ message ListClientProfilesRequest {
   optional int32 limit = 1;    // default 50, max 200
   optional int32 offset = 2;   // for pagination
   optional bool is_completed = 3; // filter by completion status
+  optional string name_contains = 4;
+  optional google.protobuf.Timestamp created_since = 5;
 }
 
 message ListClientProfilesResponse {

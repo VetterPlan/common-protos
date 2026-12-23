@@ -38,6 +38,9 @@ service AuthService {
   rpc FindUserByEmail (FindUserByEmailRequest) returns (FindUserByEmailResponse);
   rpc GetUserContact (GetUserContactRequest) returns (GetUserContactResponse);
   rpc ListUsers (ListUsersRequest) returns (ListUsersResponse);
+  rpc BlockUser (BlockUserRequest) returns (AccountBlockResponse);
+  rpc UnblockUser (UnblockUserRequest) returns (AccountBlockResponse);
+  rpc ListAccountBlocks (ListAccountBlocksRequest) returns (ListAccountBlocksResponse);
   rpc GetLegalDocument (GetLegalDocumentRequest) returns (LegalDocumentResponse);
   rpc AcceptLegalDocument (AcceptLegalDocumentRequest) returns (AcceptLegalDocumentResponse);
   rpc GetPendingLegalAcceptances (GetPendingLegalAcceptancesRequest) returns (GetPendingLegalAcceptancesResponse);
@@ -408,6 +411,67 @@ message UserSummary {
   repeated string roles = 6;
   string user_type = 7;     // computed: "client" | "vet" | "both" | "admin" | ""
   string created_at = 8;
+  bool is_blocked = 9;
+  string blocked_at = 10;
+  AccountBlockCause block_cause = 11;
+  string last_login_at = 12;
+}
+
+enum AccountBlockCause {
+  ACCOUNT_BLOCK_CAUSE_UNSPECIFIED = 0;
+  ACCOUNT_BLOCK_CAUSE_COMPROMISED = 1;
+  ACCOUNT_BLOCK_CAUSE_IMPERSONATION = 2;
+  ACCOUNT_BLOCK_CAUSE_FRAUD = 3;
+  ACCOUNT_BLOCK_CAUSE_TERMS_BREACH = 4;
+}
+
+enum AccountBlockAction {
+  ACCOUNT_BLOCK_ACTION_UNSPECIFIED = 0;
+  ACCOUNT_BLOCK_ACTION_BLOCK = 1;
+  ACCOUNT_BLOCK_ACTION_UNBLOCK = 2;
+}
+
+message BlockUserRequest {
+  string user_id = 1;
+  string admin_user_id = 2;
+  AccountBlockCause cause = 3;
+  string facts = 4;
+  bool notify_holder = 5;
+  string no_notice_reason = 6;
+}
+
+message UnblockUserRequest {
+  string user_id = 1;
+  string admin_user_id = 2;
+  string reason = 3;
+  bool notify_holder = 4;
+  string no_notice_reason = 5;
+}
+
+message AccountBlockEntry {
+  string id = 1;
+  string user_id = 2;
+  AccountBlockAction action = 3;
+  AccountBlockCause cause = 4;
+  string facts = 5;
+  string actor_user_id = 6;
+  bool notify_holder = 7;
+  string no_notice_reason = 8;
+  string created_at = 9;
+  string notice_sent_at = 10;
+}
+
+message AccountBlockResponse {
+  AccountBlockEntry entry = 1;
+  int32 revoked_access_tokens = 2;
+}
+
+message ListAccountBlocksRequest {
+  string user_id = 1;
+}
+
+message ListAccountBlocksResponse {
+  repeated AccountBlockEntry entries = 1;
 }
 
 message ListUsersResponse {

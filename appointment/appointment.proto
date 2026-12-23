@@ -83,6 +83,8 @@ service AppointmentService {
   rpc ResolveNoShowFeeReview (ResolveNoShowFeeReviewRequest) returns (ResolveNoShowFeeReviewResponse);
   rpc GetVisitTimeLimitSettings (GetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
   rpc SetVisitTimeLimitSettings (SetVisitTimeLimitSettingsRequest) returns (VisitTimeLimitSettings);
+  rpc NotifyClientToChooseAnotherVet (NotifyClientToChooseAnotherVetRequest) returns (ClientVetChoiceNotice);
+  rpc ListClientVetChoiceNotices (ListClientVetChoiceNoticesRequest) returns (ListClientVetChoiceNoticesResponse);
   rpc GetChargeBasis (GetChargeBasisRequest) returns (ChargeBasis);
   rpc GetVisitReliabilityBasis (GetVisitReliabilityBasisRequest) returns (VisitReliabilityBasis);
   rpc GetChargebackBasis (GetChargebackBasisRequest) returns (ChargebackBasis);
@@ -1449,6 +1451,25 @@ message VisitTimeLimitSettings {
 message SetVisitTimeLimitSettingsRequest {
   bool enabled = 1;
   int32 margin_minutes = 2;
+}
+
+message NotifyClientToChooseAnotherVetRequest {
+  string appointment_id = 1;
+}
+
+message ClientVetChoiceNotice {
+  string appointment_id = 1;
+  string group_id = 2;
+  string notified_by_user_id = 3;
+  google.protobuf.Timestamp notified_at = 4;
+}
+
+message ListClientVetChoiceNoticesRequest {
+  repeated string appointment_ids = 1;
+}
+
+message ListClientVetChoiceNoticesResponse {
+  repeated ClientVetChoiceNotice notices = 1;
 }
 
 enum ClientChargeKind {

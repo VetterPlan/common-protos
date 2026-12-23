@@ -223,6 +223,16 @@ class VetProfileServiceStub:
                 request_serializer=profile_dot_vet__profile__pb2.ListVetProfilesRequest.SerializeToString,
                 response_deserializer=profile_dot_vet__profile__pb2.ListVetProfilesResponse.FromString,
                 _registered_method=True)
+        self.CountVetProfilesByReadiness = channel.unary_unary(
+                '/profile.VetProfileService/CountVetProfilesByReadiness',
+                request_serializer=profile_dot_vet__profile__pb2.CountVetProfilesByReadinessRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.VetReadinessCounts.FromString,
+                _registered_method=True)
+        self.SetPayoutAccountStatus = channel.unary_unary(
+                '/profile.VetProfileService/SetPayoutAccountStatus',
+                request_serializer=profile_dot_vet__profile__pb2.SetPayoutAccountStatusRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.SetPayoutAccountStatusResponse.FromString,
+                _registered_method=True)
         self.GenerateAvatarUploadUrl = channel.unary_unary(
                 '/profile.VetProfileService/GenerateAvatarUploadUrl',
                 request_serializer=profile_dot_vet__profile__pb2.GenerateVetAvatarUploadUrlRequest.SerializeToString,
@@ -471,6 +481,18 @@ class VetProfileServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def CountVetProfilesByReadiness(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetPayoutAccountStatus(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GenerateAvatarUploadUrl(self, request, context):
         """─── Avatar Upload ───
         Generate a presigned URL for direct avatar upload to R2 storage
@@ -666,6 +688,16 @@ def add_VetProfileServiceServicer_to_server(servicer, server):
                     servicer.ListVetProfiles,
                     request_deserializer=profile_dot_vet__profile__pb2.ListVetProfilesRequest.FromString,
                     response_serializer=profile_dot_vet__profile__pb2.ListVetProfilesResponse.SerializeToString,
+            ),
+            'CountVetProfilesByReadiness': grpc.unary_unary_rpc_method_handler(
+                    servicer.CountVetProfilesByReadiness,
+                    request_deserializer=profile_dot_vet__profile__pb2.CountVetProfilesByReadinessRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.VetReadinessCounts.SerializeToString,
+            ),
+            'SetPayoutAccountStatus': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetPayoutAccountStatus,
+                    request_deserializer=profile_dot_vet__profile__pb2.SetPayoutAccountStatusRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.SetPayoutAccountStatusResponse.SerializeToString,
             ),
             'GenerateAvatarUploadUrl': grpc.unary_unary_rpc_method_handler(
                     servicer.GenerateAvatarUploadUrl,
@@ -1676,6 +1708,60 @@ class VetProfileService:
             '/profile.VetProfileService/ListVetProfiles',
             profile_dot_vet__profile__pb2.ListVetProfilesRequest.SerializeToString,
             profile_dot_vet__profile__pb2.ListVetProfilesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CountVetProfilesByReadiness(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/CountVetProfilesByReadiness',
+            profile_dot_vet__profile__pb2.CountVetProfilesByReadinessRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.VetReadinessCounts.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetPayoutAccountStatus(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/SetPayoutAccountStatus',
+            profile_dot_vet__profile__pb2.SetPayoutAccountStatusRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.SetPayoutAccountStatusResponse.FromString,
             options,
             channel_credentials,
             insecure,

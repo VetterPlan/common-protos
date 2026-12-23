@@ -189,6 +189,21 @@ class AuthServiceStub:
                 request_serializer=auth_dot_auth__pb2.ListUsersRequest.SerializeToString,
                 response_deserializer=auth_dot_auth__pb2.ListUsersResponse.FromString,
                 _registered_method=True)
+        self.BlockUser = channel.unary_unary(
+                '/auth.AuthService/BlockUser',
+                request_serializer=auth_dot_auth__pb2.BlockUserRequest.SerializeToString,
+                response_deserializer=auth_dot_auth__pb2.AccountBlockResponse.FromString,
+                _registered_method=True)
+        self.UnblockUser = channel.unary_unary(
+                '/auth.AuthService/UnblockUser',
+                request_serializer=auth_dot_auth__pb2.UnblockUserRequest.SerializeToString,
+                response_deserializer=auth_dot_auth__pb2.AccountBlockResponse.FromString,
+                _registered_method=True)
+        self.ListAccountBlocks = channel.unary_unary(
+                '/auth.AuthService/ListAccountBlocks',
+                request_serializer=auth_dot_auth__pb2.ListAccountBlocksRequest.SerializeToString,
+                response_deserializer=auth_dot_auth__pb2.ListAccountBlocksResponse.FromString,
+                _registered_method=True)
         self.GetLegalDocument = channel.unary_unary(
                 '/auth.AuthService/GetLegalDocument',
                 request_serializer=auth_dot_auth__pb2.GetLegalDocumentRequest.SerializeToString,
@@ -439,6 +454,24 @@ class AuthServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def BlockUser(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UnblockUser(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListAccountBlocks(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GetLegalDocument(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -664,6 +697,21 @@ def add_AuthServiceServicer_to_server(servicer, server):
                     servicer.ListUsers,
                     request_deserializer=auth_dot_auth__pb2.ListUsersRequest.FromString,
                     response_serializer=auth_dot_auth__pb2.ListUsersResponse.SerializeToString,
+            ),
+            'BlockUser': grpc.unary_unary_rpc_method_handler(
+                    servicer.BlockUser,
+                    request_deserializer=auth_dot_auth__pb2.BlockUserRequest.FromString,
+                    response_serializer=auth_dot_auth__pb2.AccountBlockResponse.SerializeToString,
+            ),
+            'UnblockUser': grpc.unary_unary_rpc_method_handler(
+                    servicer.UnblockUser,
+                    request_deserializer=auth_dot_auth__pb2.UnblockUserRequest.FromString,
+                    response_serializer=auth_dot_auth__pb2.AccountBlockResponse.SerializeToString,
+            ),
+            'ListAccountBlocks': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListAccountBlocks,
+                    request_deserializer=auth_dot_auth__pb2.ListAccountBlocksRequest.FromString,
+                    response_serializer=auth_dot_auth__pb2.ListAccountBlocksResponse.SerializeToString,
             ),
             'GetLegalDocument': grpc.unary_unary_rpc_method_handler(
                     servicer.GetLegalDocument,
@@ -1558,6 +1606,87 @@ class AuthService:
             '/auth.AuthService/ListUsers',
             auth_dot_auth__pb2.ListUsersRequest.SerializeToString,
             auth_dot_auth__pb2.ListUsersResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def BlockUser(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/auth.AuthService/BlockUser',
+            auth_dot_auth__pb2.BlockUserRequest.SerializeToString,
+            auth_dot_auth__pb2.AccountBlockResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UnblockUser(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/auth.AuthService/UnblockUser',
+            auth_dot_auth__pb2.UnblockUserRequest.SerializeToString,
+            auth_dot_auth__pb2.AccountBlockResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListAccountBlocks(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/auth.AuthService/ListAccountBlocks',
+            auth_dot_auth__pb2.ListAccountBlocksRequest.SerializeToString,
+            auth_dot_auth__pb2.ListAccountBlocksResponse.FromString,
             options,
             channel_credentials,
             insecure,

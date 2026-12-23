@@ -144,6 +144,7 @@ service PaymentService {
   rpc AdminTopVetsByIncome (AdminTopVetsByIncomeRequest) returns (AdminTopVetsByIncomeResponse);
   rpc AdminDisputeStats (AdminDisputeStatsRequest) returns (AdminDisputeStatsResponse);
   rpc AdminCommissionByTier (AdminCommissionByTierRequest) returns (AdminCommissionByTierResponse);
+  rpc AdminPaymentTotalsByStatus (AdminPaymentTotalsByStatusRequest) returns (AdminPaymentTotalsByStatusResponse);
 
   // ─── COBRO INTERACTIVO (el cliente paga en la visita) ───
 
@@ -1595,6 +1596,22 @@ enum ReportGranularity {
   REPORT_GRANULARITY_DAY = 1;
   REPORT_GRANULARITY_WEEK = 2;
   REPORT_GRANULARITY_MONTH = 3;
+}
+
+message AdminPaymentTotalsByStatusRequest {
+  string period_start = 1;
+  string period_end = 2;
+}
+
+message PaymentStatusTotal {
+  PaymentStatus status = 1;
+  int32 count = 2;
+  double amount_total = 3;
+  double refunded_amount = 4;
+}
+
+message AdminPaymentTotalsByStatusResponse {
+  repeated PaymentStatusTotal totals = 1;
 }
 
 message AdminReportIncomeRequest {

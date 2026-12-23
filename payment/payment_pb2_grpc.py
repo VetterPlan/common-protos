@@ -548,6 +548,11 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.AdminCommissionByTierRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.AdminCommissionByTierResponse.FromString,
                 _registered_method=True)
+        self.AdminPaymentTotalsByStatus = channel.unary_unary(
+                '/payment.PaymentService/AdminPaymentTotalsByStatus',
+                request_serializer=payment_dot_payment__pb2.AdminPaymentTotalsByStatusRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.AdminPaymentTotalsByStatusResponse.FromString,
+                _registered_method=True)
         self.IniciarCobroInteractivo = channel.unary_unary(
                 '/payment.PaymentService/IniciarCobroInteractivo',
                 request_serializer=payment_dot_payment__pb2.IniciarCobroInteractivoRequest.SerializeToString,
@@ -1288,6 +1293,12 @@ class PaymentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def AdminPaymentTotalsByStatus(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def IniciarCobroInteractivo(self, request, context):
         """─── COBRO INTERACTIVO (el cliente paga en la visita) ───
 
@@ -1920,6 +1931,11 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.AdminCommissionByTier,
                     request_deserializer=payment_dot_payment__pb2.AdminCommissionByTierRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.AdminCommissionByTierResponse.SerializeToString,
+            ),
+            'AdminPaymentTotalsByStatus': grpc.unary_unary_rpc_method_handler(
+                    servicer.AdminPaymentTotalsByStatus,
+                    request_deserializer=payment_dot_payment__pb2.AdminPaymentTotalsByStatusRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.AdminPaymentTotalsByStatusResponse.SerializeToString,
             ),
             'IniciarCobroInteractivo': grpc.unary_unary_rpc_method_handler(
                     servicer.IniciarCobroInteractivo,
@@ -4741,6 +4757,33 @@ class PaymentService:
             '/payment.PaymentService/AdminCommissionByTier',
             payment_dot_payment__pb2.AdminCommissionByTierRequest.SerializeToString,
             payment_dot_payment__pb2.AdminCommissionByTierResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AdminPaymentTotalsByStatus(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/AdminPaymentTotalsByStatus',
+            payment_dot_payment__pb2.AdminPaymentTotalsByStatusRequest.SerializeToString,
+            payment_dot_payment__pb2.AdminPaymentTotalsByStatusResponse.FromString,
             options,
             channel_credentials,
             insecure,

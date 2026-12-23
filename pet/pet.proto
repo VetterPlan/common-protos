@@ -646,6 +646,8 @@ message ListPetsRequest {
 
   // VACCINATION_STATUS_UNSPECIFIED = todos los estados.
   VaccinationStatus vaccination_status = 7;
+
+  bool rabies_overdue = 8;
 }
 
 message ListPetsResponse {
