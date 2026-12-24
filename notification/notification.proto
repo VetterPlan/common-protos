@@ -499,12 +499,22 @@ message ListLaunchWaitlistRequest {
   string                 email_contains = 4;
   int32                  page           = 5;
   int32                  page_size      = 6;
+  string                 created_on     = 7;
+}
+
+message LaunchWaitlistDailyCount {
+  string                 day      = 1;
+  LaunchWaitlistRole     role     = 2;
+  LaunchWaitlistPlatform platform = 3;
+  LaunchWaitlistStatus   status   = 4;
+  int32                  count    = 5;
 }
 
 message ListLaunchWaitlistResponse {
-  repeated LaunchWaitlistEntry entries = 1;
-  int32                        total   = 2;
-  repeated LaunchWaitlistCount counts  = 3;
+  repeated LaunchWaitlistEntry      entries      = 1;
+  int32                             total        = 2;
+  repeated LaunchWaitlistCount      counts       = 3;
+  repeated LaunchWaitlistDailyCount daily_counts = 4;
 }
 
 message NotifyLaunchWaitlistRequest {
