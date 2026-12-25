@@ -1461,6 +1461,7 @@ message MarkPendingFinalizationRequest {
   string record_id = 1;
   string appointment_id = 2;
   bool close_at_time_limit = 3;
+  bool close_at_revocation = 4;
 }
 
 message AbandonConsultationRecordRequest {
@@ -1890,6 +1891,7 @@ message RequestConsentSignatureRequest {
   string client_user_id = 12;
   string client_reason = 13;
   repeated ConsentVaccineLine vaccine_lines = 14;
+  string visit_date = 15;
 }
 
 message ConsentVaccineLine {

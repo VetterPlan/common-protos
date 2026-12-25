@@ -921,6 +921,8 @@ message ReturnSupportThreadToAssistantRequest {
 
 message ListCasesOnResourcesRequest {
   repeated string resource_ids = 1;
+  bool only_open = 2;
+  repeated string case_ids = 3;
 }
 
 message ListCasesOnResourcesResponse {

@@ -304,6 +304,12 @@ enum RefundDestination {
   REFUND_DESTINATION_MIXED = 3;
 }
 
+enum RefundOwner {
+  REFUND_OWNER_UNSPECIFIED = 0;
+  REFUND_OWNER_PLATFORM = 1;
+  REFUND_OWNER_VET_SHARE = 2;
+}
+
 enum RefundReason {
   REFUND_REASON_UNSPECIFIED = 0;
   REFUND_REASON_CLIENT_CANCELLED = 1;
@@ -527,6 +533,7 @@ message Refund {
   google.protobuf.Timestamp manual_transfer_required_at = 18;
   string delivery_reference = 19;
   string delivery_confirmed_by = 20;
+  RefundOwner owner = 21;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -612,6 +619,7 @@ message RefundPaymentRequest {
   string initiated_by = 6;
   string idempotency_key = 7;
   bool original_payment_method_only = 8;
+  RefundOwner owner = 9;
 }
 
 message ListRefundsAwaitingDeliveryRequest {
@@ -2147,6 +2155,7 @@ message RecordManualChargebackRequest {
   string gateway_reference = 3;
   string reason            = 4;
   string actor_user_id     = 5;
+  RefundOwner owner        = 6;
 }
 
 message ManualChargebackResponse {
@@ -2438,6 +2447,7 @@ message ResolvePayoutHoldRequest {
   PayoutHoldOutcome outcome = 2;
   string note = 3;
   string actor_user_id = 4;
+  RefundOwner owner = 5;
 }
 
 message PayoutHoldResponse {

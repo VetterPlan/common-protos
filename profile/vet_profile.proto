@@ -248,10 +248,17 @@ message UpdateVetProfileRequest {
   repeated string clear_fields = 21;
 }
 
+enum VetSuspensionCause {
+  VET_SUSPENSION_CAUSE_UNSPECIFIED = 0;
+  VET_SUSPENSION_CAUSE_SAFETY = 1;
+  VET_SUSPENSION_CAUSE_EXPIRED_DOCUMENTS = 2;
+}
+
 message UpdateVetProfileStatusRequest {
   string user_id = 1;
   VetProfileStatus status = 2;
   optional string reason = 3;  // For audit trail
+  VetSuspensionCause suspension_cause = 4;
 }
 
 message DeleteVetProfileRequest {
