@@ -1342,10 +1342,13 @@ message SupplyHealthMetricsResponse {
 message AnonymizeClientDataRequest {
   string client_profile_id = 1;
   string holder_pseudonym = 2;
+  string user_id = 3;
+  string vet_profile_id = 4;
 }
 
 message AnonymizeClientDataResponse {
   int32 appointments_anonymized = 1;
+  optional int32 linked_rows_pseudonymized = 2;
 }
 
 message GetVetStrikeLedgerRequest {

@@ -927,6 +927,8 @@ message ListCasesOnResourcesRequest {
 
 message ListCasesOnResourcesResponse {
   repeated string case_ids = 1;
+  string last_settled_case_id = 2;
+  google.protobuf.Timestamp last_settled_at = 3;
 }
 
 message TeamOpenCaseRequest {

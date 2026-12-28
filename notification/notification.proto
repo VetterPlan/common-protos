@@ -173,20 +173,24 @@ message PurgeUserDeviceTokensResponse {
 
 message PurgeUserInboxRequest {
   string user_id = 1;
+  string recipient_email = 2;
 }
 
 message PseudonymizeUserDeliveriesRequest {
   string user_id = 1;
   string holder_pseudonym = 2;
+  string recipient_email = 3;
 }
 
 message PseudonymizeUserDeliveriesResponse {
   int32 legal_kept = 1;
   int32 ordinary_deleted = 2;
+  bool recipient_email_applied = 3;
 }
 
 message PurgeUserInboxResponse {
   int32 purged_count = 1;
+  optional int32 reminders_cleared = 2;
 }
 
 // Naturaleza del contacto, para la Ley 2300 de 2023.

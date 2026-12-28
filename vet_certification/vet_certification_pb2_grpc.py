@@ -68,6 +68,11 @@ class VetCertificationServiceStub:
                 request_serializer=vet__certification_dot_vet__certification__pb2.UpdateCertificationDetailsRequest.SerializeToString,
                 response_deserializer=vet__certification_dot_vet__certification__pb2.CertificationResponse.FromString,
                 _registered_method=True)
+        self.ResolveCertificationChangeProposal = channel.unary_unary(
+                '/vet_certification.VetCertificationService/ResolveCertificationChangeProposal',
+                request_serializer=vet__certification_dot_vet__certification__pb2.ResolveCertificationChangeProposalRequest.SerializeToString,
+                response_deserializer=vet__certification_dot_vet__certification__pb2.CertificationResponse.FromString,
+                _registered_method=True)
         self.ValidateCanPractice = channel.unary_unary(
                 '/vet_certification.VetCertificationService/ValidateCanPractice',
                 request_serializer=vet__certification_dot_vet__certification__pb2.ValidateCanPracticeRequest.SerializeToString,
@@ -226,6 +231,12 @@ class VetCertificationServiceServicer:
         sello de identidad (document_verified_at) si el numero de documento cambia
         de verdad; reenviarlo identico es un no-op sobre el sello.
         """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ResolveCertificationChangeProposal(self, request, context):
+        """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
@@ -410,6 +421,11 @@ def add_VetCertificationServiceServicer_to_server(servicer, server):
             'UpdateCertificationDetails': grpc.unary_unary_rpc_method_handler(
                     servicer.UpdateCertificationDetails,
                     request_deserializer=vet__certification_dot_vet__certification__pb2.UpdateCertificationDetailsRequest.FromString,
+                    response_serializer=vet__certification_dot_vet__certification__pb2.CertificationResponse.SerializeToString,
+            ),
+            'ResolveCertificationChangeProposal': grpc.unary_unary_rpc_method_handler(
+                    servicer.ResolveCertificationChangeProposal,
+                    request_deserializer=vet__certification_dot_vet__certification__pb2.ResolveCertificationChangeProposalRequest.FromString,
                     response_serializer=vet__certification_dot_vet__certification__pb2.CertificationResponse.SerializeToString,
             ),
             'ValidateCanPractice': grpc.unary_unary_rpc_method_handler(
@@ -666,6 +682,33 @@ class VetCertificationService:
             target,
             '/vet_certification.VetCertificationService/UpdateCertificationDetails',
             vet__certification_dot_vet__certification__pb2.UpdateCertificationDetailsRequest.SerializeToString,
+            vet__certification_dot_vet__certification__pb2.CertificationResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ResolveCertificationChangeProposal(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/vet_certification.VetCertificationService/ResolveCertificationChangeProposal',
+            vet__certification_dot_vet__certification__pb2.ResolveCertificationChangeProposalRequest.SerializeToString,
             vet__certification_dot_vet__certification__pb2.CertificationResponse.FromString,
             options,
             channel_credentials,

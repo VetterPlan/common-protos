@@ -31,6 +31,8 @@ service VetCertificationService {
   // de verdad; reenviarlo identico es un no-op sobre el sello.
   rpc UpdateCertificationDetails (UpdateCertificationDetailsRequest) returns (CertificationResponse);
 
+  rpc ResolveCertificationChangeProposal (ResolveCertificationChangeProposalRequest) returns (CertificationResponse);
+
   // ─── PRACTICE VALIDATION ───
 
   rpc ValidateCanPractice (ValidateCanPracticeRequest) returns (ValidateCanPracticeResponse);
@@ -383,6 +385,41 @@ message Certification {
   // strikes de cancelacion no suspenden la certificacion: suspenden el perfil
   // (VetProfile.suspension_reason), y la certificacion sigue APPROVED.
   CertificationSuspensionSource suspended_by = 30;
+  int32 revision = 31;
+  CertificationChangeProposal change_proposal = 32;
+}
+
+message CertificationChangeProposal {
+  string id = 1;
+  string certification_id = 2;
+  repeated string species_allowed = 3;
+  DocumentIdType document_type = 4;
+  string document_number_masked = 5;
+  google.protobuf.Timestamp proposed_at = 6;
+}
+
+enum ChangeProposalDecision {
+  CHANGE_PROPOSAL_DECISION_UNSPECIFIED = 0;
+  CHANGE_PROPOSAL_DECISION_ACCEPT = 1;
+  CHANGE_PROPOSAL_DECISION_REJECT = 2;
+}
+
+message ResolveCertificationChangeProposalRequest {
+  string certification_id = 1;
+  string proposal_id = 2;
+  string reviewer_id = 3;
+  ChangeProposalDecision decision = 4;
+  string notes = 5;
+  string verified_document_number = 6;
+  repeated string confirmed_match_certification_ids = 7;
+}
+
+message AccountMatch {
+  string certification_id = 1;
+  string vet_profile_id = 2;
+  CertificationStatus status = 3;
+  bool same_license = 4;
+  bool same_document = 5;
 }
 
 enum CertificationSuspensionSource {
@@ -534,6 +571,8 @@ message ReviewCertificationRequest {
   string notes = 5;                 // Optional: human-readable notes / rejection reason
   string verified_document_number = 6;
   DocumentIdType verified_document_type = 7;
+  optional int32 seen_revision = 8;
+  repeated string confirmed_match_certification_ids = 9;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -551,6 +590,7 @@ message ListCertificationsForReviewRequest {
   // despues de aprobar). La version verificada anterior sigue sosteniendo la
   // aprobacion hasta que un revisor decida.
   bool include_document_updates = 6;
+  bool include_change_proposals = 7;
 }
 
 message CertificationReviewItem {
@@ -564,6 +604,7 @@ message CertificationReviewItem {
   bool ready_to_approve = 8;
   // Documentos vigentes con status PENDING: lo que espera un veredicto.
   int32 documents_awaiting_review = 9;
+  repeated AccountMatch account_matches = 10;
 }
 
 message ListCertificationsForReviewResponse {
@@ -696,6 +737,7 @@ message VerifyCertificationDocumentRequest {
   DocumentReviewStatus new_status = 5;
   // Solo valido con new_status REJECTED.
   DocumentRejectionReason rejection_reason_code = 6;
+  optional int32 seen_revision = 7;
 }
 
 message RemoveCertificationDocumentRequest {

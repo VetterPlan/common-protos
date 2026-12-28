@@ -168,6 +168,21 @@ class VetProfileServiceStub:
                 request_serializer=profile_dot_vet__profile__pb2.LiftStrikeSuspensionRequest.SerializeToString,
                 response_deserializer=profile_dot_vet__profile__pb2.LiftStrikeSuspensionResponse.FromString,
                 _registered_method=True)
+        self.SetCertificationOutcome = channel.unary_unary(
+                '/profile.VetProfileService/SetCertificationOutcome',
+                request_serializer=profile_dot_vet__profile__pb2.SetCertificationOutcomeRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.SetCertificationOutcomeResponse.FromString,
+                _registered_method=True)
+        self.ListVetNameProposals = channel.unary_unary(
+                '/profile.VetProfileService/ListVetNameProposals',
+                request_serializer=profile_dot_vet__profile__pb2.ListVetNameProposalsRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.ListVetNameProposalsResponse.FromString,
+                _registered_method=True)
+        self.ResolveVetNameProposal = channel.unary_unary(
+                '/profile.VetProfileService/ResolveVetNameProposal',
+                request_serializer=profile_dot_vet__profile__pb2.ResolveVetNameProposalRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.VetProfileResponse.FromString,
+                _registered_method=True)
         self.SetVatResponsiblePause = channel.unary_unary(
                 '/profile.VetProfileService/SetVatResponsiblePause',
                 request_serializer=profile_dot_vet__profile__pb2.SetVatResponsiblePauseRequest.SerializeToString,
@@ -411,6 +426,24 @@ class VetProfileServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SetCertificationOutcome(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListVetNameProposals(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ResolveVetNameProposal(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def SetVatResponsiblePause(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -633,6 +666,21 @@ def add_VetProfileServiceServicer_to_server(servicer, server):
                     servicer.LiftStrikeSuspension,
                     request_deserializer=profile_dot_vet__profile__pb2.LiftStrikeSuspensionRequest.FromString,
                     response_serializer=profile_dot_vet__profile__pb2.LiftStrikeSuspensionResponse.SerializeToString,
+            ),
+            'SetCertificationOutcome': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetCertificationOutcome,
+                    request_deserializer=profile_dot_vet__profile__pb2.SetCertificationOutcomeRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.SetCertificationOutcomeResponse.SerializeToString,
+            ),
+            'ListVetNameProposals': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListVetNameProposals,
+                    request_deserializer=profile_dot_vet__profile__pb2.ListVetNameProposalsRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.ListVetNameProposalsResponse.SerializeToString,
+            ),
+            'ResolveVetNameProposal': grpc.unary_unary_rpc_method_handler(
+                    servicer.ResolveVetNameProposal,
+                    request_deserializer=profile_dot_vet__profile__pb2.ResolveVetNameProposalRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.VetProfileResponse.SerializeToString,
             ),
             'SetVatResponsiblePause': grpc.unary_unary_rpc_method_handler(
                     servicer.SetVatResponsiblePause,
@@ -1411,6 +1459,87 @@ class VetProfileService:
             '/profile.VetProfileService/LiftStrikeSuspension',
             profile_dot_vet__profile__pb2.LiftStrikeSuspensionRequest.SerializeToString,
             profile_dot_vet__profile__pb2.LiftStrikeSuspensionResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetCertificationOutcome(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/SetCertificationOutcome',
+            profile_dot_vet__profile__pb2.SetCertificationOutcomeRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.SetCertificationOutcomeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListVetNameProposals(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/ListVetNameProposals',
+            profile_dot_vet__profile__pb2.ListVetNameProposalsRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.ListVetNameProposalsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ResolveVetNameProposal(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/ResolveVetNameProposal',
+            profile_dot_vet__profile__pb2.ResolveVetNameProposalRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.VetProfileResponse.FromString,
             options,
             channel_credentials,
             insecure,
