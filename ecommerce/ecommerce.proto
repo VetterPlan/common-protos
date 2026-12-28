@@ -22,6 +22,7 @@ service EcommerceService {
   rpc ListClientOrders(ListClientOrdersRequest) returns (OrdersResponse);
   rpc CancelHomeOrder(CancelHomeOrderRequest) returns (Order);
   rpc RefundDefectiveOrder(RefundDefectiveOrderRequest) returns (Order);
+  rpc CancelHomeOrderByStaff(CancelHomeOrderByStaffRequest) returns (Order);
   rpc ListHomeOrdersToDispatch(ListHomeOrdersToDispatchRequest) returns (OrdersResponse);
   rpc GetShippingSettings(GetShippingSettingsRequest) returns (ShippingSettings);
   rpc SetShippingSettings(SetShippingSettingsRequest) returns (ShippingSettings);
@@ -448,6 +449,12 @@ message CancelHomeOrderRequest {
 }
 
 message RefundDefectiveOrderRequest {
+  string order_id = 1;
+  string actor_user_id = 2;
+  string note = 3;
+}
+
+message CancelHomeOrderByStaffRequest {
   string order_id = 1;
   string actor_user_id = 2;
   string note = 3;

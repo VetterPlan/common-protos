@@ -127,6 +127,7 @@ service PaymentService {
   rpc GetFeaturedPromotionCode (GetFeaturedPromotionCodeRequest) returns (DescribePromotionCodeResponse);
   rpc SetFeaturedPromotionCode (SetFeaturedPromotionCodeRequest) returns (PromotionCodeResponse);
   rpc QuoteVisitCharge (QuoteVisitChargeRequest) returns (QuoteVisitChargeResponse);
+  rpc QuoteVisitCharges (QuoteVisitChargesRequest) returns (QuoteVisitChargesResponse);
   rpc ReservePromotionUse (ReservePromotionUseRequest) returns (ReservePromotionUseResponse);
   rpc ReleasePromotionUse (ReleasePromotionUseRequest) returns (ReleasePromotionUseResponse);
   rpc GetVetCommissionTier (GetVetCommissionTierRequest) returns (GetVetCommissionTierResponse);
@@ -1506,6 +1507,19 @@ message QuoteVisitChargeResponse {
   string amount_to_pay = 5;
   string saving = 6;
   repeated QuotedSavedBenefit saved_benefits = 7;
+}
+
+message QuoteVisitChargesRequest {
+  repeated QuoteVisitChargeRequest quotes = 1;
+}
+
+message VisitChargeQuoteResult {
+  QuoteVisitChargeResponse quote = 1;
+  string error_code = 2;
+}
+
+message QuoteVisitChargesResponse {
+  repeated VisitChargeQuoteResult results = 1;
 }
 
 message DescribePromotionCodeRequest {

@@ -129,6 +129,11 @@ class EcommerceServiceStub:
                 request_serializer=ecommerce_dot_ecommerce__pb2.RefundDefectiveOrderRequest.SerializeToString,
                 response_deserializer=ecommerce_dot_ecommerce__pb2.Order.FromString,
                 _registered_method=True)
+        self.CancelHomeOrderByStaff = channel.unary_unary(
+                '/ecommerce.EcommerceService/CancelHomeOrderByStaff',
+                request_serializer=ecommerce_dot_ecommerce__pb2.CancelHomeOrderByStaffRequest.SerializeToString,
+                response_deserializer=ecommerce_dot_ecommerce__pb2.Order.FromString,
+                _registered_method=True)
         self.ListHomeOrdersToDispatch = channel.unary_unary(
                 '/ecommerce.EcommerceService/ListHomeOrdersToDispatch',
                 request_serializer=ecommerce_dot_ecommerce__pb2.ListHomeOrdersToDispatchRequest.SerializeToString,
@@ -338,6 +343,12 @@ class EcommerceServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def CancelHomeOrderByStaff(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ListHomeOrdersToDispatch(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -542,6 +553,11 @@ def add_EcommerceServiceServicer_to_server(servicer, server):
             'RefundDefectiveOrder': grpc.unary_unary_rpc_method_handler(
                     servicer.RefundDefectiveOrder,
                     request_deserializer=ecommerce_dot_ecommerce__pb2.RefundDefectiveOrderRequest.FromString,
+                    response_serializer=ecommerce_dot_ecommerce__pb2.Order.SerializeToString,
+            ),
+            'CancelHomeOrderByStaff': grpc.unary_unary_rpc_method_handler(
+                    servicer.CancelHomeOrderByStaff,
+                    request_deserializer=ecommerce_dot_ecommerce__pb2.CancelHomeOrderByStaffRequest.FromString,
                     response_serializer=ecommerce_dot_ecommerce__pb2.Order.SerializeToString,
             ),
             'ListHomeOrdersToDispatch': grpc.unary_unary_rpc_method_handler(
@@ -1147,6 +1163,33 @@ class EcommerceService:
             target,
             '/ecommerce.EcommerceService/RefundDefectiveOrder',
             ecommerce_dot_ecommerce__pb2.RefundDefectiveOrderRequest.SerializeToString,
+            ecommerce_dot_ecommerce__pb2.Order.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CancelHomeOrderByStaff(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/ecommerce.EcommerceService/CancelHomeOrderByStaff',
+            ecommerce_dot_ecommerce__pb2.CancelHomeOrderByStaffRequest.SerializeToString,
             ecommerce_dot_ecommerce__pb2.Order.FromString,
             options,
             channel_credentials,
