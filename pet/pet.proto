@@ -503,6 +503,7 @@ message AddVaccinationRequest {
   string appointment_id = 8;
   string brand = 9;
   string ica_registration = 10;
+  string visit_entry_key = 11;    // Idempotency key of the visit entry; only honoured from a service
 }
 
 message GetVaccinationsRequest {
@@ -541,6 +542,7 @@ message AddDewormingRequest {
   string batch_number = 11;
   string notes = 12;
   DewormingSource source = 13;
+  string visit_entry_key = 14;    // Idempotency key of the visit entry; only honoured from a service
 }
 
 enum DewormingSource {

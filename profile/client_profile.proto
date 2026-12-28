@@ -118,6 +118,7 @@ message DeleteClientProfileResponse {
 
 message GetUserProfilesRequest {
   string user_id = 1;
+  bool include_deleted = 2;
 }
 
 message GetUserProfilesResponse {
@@ -129,6 +130,7 @@ message UserProfiles {
   optional ClientProfileSummary client_profile = 2;
   optional VetProfileSummary vet_profile = 3;
   repeated string roles = 4;
+  bool includes_deleted = 5;
 }
 
 message ClientProfileSummary {
