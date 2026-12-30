@@ -65,6 +65,7 @@ service PaymentService {
   rpc CreateOrderPayment (CreateOrderPaymentRequest) returns (PaymentResponse);
   rpc GetUpfrontChargeRequirement (GetUpfrontChargeRequirementRequest) returns (UpfrontChargeRequirement);
   rpc GetPaymentByOrder (GetPaymentByOrderRequest) returns (PaymentResponse);
+  rpc ListPaymentsByOrder (ListPaymentsByOrderRequest) returns (ListPaymentsByOrderResponse);
   rpc GetCurrentPayments (GetCurrentPaymentsRequest) returns (GetCurrentPaymentsResponse);
   rpc CreateWallet (CreateWalletRequest) returns (WalletResponse);
   rpc GetWallet (GetWalletRequest) returns (WalletResponse);
@@ -712,6 +713,14 @@ message ListPaymentsByAppointmentRequest {
 }
 
 message ListPaymentsByAppointmentResponse {
+  repeated Payment payments = 1;
+}
+
+message ListPaymentsByOrderRequest {
+  string order_id = 1;
+}
+
+message ListPaymentsByOrderResponse {
   repeated Payment payments = 1;
 }
 
