@@ -143,6 +143,11 @@ class PetServiceStub:
                 request_serializer=pet_dot_pet__pb2.GetDewormingsRequest.SerializeToString,
                 response_deserializer=pet_dot_pet__pb2.DewormingsResponse.FromString,
                 _registered_method=True)
+        self.GetDewormingsOfPets = channel.unary_unary(
+                '/pet.PetService/GetDewormingsOfPets',
+                request_serializer=pet_dot_pet__pb2.GetDewormingsOfPetsRequest.SerializeToString,
+                response_deserializer=pet_dot_pet__pb2.GetDewormingsOfPetsResponse.FromString,
+                _registered_method=True)
         self.GetUpcomingDewormings = channel.unary_unary(
                 '/pet.PetService/GetUpcomingDewormings',
                 request_serializer=pet_dot_pet__pb2.GetUpcomingDewormingsRequest.SerializeToString,
@@ -412,6 +417,12 @@ class PetServiceServicer:
     def GetDewormings(self, request, context):
         """Get deworming history for a pet
         """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetDewormingsOfPets(self, request, context):
+        """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
@@ -703,6 +714,11 @@ def add_PetServiceServicer_to_server(servicer, server):
                     servicer.GetDewormings,
                     request_deserializer=pet_dot_pet__pb2.GetDewormingsRequest.FromString,
                     response_serializer=pet_dot_pet__pb2.DewormingsResponse.SerializeToString,
+            ),
+            'GetDewormingsOfPets': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetDewormingsOfPets,
+                    request_deserializer=pet_dot_pet__pb2.GetDewormingsOfPetsRequest.FromString,
+                    response_serializer=pet_dot_pet__pb2.GetDewormingsOfPetsResponse.SerializeToString,
             ),
             'GetUpcomingDewormings': grpc.unary_unary_rpc_method_handler(
                     servicer.GetUpcomingDewormings,
@@ -1369,6 +1385,33 @@ class PetService:
             '/pet.PetService/GetDewormings',
             pet_dot_pet__pb2.GetDewormingsRequest.SerializeToString,
             pet_dot_pet__pb2.DewormingsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetDewormingsOfPets(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pet.PetService/GetDewormingsOfPets',
+            pet_dot_pet__pb2.GetDewormingsOfPetsRequest.SerializeToString,
+            pet_dot_pet__pb2.GetDewormingsOfPetsResponse.FromString,
             options,
             channel_credentials,
             insecure,

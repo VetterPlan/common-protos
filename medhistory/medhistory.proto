@@ -67,6 +67,7 @@ service MedHistoryService {
   rpc ResolveDewormer (ResolveDewormerRequest) returns (ResolveDewormerResponse);
 
   rpc GetDewormingCalendar (GetDewormingCalendarRequest) returns (DewormingCalendarResponse);
+  rpc GetDewormingCalendars (GetDewormingCalendarsRequest) returns (GetDewormingCalendarsResponse);
   rpc GetVaccinationCalendar (GetVaccinationCalendarRequest) returns (VaccinationCalendarResponse);
   rpc GetAppliedVaccines (GetAppliedVaccinesRequest) returns (GetAppliedVaccinesResponse);
   rpc SetVaccinationReminders (SetVaccinationRemindersRequest) returns (SetVaccinationRemindersResponse);
@@ -1214,6 +1215,28 @@ message DewormingCalendarResponse {
   repeated DewormingPlanLine lines = 4;
   string planned_by_vet_profile_id = 5;
   bool reminders_enabled = 6;
+}
+
+message GetDewormingCalendarsRequest {
+  repeated string pet_ids = 1;
+  AccessContext access = 2;
+}
+
+enum DewormingCalendarOutcome {
+  DEWORMING_CALENDAR_OUTCOME_UNSPECIFIED = 0;
+  DEWORMING_CALENDAR_OUTCOME_READ = 1;
+  DEWORMING_CALENDAR_OUTCOME_DENIED = 2;
+  DEWORMING_CALENDAR_OUTCOME_FAILED = 3;
+}
+
+message PetDewormingCalendar {
+  string pet_id = 1;
+  DewormingCalendarOutcome outcome = 2;
+  DewormingCalendarResponse calendar = 3;
+}
+
+message GetDewormingCalendarsResponse {
+  repeated PetDewormingCalendar calendars = 1;
 }
 
 message GetAppliedVaccinesRequest {

@@ -71,6 +71,7 @@ service PetService {
 
   // Get deworming history for a pet
   rpc GetDewormings (GetDewormingsRequest) returns (DewormingsResponse);
+  rpc GetDewormingsOfPets (GetDewormingsOfPetsRequest) returns (GetDewormingsOfPetsResponse);
 
   // Get upcoming dewormings (for reminders/notifications)
   rpc GetUpcomingDewormings (GetUpcomingDewormingsRequest) returns (DewormingsResponse);
@@ -556,6 +557,20 @@ message GetDewormingsRequest {
   string pet_id = 1;
   int32 limit = 2;
   int32 offset = 3;
+}
+
+message GetDewormingsOfPetsRequest {
+  repeated string pet_ids = 1;
+  int32 limit_per_pet = 2;
+}
+
+message PetDewormings {
+  string pet_id = 1;
+  repeated Deworming dewormings = 2;
+}
+
+message GetDewormingsOfPetsResponse {
+  repeated PetDewormings pets = 1;
 }
 
 message GetUpcomingDewormingsRequest {

@@ -110,6 +110,11 @@ class MedHistoryServiceStub:
                 request_serializer=medhistory_dot_medhistory__pb2.GetDewormingCalendarRequest.SerializeToString,
                 response_deserializer=medhistory_dot_medhistory__pb2.DewormingCalendarResponse.FromString,
                 _registered_method=True)
+        self.GetDewormingCalendars = channel.unary_unary(
+                '/medhistory.MedHistoryService/GetDewormingCalendars',
+                request_serializer=medhistory_dot_medhistory__pb2.GetDewormingCalendarsRequest.SerializeToString,
+                response_deserializer=medhistory_dot_medhistory__pb2.GetDewormingCalendarsResponse.FromString,
+                _registered_method=True)
         self.GetVaccinationCalendar = channel.unary_unary(
                 '/medhistory.MedHistoryService/GetVaccinationCalendar',
                 request_serializer=medhistory_dot_medhistory__pb2.GetVaccinationCalendarRequest.SerializeToString,
@@ -520,6 +525,12 @@ class MedHistoryServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def GetDewormingCalendar(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetDewormingCalendars(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1045,6 +1056,11 @@ def add_MedHistoryServiceServicer_to_server(servicer, server):
                     servicer.GetDewormingCalendar,
                     request_deserializer=medhistory_dot_medhistory__pb2.GetDewormingCalendarRequest.FromString,
                     response_serializer=medhistory_dot_medhistory__pb2.DewormingCalendarResponse.SerializeToString,
+            ),
+            'GetDewormingCalendars': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetDewormingCalendars,
+                    request_deserializer=medhistory_dot_medhistory__pb2.GetDewormingCalendarsRequest.FromString,
+                    response_serializer=medhistory_dot_medhistory__pb2.GetDewormingCalendarsResponse.SerializeToString,
             ),
             'GetVaccinationCalendar': grpc.unary_unary_rpc_method_handler(
                     servicer.GetVaccinationCalendar,
@@ -1665,6 +1681,33 @@ class MedHistoryService:
             '/medhistory.MedHistoryService/GetDewormingCalendar',
             medhistory_dot_medhistory__pb2.GetDewormingCalendarRequest.SerializeToString,
             medhistory_dot_medhistory__pb2.DewormingCalendarResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetDewormingCalendars(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/medhistory.MedHistoryService/GetDewormingCalendars',
+            medhistory_dot_medhistory__pb2.GetDewormingCalendarsRequest.SerializeToString,
+            medhistory_dot_medhistory__pb2.GetDewormingCalendarsResponse.FromString,
             options,
             channel_credentials,
             insecure,
