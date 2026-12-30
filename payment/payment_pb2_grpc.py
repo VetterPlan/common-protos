@@ -273,6 +273,11 @@ class PaymentServiceStub:
                 request_serializer=payment_dot_payment__pb2.GetPaymentByOrderRequest.SerializeToString,
                 response_deserializer=payment_dot_payment__pb2.PaymentResponse.FromString,
                 _registered_method=True)
+        self.GetCurrentPayments = channel.unary_unary(
+                '/payment.PaymentService/GetCurrentPayments',
+                request_serializer=payment_dot_payment__pb2.GetCurrentPaymentsRequest.SerializeToString,
+                response_deserializer=payment_dot_payment__pb2.GetCurrentPaymentsResponse.FromString,
+                _registered_method=True)
         self.CreateWallet = channel.unary_unary(
                 '/payment.PaymentService/CreateWallet',
                 request_serializer=payment_dot_payment__pb2.CreateWalletRequest.SerializeToString,
@@ -947,6 +952,12 @@ class PaymentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def GetPaymentByOrder(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetCurrentPayments(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1667,6 +1678,11 @@ def add_PaymentServiceServicer_to_server(servicer, server):
                     servicer.GetPaymentByOrder,
                     request_deserializer=payment_dot_payment__pb2.GetPaymentByOrderRequest.FromString,
                     response_serializer=payment_dot_payment__pb2.PaymentResponse.SerializeToString,
+            ),
+            'GetCurrentPayments': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetCurrentPayments,
+                    request_deserializer=payment_dot_payment__pb2.GetCurrentPaymentsRequest.FromString,
+                    response_serializer=payment_dot_payment__pb2.GetCurrentPaymentsResponse.SerializeToString,
             ),
             'CreateWallet': grpc.unary_unary_rpc_method_handler(
                     servicer.CreateWallet,
@@ -3288,6 +3304,33 @@ class PaymentService:
             '/payment.PaymentService/GetPaymentByOrder',
             payment_dot_payment__pb2.GetPaymentByOrderRequest.SerializeToString,
             payment_dot_payment__pb2.PaymentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetCurrentPayments(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/payment.PaymentService/GetCurrentPayments',
+            payment_dot_payment__pb2.GetCurrentPaymentsRequest.SerializeToString,
+            payment_dot_payment__pb2.GetCurrentPaymentsResponse.FromString,
             options,
             channel_credentials,
             insecure,

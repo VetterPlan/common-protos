@@ -65,6 +65,7 @@ service PaymentService {
   rpc CreateOrderPayment (CreateOrderPaymentRequest) returns (PaymentResponse);
   rpc GetUpfrontChargeRequirement (GetUpfrontChargeRequirementRequest) returns (UpfrontChargeRequirement);
   rpc GetPaymentByOrder (GetPaymentByOrderRequest) returns (PaymentResponse);
+  rpc GetCurrentPayments (GetCurrentPaymentsRequest) returns (GetCurrentPaymentsResponse);
   rpc CreateWallet (CreateWalletRequest) returns (WalletResponse);
   rpc GetWallet (GetWalletRequest) returns (WalletResponse);
   rpc GetWalletBalancesByOwners (GetWalletBalancesByOwnersRequest) returns (GetWalletBalancesByOwnersResponse);
@@ -557,6 +558,16 @@ message CreateOrderPaymentRequest {
   repeated OrderPaymentLine lines = 4;
   string payment_method_id = 5;
   bool skip_wallet = 6;
+}
+
+message GetCurrentPaymentsRequest {
+  repeated string order_ids = 1;
+  repeated string appointment_ids = 2;
+}
+
+message GetCurrentPaymentsResponse {
+  repeated Payment by_order = 1;
+  repeated Payment by_appointment = 2;
 }
 
 message GetPaymentByOrderRequest {

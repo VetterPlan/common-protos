@@ -973,6 +973,12 @@ message GetIntakeStatusRequest {
   repeated string pet_ids = 1;
   bool include_vaccination_eligibility = 2;
   string due_vaccines_on = 3;
+  repeated string due_vaccines_on_dates = 4;
+}
+
+message DueVaccinesOnDate {
+  string date = 1;
+  repeated BookableVaccineDose due_vaccines = 2;
 }
 
 message BookableVaccineDose {
@@ -1000,6 +1006,7 @@ message PetIntakeStatus {
   VaccinationEligibility vaccination_eligibility = 4;
   repeated BookableVaccineDose due_vaccines = 5;
   string vaccine_plan_vet_profile_id = 6;
+  repeated DueVaccinesOnDate due_vaccines_by_date = 7;
 }
 
 message GetIntakeStatusResponse {

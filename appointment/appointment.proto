@@ -87,6 +87,7 @@ service AppointmentService {
   rpc NotifyClientToChooseAnotherVet (NotifyClientToChooseAnotherVetRequest) returns (ClientVetChoiceNotice);
   rpc ListClientVetChoiceNotices (ListClientVetChoiceNoticesRequest) returns (ListClientVetChoiceNoticesResponse);
   rpc GetChargeBasis (GetChargeBasisRequest) returns (ChargeBasis);
+  rpc GetVisitOutcomes (GetVisitOutcomesRequest) returns (GetVisitOutcomesResponse);
   rpc GetVisitReliabilityBasis (GetVisitReliabilityBasisRequest) returns (VisitReliabilityBasis);
   rpc GetChargebackBasis (GetChargebackBasisRequest) returns (ChargebackBasis);
   rpc ProposeVetReschedule (ProposeVetRescheduleRequest) returns (VetRescheduleResponse);
@@ -1426,6 +1427,21 @@ message AddVetStrikesRequest {
 message AddVetStrikesResponse {
   int32           computed_strikes = 1;
   repeated string strike_ids       = 2;
+}
+
+message GetVisitOutcomesRequest {
+  repeated string appointment_ids = 1;
+}
+
+message VisitOutcome {
+  string appointment_id = 1;
+  string client_profile_id = 2;
+  string vet_profile_id = 3;
+  AppointmentStatus status = 4;
+}
+
+message GetVisitOutcomesResponse {
+  repeated VisitOutcome outcomes = 1;
 }
 
 message GetPetsUpcomingAppointmentsRequest {
