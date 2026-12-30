@@ -598,6 +598,8 @@ message CreatePaymentRequest {
   string reference_price = 11;
   string vet_offer_id = 12;
   string visit_id = 13;
+  string patient_species = 14;
+  string service_type = 15;
 }
 
 message AuthorizePaymentRequest {
@@ -615,6 +617,12 @@ message CapturePaymentRequest {
   string card_token = 4;
   string product_amount = 5;
   string supply_amount = 6;
+  repeated AppliedVaccine applied_vaccines = 7;
+}
+
+message AppliedVaccine {
+  string name = 1;
+  string lot = 2;
 }
 
 message VoidPaymentRequest {
@@ -1484,6 +1492,8 @@ message QuoteChargeLine {
   string vet_offer_id = 5;
   string supply_amount = 6;
   string promo_id = 7;
+  string patient_species = 8;
+  string service_type = 9;
 }
 
 message QuoteVisitChargeRequest {
