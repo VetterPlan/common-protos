@@ -483,6 +483,8 @@ message ListUserCasesRequest {
   bool          only_open = 2;
   AccessContext access    = 3;
   int32         limit     = 4;
+  // Leaves out facts, unverified, checked, plan and timeline.
+  bool          without_dossier = 5;
 }
 message ListUserCasesResponse { repeated Case cases = 1; }
 
@@ -496,6 +498,8 @@ message AdminListCasesRequest {
   bool          unassigned  = 7;
   bool          only_assistant_handled = 8;
   string        user_id     = 9;
+  // Leaves out facts, unverified, checked, plan and timeline.
+  bool          without_dossier = 10;
 }
 
 message TrustMetricsRequest {
