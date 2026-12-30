@@ -148,6 +148,7 @@ service MedHistoryService {
   // nunca listado buscable (guardrail anti-fuga §8).
   rpc GetPetMedicalHistory (GetPetMedicalHistoryRequest) returns (GetPetMedicalHistoryResponse);
   rpc GetPassportValidity (GetPassportValidityRequest) returns (PassportValidity);
+  rpc GetPassportValidities (GetPassportValiditiesRequest) returns (GetPassportValiditiesResponse);
   rpc ExportPetPassport (ExportPetPassportRequest) returns (ExportPetPassportResponse);
 
   // El dueño dice "ahora no" a una remisión. Apaga los recordatorios y se
@@ -2156,6 +2157,28 @@ message AnonymizeVetDataResponse {
 message GetPassportValidityRequest {
   string pet_id = 1;
   AccessContext access = 2;
+}
+
+message GetPassportValiditiesRequest {
+  repeated string pet_ids = 1;
+  AccessContext access = 2;
+}
+
+enum PassportReadOutcome {
+  PASSPORT_READ_OUTCOME_UNSPECIFIED = 0;
+  PASSPORT_READ_OUTCOME_READ = 1;
+  PASSPORT_READ_OUTCOME_DENIED = 2;
+  PASSPORT_READ_OUTCOME_FAILED = 3;
+}
+
+message PetPassportValidity {
+  string pet_id = 1;
+  PassportReadOutcome outcome = 2;
+  PassportValidity validity = 3;
+}
+
+message GetPassportValiditiesResponse {
+  repeated PetPassportValidity readings = 1;
 }
 
 message GetApplicationGuideRequest {

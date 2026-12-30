@@ -40,6 +40,7 @@ service AppointmentService {
   rpc GetNextAvailableSlots (GetNextAvailableSlotsRequest) returns (GetNextAvailableSlotsResponse);
   rpc GetPetAppointmentHistory (GetPetAppointmentHistoryRequest) returns (GetPetAppointmentHistoryResponse);
   rpc GetPetUpcomingAppointment (GetPetUpcomingAppointmentRequest) returns (GetPetUpcomingAppointmentResponse);
+  rpc GetPetsUpcomingAppointments (GetPetsUpcomingAppointmentsRequest) returns (GetPetsUpcomingAppointmentsResponse);
   rpc HasAppointmentSince (HasAppointmentSinceRequest) returns (HasAppointmentSinceResponse);
   rpc GetActivePetEngagements (GetActivePetEngagementsRequest) returns (GetActivePetEngagementsResponse);
   rpc GetActiveClientEngagements (GetActiveClientEngagementsRequest) returns (GetActiveClientEngagementsResponse);
@@ -1425,6 +1426,19 @@ message AddVetStrikesRequest {
 message AddVetStrikesResponse {
   int32           computed_strikes = 1;
   repeated string strike_ids       = 2;
+}
+
+message GetPetsUpcomingAppointmentsRequest {
+  repeated string pet_ids = 1;
+}
+
+message PetUpcomingAppointment {
+  string pet_id = 1;
+  GetPetUpcomingAppointmentResponse upcoming = 2;
+}
+
+message GetPetsUpcomingAppointmentsResponse {
+  repeated PetUpcomingAppointment pets = 1;
 }
 
 message GetPetUpcomingAppointmentRequest {

@@ -240,6 +240,11 @@ class MedHistoryServiceStub:
                 request_serializer=medhistory_dot_medhistory__pb2.GetPassportValidityRequest.SerializeToString,
                 response_deserializer=medhistory_dot_medhistory__pb2.PassportValidity.FromString,
                 _registered_method=True)
+        self.GetPassportValidities = channel.unary_unary(
+                '/medhistory.MedHistoryService/GetPassportValidities',
+                request_serializer=medhistory_dot_medhistory__pb2.GetPassportValiditiesRequest.SerializeToString,
+                response_deserializer=medhistory_dot_medhistory__pb2.GetPassportValiditiesResponse.FromString,
+                _registered_method=True)
         self.ExportPetPassport = channel.unary_unary(
                 '/medhistory.MedHistoryService/ExportPetPassport',
                 request_serializer=medhistory_dot_medhistory__pb2.ExportPetPassportRequest.SerializeToString,
@@ -718,6 +723,12 @@ class MedHistoryServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetPassportValidities(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ExportPetPassport(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1164,6 +1175,11 @@ def add_MedHistoryServiceServicer_to_server(servicer, server):
                     servicer.GetPassportValidity,
                     request_deserializer=medhistory_dot_medhistory__pb2.GetPassportValidityRequest.FromString,
                     response_serializer=medhistory_dot_medhistory__pb2.PassportValidity.SerializeToString,
+            ),
+            'GetPassportValidities': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetPassportValidities,
+                    request_deserializer=medhistory_dot_medhistory__pb2.GetPassportValiditiesRequest.FromString,
+                    response_serializer=medhistory_dot_medhistory__pb2.GetPassportValiditiesResponse.SerializeToString,
             ),
             'ExportPetPassport': grpc.unary_unary_rpc_method_handler(
                     servicer.ExportPetPassport,
@@ -2351,6 +2367,33 @@ class MedHistoryService:
             '/medhistory.MedHistoryService/GetPassportValidity',
             medhistory_dot_medhistory__pb2.GetPassportValidityRequest.SerializeToString,
             medhistory_dot_medhistory__pb2.PassportValidity.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetPassportValidities(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/medhistory.MedHistoryService/GetPassportValidities',
+            medhistory_dot_medhistory__pb2.GetPassportValiditiesRequest.SerializeToString,
+            medhistory_dot_medhistory__pb2.GetPassportValiditiesResponse.FromString,
             options,
             channel_credentials,
             insecure,

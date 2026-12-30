@@ -165,6 +165,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.GetPetUpcomingAppointmentRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.GetPetUpcomingAppointmentResponse.FromString,
                 _registered_method=True)
+        self.GetPetsUpcomingAppointments = channel.unary_unary(
+                '/appointment.AppointmentService/GetPetsUpcomingAppointments',
+                request_serializer=appointment_dot_appointment__pb2.GetPetsUpcomingAppointmentsRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.GetPetsUpcomingAppointmentsResponse.FromString,
+                _registered_method=True)
         self.HasAppointmentSince = channel.unary_unary(
                 '/appointment.AppointmentService/HasAppointmentSince',
                 request_serializer=appointment_dot_appointment__pb2.HasAppointmentSinceRequest.SerializeToString,
@@ -585,6 +590,12 @@ class AppointmentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def GetPetUpcomingAppointment(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetPetsUpcomingAppointments(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1030,6 +1041,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     servicer.GetPetUpcomingAppointment,
                     request_deserializer=appointment_dot_appointment__pb2.GetPetUpcomingAppointmentRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.GetPetUpcomingAppointmentResponse.SerializeToString,
+            ),
+            'GetPetsUpcomingAppointments': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetPetsUpcomingAppointments,
+                    request_deserializer=appointment_dot_appointment__pb2.GetPetsUpcomingAppointmentsRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.GetPetsUpcomingAppointmentsResponse.SerializeToString,
             ),
             'HasAppointmentSince': grpc.unary_unary_rpc_method_handler(
                     servicer.HasAppointmentSince,
@@ -1956,6 +1972,33 @@ class AppointmentService:
             '/appointment.AppointmentService/GetPetUpcomingAppointment',
             appointment_dot_appointment__pb2.GetPetUpcomingAppointmentRequest.SerializeToString,
             appointment_dot_appointment__pb2.GetPetUpcomingAppointmentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetPetsUpcomingAppointments(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/GetPetsUpcomingAppointments',
+            appointment_dot_appointment__pb2.GetPetsUpcomingAppointmentsRequest.SerializeToString,
+            appointment_dot_appointment__pb2.GetPetsUpcomingAppointmentsResponse.FromString,
             options,
             channel_credentials,
             insecure,
