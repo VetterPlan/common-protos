@@ -300,6 +300,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.AnswerVaccineSwapRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.AppointmentResponse.FromString,
                 _registered_method=True)
+        self.StopRemainingVaccines = channel.unary_unary(
+                '/appointment.AppointmentService/StopRemainingVaccines',
+                request_serializer=appointment_dot_appointment__pb2.StopRemainingVaccinesRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.AppointmentResponse.FromString,
+                _registered_method=True)
         self.CountConfirmedVaccineAppointments = channel.unary_unary(
                 '/appointment.AppointmentService/CountConfirmedVaccineAppointments',
                 request_serializer=appointment_dot_appointment__pb2.CountConfirmedVaccineAppointmentsRequest.SerializeToString,
@@ -762,6 +767,12 @@ class AppointmentServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def StopRemainingVaccines(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def CountConfirmedVaccineAppointments(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1186,6 +1197,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
             'AnswerVaccineSwap': grpc.unary_unary_rpc_method_handler(
                     servicer.AnswerVaccineSwap,
                     request_deserializer=appointment_dot_appointment__pb2.AnswerVaccineSwapRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.AppointmentResponse.SerializeToString,
+            ),
+            'StopRemainingVaccines': grpc.unary_unary_rpc_method_handler(
+                    servicer.StopRemainingVaccines,
+                    request_deserializer=appointment_dot_appointment__pb2.StopRemainingVaccinesRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.AppointmentResponse.SerializeToString,
             ),
             'CountConfirmedVaccineAppointments': grpc.unary_unary_rpc_method_handler(
@@ -2716,6 +2732,33 @@ class AppointmentService:
             target,
             '/appointment.AppointmentService/AnswerVaccineSwap',
             appointment_dot_appointment__pb2.AnswerVaccineSwapRequest.SerializeToString,
+            appointment_dot_appointment__pb2.AppointmentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def StopRemainingVaccines(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/StopRemainingVaccines',
+            appointment_dot_appointment__pb2.StopRemainingVaccinesRequest.SerializeToString,
             appointment_dot_appointment__pb2.AppointmentResponse.FromString,
             options,
             channel_credentials,

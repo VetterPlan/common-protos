@@ -69,6 +69,7 @@ service AppointmentService {
   rpc AnswerVaccinesNotBrought (AnswerVaccinesNotBroughtRequest) returns (AppointmentResponse);
   rpc ProposeVaccineSwap (ProposeVaccineSwapRequest) returns (AppointmentResponse);
   rpc AnswerVaccineSwap (AnswerVaccineSwapRequest) returns (AppointmentResponse);
+  rpc StopRemainingVaccines (StopRemainingVaccinesRequest) returns (AppointmentResponse);
   rpc CountConfirmedVaccineAppointments (CountConfirmedVaccineAppointmentsRequest) returns (CountConfirmedVaccineAppointmentsResponse);
   rpc ListCompletedAppointments (ListCompletedAppointmentsRequest) returns (ListCompletedAppointmentsResponse);
   rpc ListVetCancellations (ListVetCancellationsRequest) returns (ListVetCancellationsResponse);
@@ -396,6 +397,10 @@ message AnswerVaccineSwapRequest {
   string appointment_id = 1;
   string line_id = 2;
   bool accept = 3;
+}
+
+message StopRemainingVaccinesRequest {
+  string appointment_id = 1;
 }
 
 message CountConfirmedVaccineAppointmentsRequest {
@@ -745,6 +750,8 @@ message ConsentRevocationLine {
   string service_amount = 4;
   string vaccine_amount = 5;
   string total_amount = 6;
+  bool vaccine_already_applied = 7;
+  repeated string stoppable_vaccine_types = 8;
 }
 
 message QuoteConsentRevocationResponse {

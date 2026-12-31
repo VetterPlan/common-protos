@@ -1258,6 +1258,7 @@ message AppliedVaccineEntry {
   string lot = 3;
   string not_applied_reason = 4;
   repeated string missing_fields = 5;
+  bool marked_applied = 6;
 }
 
 message GetAppliedVaccinesResponse {
