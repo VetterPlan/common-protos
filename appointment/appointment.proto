@@ -360,6 +360,7 @@ message Appointment {
   string offer_price = 65;
   string offer_reference_price = 66;
   string patient_species = 67;
+  string exam_referral_id = 68;
 }
 
 enum BookingPurpose {

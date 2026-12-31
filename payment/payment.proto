@@ -600,6 +600,7 @@ message CreatePaymentRequest {
   string visit_id = 13;
   string patient_species = 14;
   string service_type = 15;
+  string exam_referral_id = 16;
 }
 
 message AuthorizePaymentRequest {
@@ -1494,6 +1495,7 @@ message QuoteChargeLine {
   string promo_id = 7;
   string patient_species = 8;
   string service_type = 9;
+  string exam_referral_id = 10;
 }
 
 message QuoteVisitChargeRequest {
