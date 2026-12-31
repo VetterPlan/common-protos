@@ -260,6 +260,11 @@ class MedHistoryServiceStub:
                 request_serializer=medhistory_dot_medhistory__pb2.DeclineReferralRequest.SerializeToString,
                 response_deserializer=medhistory_dot_medhistory__pb2.ReferralResponse.FromString,
                 _registered_method=True)
+        self.GetExamReferrals = channel.unary_unary(
+                '/medhistory.MedHistoryService/GetExamReferrals',
+                request_serializer=medhistory_dot_medhistory__pb2.GetExamReferralsRequest.SerializeToString,
+                response_deserializer=medhistory_dot_medhistory__pb2.GetExamReferralsResponse.FromString,
+                _registered_method=True)
         self.ExportConsultationSOAP = channel.unary_unary(
                 '/medhistory.MedHistoryService/ExportConsultationSOAP',
                 request_serializer=medhistory_dot_medhistory__pb2.ExportConsultationSOAPRequest.SerializeToString,
@@ -754,6 +759,12 @@ class MedHistoryServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetExamReferrals(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ExportConsultationSOAP(self, request, context):
         """Vista/PDF SOAP generada desde los datos estructurados.
         SOAP es SOLO exportación, nunca UI de captura.
@@ -1206,6 +1217,11 @@ def add_MedHistoryServiceServicer_to_server(servicer, server):
                     servicer.DeclineReferral,
                     request_deserializer=medhistory_dot_medhistory__pb2.DeclineReferralRequest.FromString,
                     response_serializer=medhistory_dot_medhistory__pb2.ReferralResponse.SerializeToString,
+            ),
+            'GetExamReferrals': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetExamReferrals,
+                    request_deserializer=medhistory_dot_medhistory__pb2.GetExamReferralsRequest.FromString,
+                    response_serializer=medhistory_dot_medhistory__pb2.GetExamReferralsResponse.SerializeToString,
             ),
             'ExportConsultationSOAP': grpc.unary_unary_rpc_method_handler(
                     servicer.ExportConsultationSOAP,
@@ -2491,6 +2507,33 @@ class MedHistoryService:
             '/medhistory.MedHistoryService/DeclineReferral',
             medhistory_dot_medhistory__pb2.DeclineReferralRequest.SerializeToString,
             medhistory_dot_medhistory__pb2.ReferralResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetExamReferrals(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/medhistory.MedHistoryService/GetExamReferrals',
+            medhistory_dot_medhistory__pb2.GetExamReferralsRequest.SerializeToString,
+            medhistory_dot_medhistory__pb2.GetExamReferralsResponse.FromString,
             options,
             channel_credentials,
             insecure,

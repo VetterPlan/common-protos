@@ -155,6 +155,7 @@ service MedHistoryService {
   // El dueño dice "ahora no" a una remisión. Apaga los recordatorios y se
   // registra: que el titular declinara es información clínica, no un fracaso.
   rpc DeclineReferral (DeclineReferralRequest) returns (ReferralResponse);
+  rpc GetExamReferrals (GetExamReferralsRequest) returns (GetExamReferralsResponse);
 
   // Vista/PDF SOAP generada desde los datos estructurados.
   // SOAP es SOLO exportación, nunca UI de captura.
@@ -1563,6 +1564,22 @@ message GetConsultationRecordRequest {
   string record_id = 1;
   string appointment_id = 2;
   AccessContext access = 3;
+}
+
+message GetExamReferralsRequest {
+  repeated string pet_ids = 1;
+}
+
+message ExamReferral {
+  string id = 1;
+  string pet_id = 2;
+  ServiceType service_type = 3;
+  string issued_by_profile_id = 4;
+  google.protobuf.Timestamp expires_at = 5;
+}
+
+message GetExamReferralsResponse {
+  repeated ExamReferral orders = 1;
 }
 
 message DeclineReferralRequest {
