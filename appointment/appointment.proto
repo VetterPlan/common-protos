@@ -31,6 +31,7 @@ service AppointmentService {
   rpc StopVisitsForRevokedConsent (StopVisitsForRevokedConsentRequest) returns (StopVisitsForRevokedConsentResponse);
   rpc QuoteConsentRevocation (QuoteConsentRevocationRequest) returns (QuoteConsentRevocationResponse);
   rpc ReportRunningLate (ReportRunningLateRequest) returns (AppointmentResponse);
+  rpc SetAuthorizedPerson (SetAuthorizedPersonRequest) returns (AppointmentResponse);
   rpc GetCancellationQuote (GetCancellationQuoteRequest) returns (GetCancellationQuoteResponse);
   rpc GetCancellationFeeAcknowledgement (GetCancellationFeeAcknowledgementRequest) returns (CancellationFeeAcknowledgement);
   rpc SetAppointmentProductCharge (SetAppointmentProductChargeRequest) returns (SetAppointmentProductChargeResponse);
@@ -296,6 +297,15 @@ enum UrgencyLevel {
 // MESSAGES - Core Entities
 // ═══════════════════════════════════════════════════════════════════════════
 
+message AuthorizedPerson {
+  string full_name = 1;
+  string document_type = 2;
+  string document_number = 3;
+  string phone = 4;
+  bool is_adult = 5;
+  bool agreed_to_share_data = 6;
+}
+
 message Appointment {
   string id = 1;
   string client_profile_id = 2;
@@ -365,6 +375,8 @@ message Appointment {
   string offer_reference_price = 66;
   string patient_species = 67;
   string exam_referral_id = 68;
+  AuthorizedPerson authorized_person = 69;
+  google.protobuf.Timestamp tenure_declared_at = 70;
 }
 
 enum BookingPurpose {
@@ -698,6 +710,8 @@ message RequestAppointmentRequest {
   string expected_product_total = 23;
   int32 device_location_accuracy_m = 24;
   bool accepts_service_start_on_en_route = 25;
+  bool declares_tenure = 26;
+  AuthorizedPerson authorized_person = 27;
 }
 
 message AppointmentPrice {
@@ -733,6 +747,11 @@ message ConfirmArrivalRequest {
 
 message StartConsentedVisitRequest {
   string appointment_id = 1;
+}
+
+message SetAuthorizedPersonRequest {
+  string appointment_id = 1;
+  AuthorizedPerson authorized_person = 2;
 }
 
 message ReportRunningLateRequest {
