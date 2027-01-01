@@ -1539,6 +1539,7 @@ message QuoteVisitChargeResponse {
   string amount_to_pay = 5;
   string saving = 6;
   repeated QuotedSavedBenefit saved_benefits = 7;
+  UpfrontChargeRequirement upfront_charge = 8;
 }
 
 message QuoteVisitChargesRequest {

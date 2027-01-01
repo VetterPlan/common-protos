@@ -649,6 +649,12 @@ message QuoteVisitResponse {
   repeated QuoteSavedBenefit saved_benefits = 7;
   optional bool retraction_right = 8;
   google.protobuf.Timestamp retraction_until = 9;
+  QuotedUpfrontCharge upfront_charge = 10;
+}
+
+message QuotedUpfrontCharge {
+  bool required = 1;
+  string reason = 2;
 }
 
 message RequestAppointmentRequest {
@@ -810,6 +816,7 @@ message AbortAppointmentRequest {
   string appointment_id = 1;
   CancellationReason reason = 2;
   string reason_details = 3;
+  optional double acknowledged_fee_amount_cop = 4;
 }
 
 message GetAppointmentRequest {
