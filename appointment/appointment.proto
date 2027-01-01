@@ -18,6 +18,7 @@ import "google/protobuf/timestamp.proto";
 service AppointmentService {
   rpc RequestAppointment (RequestAppointmentRequest) returns (AppointmentResponse);
   rpc QuoteVisit (QuoteVisitRequest) returns (QuoteVisitResponse);
+  rpc GetClientExamOrders (GetClientExamOrdersRequest) returns (GetClientExamOrdersResponse);
   rpc GetVetOfferEligibility (GetVetOfferEligibilityRequest) returns (GetVetOfferEligibilityResponse);
   rpc AcceptAppointment (AcceptAppointmentRequest) returns (AppointmentResponse);
   rpc UpdateAppointmentStatus (UpdateAppointmentStatusRequest) returns (AppointmentResponse);
@@ -1694,4 +1695,21 @@ message CancelAppointmentsOfSuspendedVetRequest {
 
 message CancelAppointmentsOfSuspendedVetResponse {
   int32 cancelled_count = 1;
+}
+
+message GetClientExamOrdersRequest {
+  string client_profile_id = 1;
+  repeated string pet_ids = 2;
+}
+
+message ClientExamOrder {
+  string id = 1;
+  string pet_id = 2;
+  ServiceType service_type = 3;
+  string issued_by_profile_id = 4;
+  google.protobuf.Timestamp expires_at = 5;
+}
+
+message GetClientExamOrdersResponse {
+  repeated ClientExamOrder orders = 1;
 }

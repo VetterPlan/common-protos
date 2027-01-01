@@ -22,6 +22,7 @@ service VetProfileService {
   rpc RemoveServicePrice (RemoveServicePriceRequest) returns (RemoveServicePriceResponse);
   rpc GetVetsByService (GetVetsByServiceRequest) returns (VetsByServiceResponse);
   rpc GetServiceTypePriceRanges (GetServiceTypePriceRangesRequest) returns (ServiceTypePriceRangesResponse);
+  rpc GetNearbyVetCounts (GetNearbyVetCountsRequest) returns (GetNearbyVetCountsResponse);
   rpc GetServicePriceLimits (GetServicePriceLimitsRequest) returns (ServicePriceLimitsResponse);
 
   // ─── Working Hours ───
@@ -458,6 +459,21 @@ message ServiceTypePriceRange {
 message ServiceTypePriceRangesResponse {
   repeated ServiceTypePriceRange ranges = 1;
   int32 total_service_types = 2;
+}
+
+message GetNearbyVetCountsRequest {
+  double lat = 1;
+  double lng = 2;
+}
+
+message NearbyVetCount {
+  string service_type = 1;
+  int32 vet_count = 2;
+}
+
+message GetNearbyVetCountsResponse {
+  repeated NearbyVetCount counts = 1;
+  double radius_km = 2;
 }
 
 message GetServicePriceLimitsRequest {

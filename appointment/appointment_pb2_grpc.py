@@ -55,6 +55,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.QuoteVisitRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.QuoteVisitResponse.FromString,
                 _registered_method=True)
+        self.GetClientExamOrders = channel.unary_unary(
+                '/appointment.AppointmentService/GetClientExamOrders',
+                request_serializer=appointment_dot_appointment__pb2.GetClientExamOrdersRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.GetClientExamOrdersResponse.FromString,
+                _registered_method=True)
         self.GetVetOfferEligibility = channel.unary_unary(
                 '/appointment.AppointmentService/GetVetOfferEligibility',
                 request_serializer=appointment_dot_appointment__pb2.GetVetOfferEligibilityRequest.SerializeToString,
@@ -468,6 +473,12 @@ class AppointmentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def QuoteVisit(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetClientExamOrders(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -954,6 +965,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     request_deserializer=appointment_dot_appointment__pb2.QuoteVisitRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.QuoteVisitResponse.SerializeToString,
             ),
+            'GetClientExamOrders': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetClientExamOrders,
+                    request_deserializer=appointment_dot_appointment__pb2.GetClientExamOrdersRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.GetClientExamOrdersResponse.SerializeToString,
+            ),
             'GetVetOfferEligibility': grpc.unary_unary_rpc_method_handler(
                     servicer.GetVetOfferEligibility,
                     request_deserializer=appointment_dot_appointment__pb2.GetVetOfferEligibilityRequest.FromString,
@@ -1410,6 +1426,33 @@ class AppointmentService:
             '/appointment.AppointmentService/QuoteVisit',
             appointment_dot_appointment__pb2.QuoteVisitRequest.SerializeToString,
             appointment_dot_appointment__pb2.QuoteVisitResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetClientExamOrders(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/GetClientExamOrders',
+            appointment_dot_appointment__pb2.GetClientExamOrdersRequest.SerializeToString,
+            appointment_dot_appointment__pb2.GetClientExamOrdersResponse.FromString,
             options,
             channel_credentials,
             insecure,

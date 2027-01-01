@@ -93,6 +93,11 @@ class VetProfileServiceStub:
                 request_serializer=profile_dot_vet__profile__pb2.GetServiceTypePriceRangesRequest.SerializeToString,
                 response_deserializer=profile_dot_vet__profile__pb2.ServiceTypePriceRangesResponse.FromString,
                 _registered_method=True)
+        self.GetNearbyVetCounts = channel.unary_unary(
+                '/profile.VetProfileService/GetNearbyVetCounts',
+                request_serializer=profile_dot_vet__profile__pb2.GetNearbyVetCountsRequest.SerializeToString,
+                response_deserializer=profile_dot_vet__profile__pb2.GetNearbyVetCountsResponse.FromString,
+                _registered_method=True)
         self.GetServicePriceLimits = channel.unary_unary(
                 '/profile.VetProfileService/GetServicePriceLimits',
                 request_serializer=profile_dot_vet__profile__pb2.GetServicePriceLimitsRequest.SerializeToString,
@@ -324,6 +329,12 @@ class VetProfileServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def GetServiceTypePriceRanges(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetNearbyVetCounts(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -591,6 +602,11 @@ def add_VetProfileServiceServicer_to_server(servicer, server):
                     servicer.GetServiceTypePriceRanges,
                     request_deserializer=profile_dot_vet__profile__pb2.GetServiceTypePriceRangesRequest.FromString,
                     response_serializer=profile_dot_vet__profile__pb2.ServiceTypePriceRangesResponse.SerializeToString,
+            ),
+            'GetNearbyVetCounts': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetNearbyVetCounts,
+                    request_deserializer=profile_dot_vet__profile__pb2.GetNearbyVetCountsRequest.FromString,
+                    response_serializer=profile_dot_vet__profile__pb2.GetNearbyVetCountsResponse.SerializeToString,
             ),
             'GetServicePriceLimits': grpc.unary_unary_rpc_method_handler(
                     servicer.GetServicePriceLimits,
@@ -1054,6 +1070,33 @@ class VetProfileService:
             '/profile.VetProfileService/GetServiceTypePriceRanges',
             profile_dot_vet__profile__pb2.GetServiceTypePriceRangesRequest.SerializeToString,
             profile_dot_vet__profile__pb2.ServiceTypePriceRangesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetNearbyVetCounts(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/profile.VetProfileService/GetNearbyVetCounts',
+            profile_dot_vet__profile__pb2.GetNearbyVetCountsRequest.SerializeToString,
+            profile_dot_vet__profile__pb2.GetNearbyVetCountsResponse.FromString,
             options,
             channel_credentials,
             insecure,

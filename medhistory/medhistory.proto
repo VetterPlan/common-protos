@@ -1577,6 +1577,7 @@ message ExamReferral {
   ServiceType service_type = 3;
   string issued_by_profile_id = 4;
   google.protobuf.Timestamp expires_at = 5;
+  string client_profile_id = 6;
 }
 
 message GetExamReferralsResponse {
