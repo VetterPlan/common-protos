@@ -2319,6 +2319,8 @@ message ReferralCodeResponse {
   int32 first_visits_completed = 4;
   bool accepting_new_accounts = 5;
   string share_url = 6;
+  string guest_benefit_percent = 7;
+  string owner_benefit_percent = 8;
 }
 
 message ClaimReferralCodeRequest {

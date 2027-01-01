@@ -65,6 +65,11 @@ class AppointmentServiceStub:
                 request_serializer=appointment_dot_appointment__pb2.GetVetOfferEligibilityRequest.SerializeToString,
                 response_deserializer=appointment_dot_appointment__pb2.GetVetOfferEligibilityResponse.FromString,
                 _registered_method=True)
+        self.CountVetOfferPlacesTaken = channel.unary_unary(
+                '/appointment.AppointmentService/CountVetOfferPlacesTaken',
+                request_serializer=appointment_dot_appointment__pb2.CountVetOfferPlacesTakenRequest.SerializeToString,
+                response_deserializer=appointment_dot_appointment__pb2.CountVetOfferPlacesTakenResponse.FromString,
+                _registered_method=True)
         self.AcceptAppointment = channel.unary_unary(
                 '/appointment.AppointmentService/AcceptAppointment',
                 request_serializer=appointment_dot_appointment__pb2.AcceptAppointmentRequest.SerializeToString,
@@ -485,6 +490,12 @@ class AppointmentServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def GetVetOfferEligibility(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CountVetOfferPlacesTaken(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -974,6 +985,11 @@ def add_AppointmentServiceServicer_to_server(servicer, server):
                     servicer.GetVetOfferEligibility,
                     request_deserializer=appointment_dot_appointment__pb2.GetVetOfferEligibilityRequest.FromString,
                     response_serializer=appointment_dot_appointment__pb2.GetVetOfferEligibilityResponse.SerializeToString,
+            ),
+            'CountVetOfferPlacesTaken': grpc.unary_unary_rpc_method_handler(
+                    servicer.CountVetOfferPlacesTaken,
+                    request_deserializer=appointment_dot_appointment__pb2.CountVetOfferPlacesTakenRequest.FromString,
+                    response_serializer=appointment_dot_appointment__pb2.CountVetOfferPlacesTakenResponse.SerializeToString,
             ),
             'AcceptAppointment': grpc.unary_unary_rpc_method_handler(
                     servicer.AcceptAppointment,
@@ -1480,6 +1496,33 @@ class AppointmentService:
             '/appointment.AppointmentService/GetVetOfferEligibility',
             appointment_dot_appointment__pb2.GetVetOfferEligibilityRequest.SerializeToString,
             appointment_dot_appointment__pb2.GetVetOfferEligibilityResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CountVetOfferPlacesTaken(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/appointment.AppointmentService/CountVetOfferPlacesTaken',
+            appointment_dot_appointment__pb2.CountVetOfferPlacesTakenRequest.SerializeToString,
+            appointment_dot_appointment__pb2.CountVetOfferPlacesTakenResponse.FromString,
             options,
             channel_credentials,
             insecure,

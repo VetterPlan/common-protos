@@ -417,6 +417,7 @@ message HomeOrderQuote {
   int32 delivers_within_hours = 8;
   string alarm_question = 9;
   int32 alarm_question_version = 10;
+  string return_pickup_cost = 11;
 }
 
 message CreateHomeOrderRequest {

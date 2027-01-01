@@ -20,6 +20,7 @@ service AppointmentService {
   rpc QuoteVisit (QuoteVisitRequest) returns (QuoteVisitResponse);
   rpc GetClientExamOrders (GetClientExamOrdersRequest) returns (GetClientExamOrdersResponse);
   rpc GetVetOfferEligibility (GetVetOfferEligibilityRequest) returns (GetVetOfferEligibilityResponse);
+  rpc CountVetOfferPlacesTaken (CountVetOfferPlacesTakenRequest) returns (CountVetOfferPlacesTakenResponse);
   rpc AcceptAppointment (AcceptAppointmentRequest) returns (AppointmentResponse);
   rpc UpdateAppointmentStatus (UpdateAppointmentStatusRequest) returns (AppointmentResponse);
   rpc ConfirmArrival (ConfirmArrivalRequest) returns (AppointmentResponse);
@@ -583,6 +584,19 @@ message SetAppointmentProductChargeRequest {
 
 message SetAppointmentProductChargeResponse {
   bool applied = 1;
+}
+
+message CountVetOfferPlacesTakenRequest {
+  repeated string offer_ids = 1;
+}
+
+message VetOfferPlacesTaken {
+  string offer_id = 1;
+  int32 taken = 2;
+}
+
+message CountVetOfferPlacesTakenResponse {
+  repeated VetOfferPlacesTaken offers = 1;
 }
 
 message GetVetOfferEligibilityRequest {

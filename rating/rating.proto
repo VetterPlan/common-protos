@@ -33,6 +33,7 @@ service RatingService {
   rpc ListVetReviews (ListVetReviewsRequest) returns (ListVetReviewsResponse);
   rpc ListOwnVetReviews (ListVetReviewsRequest) returns (ListVetReviewsResponse);
   rpc GetVetReview (GetVetReviewRequest) returns (ReviewResponse);
+  rpc ListVisitRatings (ListVisitRatingsRequest) returns (ListVisitRatingsResponse);
   rpc ReplyToReview (ReplyToReviewRequest) returns (ReviewResponse);
 
   // ─── LECTURA ───
@@ -306,6 +307,25 @@ message GetVetReviewRequest {
   string vet_profile_id = 1;
   string review_id = 2;
   string appointment_id = 3;
+}
+
+message RatedVisitRef {
+  string appointment_id = 1;
+  string cancelled_group_id = 2;
+}
+
+message ListVisitRatingsRequest {
+  repeated RatedVisitRef visits = 1;
+}
+
+message VisitRating {
+  string appointment_id = 1;
+  string owner_profile_id = 2;
+  int32 overall_stars = 3;
+}
+
+message ListVisitRatingsResponse {
+  repeated VisitRating ratings = 1;
 }
 
 message ReplyToReviewRequest {
