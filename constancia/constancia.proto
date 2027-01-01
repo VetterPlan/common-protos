@@ -209,6 +209,7 @@ message ActionPlan {
   string                 refund_card_last4 = 12;
   bool                   courtesy = 13;
   string                 courtesy_promotion_cop = 14;
+  string                 refund_as_balance_total_cop = 15;
 }
 
 message GuardianObjection {

@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package profile;
+
+import "google/protobuf/timestamp.proto";
+
+service ServiceInterestService {
+  rpc RegisterServiceInterest(RegisterServiceInterestRequest) returns (ServiceInterest);
+  rpc ListServiceInterests(ListServiceInterestsRequest) returns (ListServiceInterestsResponse);
+  rpc WithdrawServiceInterest(WithdrawServiceInterestRequest) returns (WithdrawServiceInterestResponse);
+}
+
+message ServiceInterest {
+  string service_type = 1;
+  string owner_profile_id = 2;
+  google.protobuf.Timestamp created_at = 3;
+}
+
+message RegisterServiceInterestRequest {
+  string owner_profile_id = 1;
+  string service_type = 2;
+  string address_id = 3;
+}
+
+message ListServiceInterestsRequest {
+  string owner_profile_id = 1;
+}
+
+message ListServiceInterestsResponse {
+  repeated ServiceInterest interests = 1;
+}
+
+message WithdrawServiceInterestRequest {
+  string owner_profile_id = 1;
+  string service_type = 2;
+}
+
+message WithdrawServiceInterestResponse {
+  bool withdrawn = 1;
+}
