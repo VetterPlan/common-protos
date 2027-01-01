@@ -23,6 +23,9 @@ service EcommerceService {
   rpc CancelHomeOrder(CancelHomeOrderRequest) returns (Order);
   rpc RefundDefectiveOrder(RefundDefectiveOrderRequest) returns (Order);
   rpc CancelHomeOrderByStaff(CancelHomeOrderByStaffRequest) returns (Order);
+  rpc RequestOrderReturn(RequestOrderReturnRequest) returns (Order);
+  rpc CloseOrderReturn(CloseOrderReturnRequest) returns (Order);
+  rpc ListOpenOrderReturns(ListOpenOrderReturnsRequest) returns (OrdersResponse);
   rpc ListHomeOrdersToDispatch(ListHomeOrdersToDispatchRequest) returns (OrdersResponse);
   rpc GetShippingSettings(GetShippingSettingsRequest) returns (ShippingSettings);
   rpc SetShippingSettings(SetShippingSettingsRequest) returns (ShippingSettings);
@@ -379,7 +382,42 @@ message Order {
   string balance_applied = 24;
   string amount_to_card = 25;
   int32 delivers_within_hours = 26;
+  string return_pickup_cost = 27;
+  string return_until = 28;
+  OrderReturn return_request = 29;
 }
+
+message OrderReturn {
+  string id = 1;
+  string status = 2;
+  string method = 3;
+  bool open = 4;
+  string pickup_cost = 5;
+  string pickup_paid_at = 6;
+  string requested_at = 7;
+  string refund_due_by = 8;
+  string closed_at = 9;
+  string closing_note = 10;
+}
+
+message RequestOrderReturnRequest {
+  string client_profile_id = 1;
+  string order_id = 2;
+  string method = 3;
+  string accepted_pickup_cost = 4;
+  string payment_method_id = 5;
+  bool skip_balance = 6;
+}
+
+message CloseOrderReturnRequest {
+  string order_id = 1;
+  string actor_user_id = 2;
+  string outcome = 3;
+  string note = 4;
+  bool restock = 5;
+}
+
+message ListOpenOrderReturnsRequest {}
 
 message IssueOrderPrescriptionRequest {
   string appointment_id = 1;
