@@ -415,6 +415,7 @@ message Payment {
   string promotion_credit_amount = 47;
   string applied_benefit = 48;
   string applied_promo_code = 49;
+  optional double returned_amount = 50;
 }
 
 message Wallet {
@@ -1284,12 +1285,20 @@ message GetClientSpendingHistoryRequest {
   string date_to = 3;     // ISO 8601 date
 }
 
+enum ClientSpendingKind {
+  CLIENT_SPENDING_KIND_UNSPECIFIED = 0;
+  CLIENT_SPENDING_KIND_VISIT = 1;
+  CLIENT_SPENDING_KIND_CANCELLATION_FEE = 2;
+  CLIENT_SPENDING_KIND_STORE_ORDER = 3;
+}
+
 message ClientSpendingSummary {
   string appointment_id = 1;
   string vet_profile_id = 2;
   double amount = 3;
   string currency = 4;
   string captured_at = 5;
+  ClientSpendingKind kind = 6;
 }
 
 message ClientSpendingHistoryResponse {
