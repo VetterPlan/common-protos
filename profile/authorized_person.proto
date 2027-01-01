@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package profile;
+
+service AuthorizedPersonService {
+  rpc SaveAuthorizedPerson(SaveAuthorizedPersonRequest) returns (SavedAuthorizedPerson);
+  rpc ListAuthorizedPersons(ListAuthorizedPersonsRequest) returns (ListAuthorizedPersonsResponse);
+  rpc RemoveAuthorizedPerson(RemoveAuthorizedPersonRequest) returns (RemoveAuthorizedPersonResponse);
+}
+
+message SavedAuthorizedPerson {
+  string id = 1;
+  string owner_profile_id = 2;
+  string full_name = 3;
+  string document_type = 4;
+  string document_number = 5;
+  string phone = 6;
+}
+
+message SaveAuthorizedPersonRequest {
+  string owner_profile_id = 1;
+  string full_name = 2;
+  string document_type = 3;
+  string document_number = 4;
+  string phone = 5;
+  bool is_adult = 6;
+  bool agreed_to_share_data = 7;
+}
+
+message ListAuthorizedPersonsRequest {
+  string owner_profile_id = 1;
+}
+
+message ListAuthorizedPersonsResponse {
+  repeated SavedAuthorizedPerson persons = 1;
+}
+
+message RemoveAuthorizedPersonRequest {
+  string owner_profile_id = 1;
+  string id = 2;
+}
+
+message RemoveAuthorizedPersonResponse {
+  bool removed = 1;
+}
