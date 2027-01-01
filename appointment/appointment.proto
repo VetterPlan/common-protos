@@ -586,6 +586,7 @@ message PetRequestItem {
   ServiceType service_type = 2;
   string service_metadata = 3;         // JSON string con info del subtipo
   repeated string product_ids = 4;
+  double seen_price = 5;
 }
 
 message SetAppointmentProductChargeRequest {
@@ -637,6 +638,8 @@ message QuoteVisitRequest {
   repeated PetRequestItem pets = 4;
   string promo_id = 5;
   string scheduled_time_start = 6;
+  optional double address_lat = 7;
+  optional double address_lng = 8;
 }
 
 message QuotedVisitLine {
@@ -677,6 +680,7 @@ message QuoteVisitResponse {
   optional bool retraction_right = 8;
   google.protobuf.Timestamp retraction_until = 9;
   QuotedUpfrontCharge upfront_charge = 10;
+  optional bool covers_address = 11;
 }
 
 message QuotedUpfrontCharge {
